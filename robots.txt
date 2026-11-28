@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prepscore.sdragonball936.workers.dev/sitemap.xml
