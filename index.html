@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prep Score — University Aggregate Calculator, Study Material &amp; MCQ Drills</title>
-  <meta name="description" content="Calculate university entry test merit and aggregate, browse subject-wise prep material, and practice timed MCQ drills with mistake review." />
+  <meta name="description" content="Calculate university entry test merit and aggregate, study chapter-by-chapter concepts across subjects, and practice timed MCQ drills with step-by-step solutions." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -46,7 +46,7 @@
     }
 
     .wrap {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 1.25rem;
     }
@@ -145,6 +145,7 @@
 
     .sec {
       padding: 1.1rem 0;
+      scroll-margin-top: 76px;
     }
 
     .sec-top {
@@ -182,7 +183,7 @@
       font-family: inherit;
       font-size: 0.82rem;
       font-weight: 700;
-      padding: 0.42rem 0.85rem;
+      padding: 0.44rem 0.88rem;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -401,43 +402,91 @@
       font-weight: 600;
     }
 
-    .study-grid {
+    .study-workspace {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 0.85fr 1.45fr;
       gap: 1rem;
       margin-top: 0.75rem;
+      align-items: start;
     }
 
-    .study-panel {
+    .chapter-list-panel {
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 1rem;
+      padding: 0.9rem;
     }
 
-    .topic-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin: 0.65rem 0 0.85rem;
+    .chapter-list {
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
     }
 
-    .chip {
-      font-size: 0.76rem;
+    .chapter-item-btn {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      background: var(--purple-soft);
-      color: var(--purple);
+      padding: 0.62rem 0.78rem;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
 
-    .formula-box {
+    .chapter-item-btn.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+    }
+
+    .chapter-detail-panel {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .concept-box, .formula-card, .trap-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 0.8rem;
-      font-size: 0.85rem;
-      margin-bottom: 0.8rem;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .box-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand);
+      margin-bottom: 0.35rem;
+    }
+
+    .concept-list {
+      margin-left: 1.15rem;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .formula-text {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
     }
 
     .quiz-header {
@@ -447,6 +496,16 @@
       align-items: center;
       gap: 0.75rem;
       margin-bottom: 0.85rem;
+    }
+
+    .filter-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      background: var(--surface-soft);
+      padding: 0.8rem;
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
     }
 
     .progress-track {
@@ -460,7 +519,7 @@
     .progress-fill {
       height: 100%;
       background: var(--brand);
-      width: 16.6%;
+      width: 4%;
       transition: width 0.2s ease;
     }
 
@@ -521,6 +580,45 @@
       font-weight: 700;
     }
 
+    .steps-box {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid #fecaca;
+    }
+
+    .steps-box.visible {
+      display: block;
+    }
+
+    .steps-box.correct-mode {
+      display: block;
+      border-color: #bbf7d0;
+    }
+
+    .steps-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+      color: var(--err-text);
+    }
+
+    .steps-box.correct-mode .steps-title {
+      color: var(--ok-text);
+    }
+
+    .steps-list {
+      margin-left: 1.15rem;
+      display: grid;
+      gap: 0.32rem;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
     .faq-list {
       display: grid;
       gap: 0.6rem;
@@ -556,7 +654,7 @@
 
     @media (max-width: 920px) {
       .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .calc-layout, .study-grid { grid-template-columns: 1fr; }
+      .calc-layout, .study-workspace, .filter-controls { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 620px) {
@@ -579,13 +677,13 @@
 
   <main id="top" class="wrap">
     <section class="hero">
-      <h1>Know Your Real <span>Aggregate</span>, Study Smart &amp; Drill MCQs</h1>
-      <p>Calculate entry test merit across top universities, select a subject for high-yield prep notes, and practice timed MCQs with mistake review.</p>
+      <h1>Know Your Real <span>Aggregate</span>, Study Chapters &amp; Drill MCQs</h1>
+      <p>Calculate entry test merit across top universities, open chapter-by-chapter concept notes across subjects, and practice timed MCQs with step-by-step solutions.</p>
       <div class="badges">
         <span class="badge green">100% Free to Use</span>
         <span class="badge">No Sign-Up</span>
-        <span class="badge">Subject Prep Notes</span>
-        <span class="badge">Local Mistake Deck</span>
+        <span class="badge">Chapter Concept Guides</span>
+        <span class="badge">Step-by-Step Solutions</span>
       </div>
     </section>
 
@@ -689,19 +787,21 @@
     <section id="study-material" class="sec">
       <div class="card">
         <div class="sec-top" style="margin-bottom: 0.5rem;">
-          <div class="eyebrow">Preparation Material</div>
-          <h2 class="sec-title">Select Subject for Study Material</h2>
-          <p class="sec-desc">Pick a subject to see key topics, essential formulas/rules, and a quick drill shortcut.</p>
+          <div class="eyebrow">Subject &amp; Chapter Study Material</div>
+          <h2 class="sec-title">Choose a Subject &amp; Click a Chapter</h2>
+          <p class="sec-desc">Pick a subject to view its chapter syllabus list, then click any chapter to read concept explanations, formulas, and exam traps.</p>
         </div>
 
         <div class="tabs" id="matTabs">
           <button class="tab active" data-subj="Physics" type="button">Physics</button>
           <button class="tab" data-subj="Mathematics" type="button">Mathematics</button>
+          <button class="tab" data-subj="Chemistry" type="button">Chemistry</button>
+          <button class="tab" data-subj="Biology" type="button">Biology</button>
           <button class="tab" data-subj="Quantitative / Logic" type="button">Quantitative / Logic</button>
           <button class="tab" data-subj="English" type="button">English</button>
         </div>
 
-        <div class="study-grid" id="studyContent"></div>
+        <div class="study-workspace" id="studyWorkspace"></div>
       </div>
     </section>
 
@@ -713,29 +813,43 @@
             <h2 class="sec-title">Timed MCQ Drills &amp; Mistake Deck</h2>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
-            <span id="timerText" class="badge">03:00</span>
+            <span id="timerText" class="badge">05:00</span>
             <button id="startTimer" class="btn btn-primary" type="button">Start Timer</button>
             <button id="mistakeBtn" class="btn btn-secondary" type="button">Review Mistakes (<span id="mistakeCnt">0</span>)</button>
             <button id="clearMistakesBtn" class="btn btn-secondary" type="button">Clear Deck</button>
           </div>
         </div>
 
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; font-size: 0.85rem;">
-          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
-            <label for="subjFilter" style="margin: 0;">Subject:</label>
-            <select id="subjFilter" style="max-width: 210px;">
-              <option value="All" selected>All Subjects</option>
+        <div class="filter-controls">
+          <div>
+            <label for="subjFilter">Subject</label>
+            <select id="subjFilter">
+              <option value="All" selected>Overall (All Subjects)</option>
               <option value="Physics">Physics</option>
               <option value="Mathematics">Mathematics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Biology">Biology</option>
               <option value="Quantitative / Logic">Quantitative / Logic</option>
               <option value="English">English</option>
             </select>
-            <label style="margin: 0; display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer;">
+          </div>
+          <div>
+            <label for="chapterFilter">Chapter / Topic</label>
+            <select id="chapterFilter">
+              <option value="Overall" selected>Overall (All Chapters)</option>
+            </select>
+          </div>
+          <div style="display: flex; flex-direction: column; justify-content: flex-end;">
+            <label style="margin: 0; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; padding: 0.5rem 0;">
               <input id="negCheck" type="checkbox" style="width: auto;" />
               <span>-0.25 negative marking</span>
             </label>
           </div>
-          <div id="progressLabel" style="font-weight: 700; color: var(--muted);">Question 1 of 6</div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; font-size: 0.85rem;">
+          <div id="activeScopeText" style="font-weight: 700; color: var(--brand);">Scope: Overall Subjects • All Chapters</div>
+          <div id="progressLabel" style="font-weight: 700; color: var(--muted);">Question 1 of 28</div>
         </div>
 
         <div class="progress-track">
@@ -746,7 +860,12 @@
           <div id="qInfo" style="font-size: 0.78rem; font-weight: 700; color: var(--muted);"></div>
           <div id="qPrompt" style="font-weight: 700; font-size: 1rem; margin-top: 0.3rem;"></div>
           <div id="qChoices" class="opts"></div>
-          <div id="qNote" style="font-size: 0.85rem; color: var(--muted);"></div>
+
+          <div id="stepsBox" class="steps-box">
+            <div id="stepsTitle" class="steps-title">Step-by-Step Solution</div>
+            <ol id="stepsList" class="steps-list"></ol>
+          </div>
+
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.9rem;">
             <span id="scoreText" style="font-size: 0.88rem; font-weight: 800;">Score: 0.00</span>
             <div style="display: flex; gap: 0.5rem;">
@@ -764,12 +883,12 @@
         <h2 class="sec-title" style="margin-bottom: 0.8rem;">Frequently Asked Questions</h2>
         <div class="faq-list">
           <details open>
-            <summary>Why can admission weightings vary by program or year?</summary>
-            <p>Universities occasionally update weightings, IBCC equivalence rules, or program-specific formulas. Always confirm against the current admission prospectus.</p>
+            <summary>How do I study a chapter before practicing its MCQs?</summary>
+            <p>Select your subject, click a chapter in the list to read the core concepts, formulas, and exam traps, then click Practice This Chapter's MCQs to test yourself.</p>
           </details>
           <details>
-            <summary>How should I use the Study Material section alongside MCQ Drills?</summary>
-            <p>Review the key topics and formulas for one subject, click Practice This Subject to jump straight into timed questions, and save any missed questions to your mistake deck.</p>
+            <summary>What happens when I pick a wrong answer?</summary>
+            <p>The right option is highlighted, numbered step-by-step working appears so you can learn the solution path, and the item is added to your Review Mistakes deck.</p>
           </details>
         </div>
       </div>
@@ -778,7 +897,7 @@
 
   <footer>
     <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;">
-      <div><strong>Prep Score</strong> — Free browser-based aggregate calculator, study notes &amp; timed MCQ practice.</div>
+      <div><strong>Prep Score</strong> — Free aggregate calculator, chapter study material &amp; timed MCQ drills.</div>
       <div>Always verify official admission merit criteria with each university.</div>
     </div>
   </footer>
@@ -798,87 +917,504 @@
       { id: 'nums', name: 'NUMS', cat: 'Medical', desc: '10% Matric • 40% FSc • 50% Test', w: [10, 40, 50] }
     ];
 
-    const STUDY_DATA = {
+    const STUDY_SYLLABUS = {
       Physics: {
-        summary: 'Focus on kinematic equations, circular motion, work-energy, waves, and basic circuits.',
-        topics: ['Kinematics', 'Circular Motion', 'Work & Energy', 'Electrostatics', 'Current & Circuits'],
-        formulas: 'v = u + at • s = ut + ½at² • a_c = v²/r • F = ma',
-        tip: 'Check SI units first—converting km/h to m/s (divide by 3.6) prevents careless unit traps.'
+        overview: 'Core mechanics, electromagnetism, and waves concepts tested in NET, ECAT, and MDCAT.',
+        chapters: {
+          'Motion & Force': {
+            concepts: [
+              'Displacement is shortest directed distance between start and end; distance is total path length.',
+              'Uniform acceleration lets you apply kinematic equations directly; variable acceleration requires calculus or area under v-t graph.',
+              'Newton’s second law (F_net = ma) uses net force along the direction of acceleration.'
+            ],
+            formulas: 'v = u + at   |   s = ut + ½at²   |   2as = v² - u²   |   F = ma',
+            trap: 'Converting km/h to m/s requires dividing by 3.6 (multiplying by 5/18)—forgetting unit conversion is a top cause of wrong options.'
+          },
+          'Circular Motion': {
+            concepts: [
+              'In uniform circular motion, speed is constant, but velocity continuously changes because direction changes.',
+              'Centripetal acceleration always points toward the center of the circular path.',
+              'Linear speed and angular speed are linked by v = rω (with ω in rad/s, not rpm).'
+            ],
+            formulas: 'v = rω   |   a_c = v²/r = rω²   |   F_c = mv²/r',
+            trap: 'Convert revolutions per minute (rpm) to rad/s using ω = 2πN / 60 before computing v or a_c.'
+          },
+          'Work & Energy': {
+            concepts: [
+              'Work is done only when a force component acts along (or opposite to) displacement: W = Fd cosθ.',
+              'Conservative forces like gravity conserve mechanical energy (KE + PE = constant) when non-conservative friction is absent.',
+              'Power is the rate of doing work (P = W/t = Fv cosθ).'
+            ],
+            formulas: 'W = Fd cosθ   |   KE = ½mv²   |   PE = mgh   |   P = Fv',
+            trap: 'If velocity doubles at constant mass, kinetic energy quadruples (2² = 4×), not doubles.'
+          },
+          'Electrostatics': {
+            concepts: [
+              'Like charges repel and unlike charges attract along the line joining them (Coulomb’s law).',
+              'Electric field intensity E is force per unit positive test charge (E = F/q).',
+              'Force and field drop with the square of distance (inverse-square law).'
+            ],
+            formulas: 'F = k|q₁q₂|/r²   |   E = F/q = k|q|/r²   |   V = kq/r',
+            trap: 'Doubling distance r reduces force to 1/4, not 1/2, because r is squared in the denominator.'
+          }
+        }
       },
       Mathematics: {
-        summary: 'Prioritize derivatives, basic integrals, logarithms, trigonometry identities, and conic/coordinate basics.',
-        topics: ['Derivatives', 'Logarithms & Exponents', 'Trigonometry', 'Quadratics', 'Sequences & Series'],
-        formulas: 'd/dx(xⁿ) = nxⁿ⁻¹ • log_a(b) = c ⇔ aᶜ = b • sin²θ + cos²θ = 1',
-        tip: 'Substitute easy test values when checking algebraic or trigonometric options under tight time.'
+        overview: 'High-yield calculus, algebra, logarithms, and trigonometry concepts for entry tests.',
+        chapters: {
+          'Derivatives': {
+            concepts: [
+              'Derivative represents instantaneous rate of change or slope of the tangent line to a curve.',
+              'The power rule applies to polynomial and power terms; constants differentiate to zero.',
+              'Use the chain rule when differentiating composite functions like f(g(x)).'
+            ],
+            formulas: 'd/dx(xⁿ) = nxⁿ⁻¹   |   d/dx(c) = 0   |   d/dx[f(g(x))] = f′(g(x))·g′(x)',
+            trap: 'Convert roots and denominators like √x = x^(1/2) or 1/x² = x⁻² before applying the power rule.'
+          },
+          'Logarithms & Exponents': {
+            concepts: [
+              'Logarithm and exponentiation are inverse operations: log_b(x) = y means bʸ = x (for b > 0, b ≠ 1, x > 0).',
+              'Product becomes sum, quotient becomes difference, and power comes to the front in log rules.',
+              'Same-base exponents add on multiplication and subtract on division.'
+            ],
+            formulas: 'log_b(xy) = log_b(x) + log_b(y)   |   log_b(xⁿ) = n log_b(x)   |   aᵐ · aⁿ = aᵐ⁺ⁿ',
+            trap: 'log(a + b) does NOT equal log(a) + log(b)—log rules apply to products, quotients, and powers.'
+          },
+          'Trigonometry': {
+            concepts: [
+              'Pythagorean identities hold for any real angle θ and simplify expressions quickly.',
+              'Know exact values for standard angles (0°, 30°, 45°, 60°, 90°).'
+            ],
+            formulas: 'sin²θ + cos²θ = 1   |   1 + tan²θ = sec²θ   |   sin(2θ) = 2sinθ cosθ',
+            trap: 'Check degrees vs. radians and verify quadrant signs (ASTC rule) for angles outside 0°–90°.'
+          },
+          'Quadratics': {
+            concepts: [
+              'A standard quadratic equation ax² + bx + c = 0 has sum of roots -b/a and product of roots c/a.',
+              'The discriminant Δ = b² - 4ac tells you the nature of roots without solving completely.'
+            ],
+            formulas: 'Sum = -b/a   |   Product = c/a   |   Δ = b² - 4ac',
+            trap: 'Watch the minus sign in the sum of roots (-b/a): if b = -7, then -b/a = +7.'
+          }
+        }
+      },
+      Chemistry: {
+        overview: 'Stoichiometry, atomic structure, chemical bonding, and equilibrium essentials.',
+        chapters: {
+          'Mole & Stoichiometry': {
+            concepts: [
+              'One mole contains Avogadro’s number (N_A ≈ 6.022 × 10²³) of specified particles.',
+              'Moles connect mass and number of particles: n = mass (g) / molar mass (g/mol).',
+              'Stoichiometric ratios come from balanced chemical equations, not unbalanced formulas.'
+            ],
+            formulas: 'n = m / M   |   Particles = n × N_A   |   At STP (ideal gas): V = n × 22.414 L',
+            trap: 'Always balance the chemical equation first before reading mole ratios between reactants and products.'
+          },
+          'Atomic Structure & Periodicity': {
+            concepts: [
+              'Atomic number (Z) equals protons; mass number (A) equals protons plus neutrons.',
+              'Across a period (left to right), atomic radius generally decreases and ionization energy increases.'
+            ],
+            formulas: 'Neutrons = A - Z   |   c = νλ   |   E = hν',
+            trap: 'Neutral atoms have electrons = Z, whereas ions gain or lose electrons based on charge.'
+          },
+          'Chemical Bonding': {
+            concepts: [
+              'Ionic bonds form via electron transfer (typically metal + non-metal); covalent bonds share electron pairs.',
+              'Molecular shape and symmetry determine whether a covalent molecule is polar or non-polar.'
+            ],
+            formulas: 'Bond Order = ½(Bonding e⁻ - Antibonding e⁻)',
+            trap: 'A molecule with polar bonds (like CO₂ or CCl₄) can still be non-polar overall if dipoles cancel symmetrically.'
+          }
+        }
+      },
+      Biology: {
+        overview: 'Cell biology, biomolecules, genetics, and physiology concepts for MDCAT and NUMS.',
+        chapters: {
+          'Cell Structure & Division': {
+            concepts: [
+              'Prokaryotes lack a membrane-bound nucleus; eukaryotes have membrane-bound organelles like mitochondria and ER.',
+              'Mitosis produces two genetically identical diploid cells; meiosis produces four haploid cells with crossing over.'
+            ],
+            formulas: 'Diploid = 2n   |   Haploid = n   |   Mitosis: 2n → 2 × 2n',
+            trap: 'Crossing over occurs during prophase I of meiosis—not during mitosis.'
+          },
+          'Genetics & Inheritance': {
+            concepts: [
+              'Dominant alleles express in heterozygous individuals (Aa); recessive alleles express only when homozygous (aa).',
+              'Monohybrid cross of Aa × Aa typically yields a 3:1 phenotype ratio and 1:2:1 genotype ratio.'
+            ],
+            formulas: 'Aa × Aa Phenotype Ratio ≈ 3 Dominant : 1 Recessive',
+            trap: 'Read whether the question asks for genotype ratio or phenotype ratio before selecting an answer.'
+          },
+          'Human Physiology': {
+            concepts: [
+              'Enzymes speed up reactions by lowering activation energy without being consumed.',
+              'Arteries generally carry blood away from the heart; veins carry blood toward the heart.'
+            ],
+            formulas: 'Cardiac Output = Heart Rate × Stroke Volume',
+            trap: 'Pulmonary artery carries deoxygenated blood and pulmonary vein carries oxygenated blood.'
+          }
+        }
       },
       'Quantitative / Logic': {
-        summary: 'Drill ratios, percentages, rate/work problems, time-speed-distance, and logical deductions.',
-        topics: ['Ratios & Proportions', 'Work & Rate', 'Percentages', 'Number Series', 'Syllogisms'],
-        formulas: 'Work = Rate × Time • % Change = ((New - Old) / Old) × 100',
-        tip: 'Set up inverse vs. direct proportion clearly before multiplying or dividing.'
+        overview: 'Quantitative reasoning, ratios, rate problems, series, and deductive logic.',
+        chapters: {
+          'Work & Rate': {
+            concepts: [
+              'Work done equals rate multiplied by time (W = R × t).',
+              'At constant total work, increasing workers reduces time inversely.'
+            ],
+            formulas: 'W = R × t   |   W₁ / (n₁·t₁) = W₂ / (n₂·t₂)',
+            trap: 'Doubling workers cuts time in half (12 → 6 days), rather than doubling the days.'
+          },
+          'Percentages & Ratios': {
+            concepts: [
+              'Convert percentages to fractions for fast mental math (25% = 1/4, 20% = 1/5, 10% = 1/10).',
+              'In ratios like a : b, find the value of 1 part first.'
+            ],
+            formulas: '% = (Part / Whole) × 100   |   1 Part = Known Value / Its Ratio Parts',
+            trap: 'Percentage increase is always calculated on the original value, not the new value.'
+          },
+          'Number Series & Logic': {
+            concepts: [
+              'Test constant differences, ratios, squares/cubes, or alternating operations between consecutive terms.',
+              'In syllogisms, follow only statements given—do not assume outside facts.'
+            ],
+            formulas: 'If A ⊂ B and B ⊂ C, then A ⊂ C',
+            trap: 'All A are B does NOT mean all B are A.'
+          }
+        }
       },
       English: {
-        summary: 'Build vocabulary in context, subject-verb agreement, tense consistency, prepositions, and sentence correction.',
-        topics: ['Synonyms & Antonyms', 'Grammar & Tenses', 'Prepositions', 'Sentence Structure', 'Reading Clues'],
-        formulas: 'Subject-Verb Agreement • Parallelism • Context Clues',
-        tip: 'Read the full sentence with your choice plugged in to catch awkward tense or preposition pairings.'
+        overview: 'Vocabulary in context, grammar rules, agreement, and sentence clarity.',
+        chapters: {
+          'Vocabulary & Context': {
+            concepts: [
+              'Use surrounding words and tone clues to narrow down unfamiliar words.',
+              'Check whether the question asks for a synonym (closest meaning) or antonym (opposite meaning).'
+            ],
+            formulas: 'Context Clue + Word Tone → Match Closest Choice',
+            trap: 'Always check whether you need a synonym or an antonym so you do not pick the opposite word.'
+          },
+          'Subject-Verb Agreement': {
+            concepts: [
+              'The verb must match the true grammatical subject in number (singular vs. plural).',
+              'Words like each, every, and neither take singular verbs.'
+            ],
+            formulas: 'Singular Subject → Singular Verb   |   Plural Subject → Plural Verb',
+            trap: 'Ignore phrases starting with "of", "along with", or "as well as" when identifying the main subject.'
+          },
+          'Tenses & Prepositions': {
+            concepts: [
+              'Use "for" with duration/period of time and "since" with a specific starting point.',
+              'Keep verb tenses consistent unless the timeline shifts intentionally.'
+            ],
+            formulas: 'for + duration (5 years)   |   since + start point (2021)',
+            trap: 'Do not confuse a time span ("for three hours") with a starting point ("since Monday").'
+          }
+        }
       }
     };
 
     const MCQS = [
+      // Physics
       {
-        id: 'm1',
-        subject: 'Physics',
+        id: 'p1', subject: 'Physics', chapter: 'Motion & Force',
         q: 'A body starts from rest with uniform acceleration 4 m/s². What is its velocity after 3 seconds?',
-        opts: ['7 m/s', '12 m/s', '1.33 m/s', '18 m/s'],
-        ans: 1,
-        exp: 'v = u + at = 0 + (4)(3) = 12 m/s.'
+        opts: ['7 m/s', '12 m/s', '1.33 m/s', '18 m/s'], ans: 1,
+        steps: [
+          'Identify given values: u = 0 m/s, a = 4 m/s², t = 3 s.',
+          'Use v = u + at.',
+          'Calculate: v = 0 + (4)(3) = 12 m/s.'
+        ]
       },
       {
-        id: 'm2',
-        subject: 'Physics',
+        id: 'p2', subject: 'Physics', chapter: 'Motion & Force',
+        q: 'A car travels 90 km in 2 hours at constant speed. What is its speed in m/s?',
+        opts: ['12.5 m/s', '25 m/s', '45 m/s', '9 m/s'], ans: 0,
+        steps: [
+          'Find speed in km/h: 90 / 2 = 45 km/h.',
+          'Convert km/h to m/s by dividing by 3.6.',
+          'Calculate: 45 / 3.6 = 12.5 m/s.'
+        ]
+      },
+      {
+        id: 'p3', subject: 'Physics', chapter: 'Circular Motion',
         q: 'Which quantity remains constant in uniform circular motion?',
-        opts: ['Velocity', 'Acceleration', 'Speed', 'Displacement'],
-        ans: 2,
-        exp: 'Speed stays constant while velocity direction changes.'
+        opts: ['Velocity', 'Acceleration', 'Speed', 'Displacement'], ans: 2,
+        steps: [
+          'Uniform circular motion keeps speed constant.',
+          'Direction changes continuously, changing velocity and centripetal acceleration.',
+          'Therefore, speed is the constant quantity.'
+        ]
       },
       {
-        id: 'm3',
-        subject: 'Mathematics',
+        id: 'p4', subject: 'Physics', chapter: 'Circular Motion',
+        q: 'An object moves in a circle of radius 2 m with speed 6 m/s. What is its centripetal acceleration?',
+        opts: ['3 m/s²', '12 m/s²', '18 m/s²', '36 m/s²'], ans: 2,
+        steps: [
+          'Use a_c = v² / r.',
+          'Square speed: 6² = 36.',
+          'Divide by r = 2: 36 / 2 = 18 m/s².'
+        ]
+      },
+      {
+        id: 'p5', subject: 'Physics', chapter: 'Work & Energy',
+        q: 'What is the kinetic energy of a 2 kg mass moving at 5 m/s?',
+        opts: ['10 J', '20 J', '25 J', '50 J'], ans: 2,
+        steps: [
+          'Use KE = ½mv².',
+          'Substitute m = 2 and v = 5: KE = 0.5 × 2 × 25.',
+          'Simplify: 25 J.'
+        ]
+      },
+      {
+        id: 'p6', subject: 'Physics', chapter: 'Electrostatics',
+        q: 'If the distance between two point charges is doubled, how does the electrostatic force change?',
+        opts: ['Becomes half', 'Becomes one-fourth', 'Doubles', 'Quadruples'], ans: 1,
+        steps: [
+          'By Coulomb’s law, F ∝ 1/r².',
+          'Replacing r with 2r gives (2r)² = 4r² in the denominator.',
+          'Thus force becomes one-fourth (F/4).'
+        ]
+      },
+
+      // Mathematics
+      {
+        id: 'm1', subject: 'Mathematics', chapter: 'Derivatives',
         q: 'What is the derivative of f(x) = 3x² + 5x - 7 with respect to x?',
-        opts: ['6x + 5', '3x + 5', '6x - 7', '9x + 5'],
-        ans: 0,
-        exp: 'd/dx(3x²) = 6x and d/dx(5x) = 5.'
+        opts: ['6x + 5', '3x + 5', '6x - 7', '9x + 5'], ans: 0,
+        steps: [
+          'Apply power rule d/dx(xⁿ) = nxⁿ⁻¹ to each term.',
+          'd/dx(3x²) = 6x and d/dx(5x) = 5.',
+          'Derivative of constant -7 is 0, giving 6x + 5.'
+        ]
       },
       {
-        id: 'm4',
-        subject: 'Mathematics',
-        q: 'If log₂(x) = 5, what is x?',
-        opts: ['10', '25', '32', '64'],
-        ans: 2,
-        exp: 'x = 2⁵ = 32.'
+        id: 'm2', subject: 'Mathematics', chapter: 'Derivatives',
+        q: 'What is d/dx(4x³)?',
+        opts: ['7x²', '12x²', '12x³', '4x²'], ans: 1,
+        steps: [
+          'Multiply exponent 3 by coefficient 4 → 12.',
+          'Subtract 1 from exponent 3 → x².',
+          'Result is 12x².'
+        ]
       },
       {
-        id: 'm5',
-        subject: 'Quantitative / Logic',
-        q: 'If 5 workers complete a job in 12 days, how many days will 10 workers take at the same rate?',
-        opts: ['24 days', '10 days', '6 days', '4 days'],
-        ans: 2,
-        exp: '(5 × 12) / 10 = 6 days.'
+        id: 'm3', subject: 'Mathematics', chapter: 'Logarithms & Exponents',
+        q: 'If log₂(x) = 5, what is the value of x?',
+        opts: ['10', '25', '32', '64'], ans: 2,
+        steps: [
+          'Rewrite log₂(x) = 5 in exponential form: x = 2⁵.',
+          'Compute 2 × 2 × 2 × 2 × 2.',
+          'x = 32.'
+        ]
       },
       {
-        id: 'm6',
-        subject: 'English',
-        q: 'Choose the closest meaning to "METICULOUS":',
-        opts: ['Careless', 'Careful and precise', 'Hasty', 'Vague'],
-        ans: 1,
-        exp: 'Meticulous means showing great care and precision.'
+        id: 'm4', subject: 'Mathematics', chapter: 'Logarithms & Exponents',
+        q: 'Simplify (2³) × (2²).',
+        opts: ['2⁵', '2⁶', '4⁵', '2¹'], ans: 0,
+        steps: [
+          'Same-base multiplication adds exponents: aᵐ · aⁿ = aᵐ⁺ⁿ.',
+          'Add exponents: 3 + 2 = 5.',
+          'Answer is 2⁵.'
+        ]
+      },
+      {
+        id: 'm5', subject: 'Mathematics', chapter: 'Trigonometry',
+        q: 'What is the value of sin²(35°) + cos²(35°)?',
+        opts: ['0', '1', '2', '70'], ans: 1,
+        steps: [
+          'Recall sin²θ + cos²θ = 1 for any angle θ.',
+          'Both terms share θ = 35°.',
+          'Value equals 1.'
+        ]
+      },
+      {
+        id: 'm6', subject: 'Mathematics', chapter: 'Quadratics',
+        q: 'What is the sum of the roots of x² - 7x + 10 = 0?',
+        opts: ['-7', '7', '10', '-10'], ans: 1,
+        steps: [
+          'Identify a = 1, b = -7, c = 10.',
+          'Sum of roots = -b / a.',
+          'Calculate: -(-7) / 1 = 7.'
+        ]
+      },
+
+      // Chemistry
+      {
+        id: 'c1', subject: 'Chemistry', chapter: 'Mole & Stoichiometry',
+        q: 'How many moles are present in 36 g of water (H₂O, molar mass = 18 g/mol)?',
+        opts: ['0.5 mol', '1 mol', '2 mol', '4 mol'], ans: 2,
+        steps: [
+          'Use n = mass / molar mass.',
+          'Given mass = 36 g and molar mass of H₂O = 18 g/mol.',
+          'Divide: 36 / 18 = 2 mol.'
+        ]
+      },
+      {
+        id: 'c2', subject: 'Chemistry', chapter: 'Atomic Structure & Periodicity',
+        q: 'An atom has atomic number 17 and mass number 35. How many neutrons does it have?',
+        opts: ['17', '18', '35', '52'], ans: 1,
+        steps: [
+          'Mass number A = protons (Z) + neutrons.',
+          'Neutrons = A - Z = 35 - 17.',
+          'Number of neutrons is 18.'
+        ]
+      },
+      {
+        id: 'c3', subject: 'Chemistry', chapter: 'Chemical Bonding',
+        q: 'Which molecule has a non-polar overall geometry despite having polar bonds?',
+        opts: ['H₂O', 'NH₃', 'CO₂', 'HCl'], ans: 2,
+        steps: [
+          'CO₂ is linear (O=C=O) with two equal C=O dipoles pointing in opposite directions.',
+          'Opposite bond dipoles cancel out symmetrically.',
+          'Hence CO₂ is non-polar overall.'
+        ]
+      },
+
+      // Biology
+      {
+        id: 'b1', subject: 'Biology', chapter: 'Cell Structure & Division',
+        q: 'During which division process does crossing over between homologous chromosomes occur?',
+        opts: ['Mitosis', 'Meiosis', 'Binary fission', 'Cytokinesis alone'], ans: 1,
+        steps: [
+          'Crossing over exchanges genetic segments between homologous chromosomes.',
+          'This happens in prophase I of meiosis, creating genetic variation.',
+          'Normal mitosis does not involve homologous crossing over.'
+        ]
+      },
+      {
+        id: 'b2', subject: 'Biology', chapter: 'Genetics & Inheritance',
+        q: 'In a monohybrid cross between two heterozygotes (Aa × Aa), what is the expected dominant-to-recessive phenotype ratio?',
+        opts: ['1 : 1', '2 : 1', '3 : 1', '9 : 3 : 3 : 1'], ans: 2,
+        steps: [
+          'Punnett square for Aa × Aa gives 1 AA, 2 Aa, and 1 aa.',
+          'AA and Aa (3 out of 4) show the dominant phenotype; aa (1 out of 4) shows recessive.',
+          'Phenotype ratio is 3 : 1.'
+        ]
+      },
+      {
+        id: 'b3', subject: 'Biology', chapter: 'Human Physiology',
+        q: 'Which blood vessel carries oxygenated blood back to the heart?',
+        opts: ['Pulmonary artery', 'Pulmonary vein', 'Vena cava', 'Renal artery'], ans: 1,
+        steps: [
+          'Blood picks up oxygen in the lungs and returns to the heart via pulmonary veins.',
+          'Pulmonary artery carries deoxygenated blood from the heart to the lungs.',
+          'Therefore, the answer is pulmonary vein.'
+        ]
+      },
+
+      // Quantitative / Logic
+      {
+        id: 'q1', subject: 'Quantitative / Logic', chapter: 'Work & Rate',
+        q: 'If 5 workers complete a task in 12 days at the same rate, how many days will 10 workers take?',
+        opts: ['24 days', '10 days', '6 days', '4 days'], ans: 2,
+        steps: [
+          'Total work = 5 × 12 = 60 worker-days.',
+          'With 10 workers, days needed = 60 / 10.',
+          'Answer is 6 days.'
+        ]
+      },
+      {
+        id: 'q2', subject: 'Quantitative / Logic', chapter: 'Percentages & Ratios',
+        q: 'What is 25% of 240?',
+        opts: ['48', '60', '72', '80'], ans: 1,
+        steps: [
+          '25% equals 1/4.',
+          'Divide 240 by 4.',
+          'Result is 60.'
+        ]
+      },
+      {
+        id: 'q3', subject: 'Quantitative / Logic', chapter: 'Percentages & Ratios',
+        q: 'If boys to girls is 3 : 2 and there are 15 boys, how many girls are there?',
+        opts: ['10', '12', '15', '25'], ans: 0,
+        steps: [
+          '3 parts = 15 boys → 1 part = 5.',
+          'Girls = 2 parts.',
+          '2 × 5 = 10 girls.'
+        ]
+      },
+      {
+        id: 'q4', subject: 'Quantitative / Logic', chapter: 'Number Series & Logic',
+        q: 'What is the next number in the series: 3, 6, 12, 24, ___?',
+        opts: ['30', '36', '48', '54'], ans: 2,
+        steps: [
+          'Each term is multiplied by 2 (3×2=6, 6×2=12, 12×2=24).',
+          'Multiply 24 by 2.',
+          'Next number is 48.'
+        ]
+      },
+      {
+        id: 'q5', subject: 'Quantitative / Logic', chapter: 'Number Series & Logic',
+        q: 'All squares are rectangles. All rectangles are polygons. Therefore:',
+        opts: ['All polygons are squares', 'All squares are polygons', 'No square is a polygon', 'Some rectangles are triangles'], ans: 1,
+        steps: [
+          'Squares are inside rectangles, and rectangles are inside polygons.',
+          'Following the transitive chain, every square is also a polygon.',
+          'Option B is logically valid.'
+        ]
+      },
+
+      // English
+      {
+        id: 'e1', subject: 'English', chapter: 'Vocabulary & Context',
+        q: 'Choose the word closest in meaning to "METICULOUS":',
+        opts: ['Careless', 'Careful and precise', 'Hasty', 'Vague'], ans: 1,
+        steps: [
+          '"Meticulous" means careful and exact in every detail.',
+          'Rule out opposite or unrelated words.',
+          '"Careful and precise" is the closest match.'
+        ]
+      },
+      {
+        id: 'e2', subject: 'English', chapter: 'Vocabulary & Context',
+        q: 'Choose the word closest in meaning to "BENEVOLENT":',
+        opts: ['Kind and generous', 'Hostile', 'Selfish', 'Stubborn'], ans: 0,
+        steps: [
+          '"Benevolent" means charitable, kind, and well-meaning.',
+          'Eliminate hostile and selfish.',
+          '"Kind and generous" matches best.'
+        ]
+      },
+      {
+        id: 'e3', subject: 'English', chapter: 'Subject-Verb Agreement',
+        q: 'Each of the students ___ given a test booklet.',
+        opts: ['are', 'were', 'was', 'have been'], ans: 2,
+        steps: [
+          'Subject is singular "Each", not plural "students".',
+          'A singular subject takes a singular verb.',
+          '"Was" fits both singular agreement and past context.'
+        ]
+      },
+      {
+        id: 'e4', subject: 'English', chapter: 'Subject-Verb Agreement',
+        q: 'The list of approved books ___ on the notice board.',
+        opts: ['are', 'is', 'were', 'have'], ans: 1,
+        steps: [
+          'Main subject is singular "list".',
+          'Ignore "of approved books" for verb number.',
+          '"Is" agrees with singular "list".'
+        ]
+      },
+      {
+        id: 'e5', subject: 'English', chapter: 'Tenses & Prepositions',
+        q: 'She has lived in Lahore ___ five years.',
+        opts: ['since', 'for', 'from', 'by'], ans: 1,
+        steps: [
+          '"Five years" expresses a duration of time.',
+          'Use "for" with durations.',
+          '"For" is the correct preposition.'
+        ]
       }
     ];
 
     let activeCat = 'All';
     let activePreset = 'net';
     let activeStudySubj = 'Physics';
+    let activeStudyChapter = Object.keys(STUDY_SYLLABUS.Physics.chapters)[0];
 
     const presetGrid = document.getElementById('presetGrid');
     const wM = document.getElementById('wM');
@@ -1007,31 +1543,79 @@
       runCalc();
     });
 
-    function renderStudyMaterial() {
-      const info = STUDY_DATA[activeStudySubj];
-      const box = document.getElementById('studyContent');
+    function populateChapterDropdown(subject, preferredChapter = 'Overall') {
+      const sel = document.getElementById('chapterFilter');
+      const chapters = subject === 'All'
+        ? [...new Set(MCQS.map((m) => m.chapter))]
+        : Object.keys(STUDY_SYLLABUS[subject].chapters);
+
+      sel.innerHTML = `<option value="Overall">Overall (All Chapters)</option>` +
+        chapters.map((ch) => `<option value="${ch}">${ch}</option>`).join('');
+
+      sel.value = chapters.includes(preferredChapter) ? preferredChapter : 'Overall';
+    }
+
+    function renderStudyWorkspace() {
+      const subjData = STUDY_SYLLABUS[activeStudySubj];
+      const chapterNames = Object.keys(subjData.chapters);
+      if (!chapterNames.includes(activeStudyChapter)) {
+        activeStudyChapter = chapterNames[0];
+      }
+      const chData = subjData.chapters[activeStudyChapter];
+      const box = document.getElementById('studyWorkspace');
+
       box.innerHTML = `
-        <div class="study-panel">
-          <div style="font-weight: 800; font-size: 1rem;">${activeStudySubj} Study Guide</div>
-          <p style="font-size: 0.86rem; color: var(--muted); margin-top: 0.3rem;">${info.summary}</p>
-          <div class="topic-chips">
-            ${info.topics.map((tp) => `<span class="chip">${tp}</span>`).join('')}
+        <div class="chapter-list-panel">
+          <div style="font-weight: 800; font-size: 0.98rem;">${activeStudySubj} Chapters</div>
+          <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem;">${subjData.overview}</div>
+          <div class="chapter-list">
+            ${chapterNames.map((ch, idx) => `
+              <button type="button" class="chapter-item-btn ${ch === activeStudyChapter ? 'active' : ''}" data-ch="${ch}">
+                <span>${idx + 1}. ${ch}</span>
+                <span>→</span>
+              </button>
+            `).join('')}
           </div>
-          <button type="button" class="btn btn-primary" id="drillThisSubjBtn">Practice ${activeStudySubj} MCQs</button>
         </div>
-        <div class="study-panel">
-          <div class="formula-box">
-            <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--brand); margin-bottom: 0.25rem;">Key Formulas &amp; Rules</div>
-            <div>${info.formulas}</div>
+
+        <div class="chapter-detail-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
+            <div>
+              <div class="eyebrow">${activeStudySubj} • Chapter Study Guide</div>
+              <h3 style="font-size: 1.15rem; font-weight: 800;">${activeStudyChapter}</h3>
+            </div>
+            <button type="button" class="btn btn-primary" id="practiceChapterBtn">Practice ${activeStudyChapter} MCQs</button>
           </div>
-          <div style="font-size: 0.84rem; color: var(--muted);">
-            <strong style="color: var(--ink);">Exam Tip:</strong> ${info.tip}
+
+          <div class="concept-box">
+            <div class="box-label">Core Concepts to Master</div>
+            <ul class="concept-list">
+              ${chData.concepts.map((c) => `<li>${c}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="formula-card">
+            <div class="box-label">Key Formulas &amp; Rules</div>
+            <div class="formula-text">${chData.formulas}</div>
+          </div>
+
+          <div class="trap-card">
+            <div class="box-label">Common Exam Trap</div>
+            <div style="font-size: 0.85rem; color: var(--ink);">${chData.trap}</div>
           </div>
         </div>
       `;
 
-      document.getElementById('drillThisSubjBtn').addEventListener('click', () => {
+      box.querySelectorAll('.chapter-item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStudyChapter = btn.dataset.ch;
+          renderStudyWorkspace();
+        });
+      });
+
+      document.getElementById('practiceChapterBtn').addEventListener('click', () => {
         document.getElementById('subjFilter').value = activeStudySubj;
+        populateChapterDropdown(activeStudySubj, activeStudyChapter);
         refreshPool();
         document.getElementById('drills').scrollIntoView({ behavior: 'smooth' });
       });
@@ -1041,48 +1625,90 @@
       const btn = e.target.closest('.tab');
       if (!btn) return;
       activeStudySubj = btn.dataset.subj;
+      activeStudyChapter = Object.keys(STUDY_SYLLABUS[activeStudySubj].chapters)[0];
       document.querySelectorAll('#matTabs .tab').forEach((t) => t.classList.toggle('active', t === btn));
-      renderStudyMaterial();
+      renderStudyWorkspace();
     });
 
     drawPresets();
     runCalc();
-    renderStudyMaterial();
+    populateChapterDropdown('All', 'Overall');
+    renderStudyWorkspace();
 
     let qPool = [...MCQS];
     let idxQ = 0;
     let pts = 0;
-    let doneIds = new Set();
+    let pickedByQuestion = {};
     let savedMistakes = JSON.parse(localStorage.getItem('prepscore_mistakes') || '[]');
     let filterMistakes = false;
-    let remSec = 180;
+    let remSec = 300;
     let ticker = null;
 
     function syncBadge() {
       document.getElementById('mistakeCnt').textContent = savedMistakes.length;
     }
 
+    function updateScopeText(subj, ch) {
+      const subjLabel = subj === 'All' ? 'Overall Subjects' : subj;
+      const chLabel = ch === 'Overall' ? 'All Chapters' : ch;
+      document.getElementById('activeScopeText').textContent =
+        `Scope: ${subjLabel} • ${chLabel}${filterMistakes ? ' (Mistakes Only)' : ''}`;
+    }
+
     function refreshPool() {
       const s = document.getElementById('subjFilter').value;
+      const ch = document.getElementById('chapterFilter').value;
       let arr = [...MCQS];
       if (filterMistakes) arr = arr.filter((item) => savedMistakes.includes(item.id));
       if (s !== 'All') arr = arr.filter((item) => item.subject === s);
-      qPool = arr.length ? arr : [...MCQS];
+      if (ch !== 'Overall') arr = arr.filter((item) => item.chapter === ch);
+
+      qPool = arr;
       idxQ = 0;
+      updateScopeText(s, ch);
       showQ();
     }
 
+    function renderSteps(item, chosenIdx) {
+      const stepsBox = document.getElementById('stepsBox');
+      const stepsTitle = document.getElementById('stepsTitle');
+      const stepsList = document.getElementById('stepsList');
+
+      if (!item || chosenIdx === undefined) {
+        stepsBox.className = 'steps-box';
+        stepsList.innerHTML = '';
+        return;
+      }
+
+      const isCorrect = chosenIdx === item.ans;
+      stepsBox.className = isCorrect ? 'steps-box correct-mode' : 'steps-box visible';
+      stepsTitle.textContent = isCorrect
+        ? 'Correct — Step-by-Step Recap'
+        : `Incorrect (You picked ${['A', 'B', 'C', 'D'][chosenIdx]}) — Step-by-Step Solution`;
+
+      stepsList.innerHTML = item.steps.map((st) => `<li>${st}</li>`).join('');
+    }
+
     function showQ() {
-      const item = qPool[idxQ];
-      const answered = doneIds.has(item.id);
       const totalInPool = qPool.length;
+      if (totalInPool === 0) {
+        document.getElementById('progressLabel').textContent = '0 questions';
+        document.getElementById('progressFill').style.width = '0%';
+        document.getElementById('qInfo').textContent = 'No matching questions';
+        document.getElementById('qPrompt').textContent = 'No questions match this filter right now. Switch Chapter or Subject to Overall.';
+        document.getElementById('qChoices').innerHTML = '';
+        renderSteps(null, undefined);
+        return;
+      }
+
+      const item = qPool[idxQ];
+      const chosenIdx = pickedByQuestion[item.id];
       const pctProg = Math.round(((idxQ + 1) / totalInPool) * 100);
 
       document.getElementById('progressLabel').textContent = `Question ${idxQ + 1} of ${totalInPool}`;
       document.getElementById('progressFill').style.width = `${pctProg}%`;
-      document.getElementById('qInfo').textContent = `${item.subject} • Drill Item #${idxQ + 1}`;
+      document.getElementById('qInfo').textContent = `${item.subject} • ${item.chapter} • #${idxQ + 1}`;
       document.getElementById('qPrompt').textContent = item.q;
-      document.getElementById('qNote').textContent = answered ? item.exp : '';
 
       const box = document.getElementById('qChoices');
       box.innerHTML = '';
@@ -1092,25 +1718,26 @@
         b.type = 'button';
         b.className = 'opt';
         b.innerHTML = `<span class="opt-key">${keys[i] || i + 1}</span><span>${op}</span>`;
-        if (answered && i === item.ans) b.classList.add('ok');
-        b.addEventListener('click', () => chooseAns(i, b, box, item));
+        if (chosenIdx !== undefined) {
+          if (i === item.ans) b.classList.add('ok');
+          else if (i === chosenIdx && chosenIdx !== item.ans) b.classList.add('bad');
+        }
+        b.addEventListener('click', () => chooseAns(i, item));
         box.appendChild(b);
       });
+
+      renderSteps(item, chosenIdx);
     }
 
-    function chooseAns(i, btn, box, item) {
-      if (doneIds.has(item.id)) return;
-      doneIds.add(item.id);
-      const btns = [...box.querySelectorAll('button')];
+    function chooseAns(i, item) {
+      if (pickedByQuestion[item.id] !== undefined) return;
+      pickedByQuestion[item.id] = i;
       const neg = document.getElementById('negCheck').checked;
 
       if (i === item.ans) {
-        btn.classList.add('ok');
         pts += 1;
         savedMistakes = savedMistakes.filter((id) => id !== item.id);
       } else {
-        btn.classList.add('bad');
-        btns[item.ans].classList.add('ok');
         if (neg) pts -= 0.25;
         if (!savedMistakes.includes(item.id)) savedMistakes.push(item.id);
       }
@@ -1118,23 +1745,34 @@
       localStorage.setItem('prepscore_mistakes', JSON.stringify(savedMistakes));
       syncBadge();
       document.getElementById('scoreText').textContent = `Score: ${pts.toFixed(2)}`;
-      document.getElementById('qNote').textContent = item.exp;
+      showQ();
     }
 
-    document.getElementById('subjFilter').addEventListener('change', refreshPool);
+    document.getElementById('subjFilter').addEventListener('change', (e) => {
+      populateChapterDropdown(e.target.value, 'Overall');
+      refreshPool();
+    });
+
+    document.getElementById('chapterFilter').addEventListener('change', refreshPool);
+
     document.getElementById('nextQ').addEventListener('click', () => {
+      if (!qPool.length) return;
       idxQ = (idxQ + 1) % qPool.length;
       showQ();
     });
+
     document.getElementById('prevQ').addEventListener('click', () => {
+      if (!qPool.length) return;
       idxQ = (idxQ - 1 + qPool.length) % qPool.length;
       showQ();
     });
+
     document.getElementById('mistakeBtn').addEventListener('click', () => {
       filterMistakes = !filterMistakes;
       document.getElementById('mistakeBtn').classList.toggle('active', filterMistakes);
       refreshPool();
     });
+
     document.getElementById('clearMistakesBtn').addEventListener('click', () => {
       savedMistakes = [];
       filterMistakes = false;
@@ -1146,7 +1784,7 @@
 
     document.getElementById('startTimer').addEventListener('click', () => {
       clearInterval(ticker);
-      remSec = 180;
+      remSec = 300;
       ticker = setInterval(() => {
         remSec -= 1;
         const m = String(Math.floor(Math.max(0, remSec) / 60)).padStart(2, '0');
