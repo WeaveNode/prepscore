@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prep Score — University Aggregate Calculator &amp; Timed MCQ Drills</title>
-  <meta name="description" content="Calculate university entry test merit and aggregate for NUST NET, ECAT/UET, FAST-NUCES, COMSATS, MDCAT, and NUMS, plus practice timed MCQ drills." />
+  <title>Prep Score — University Aggregate Calculator, Study Material &amp; MCQ Drills</title>
+  <meta name="description" content="Calculate university entry test merit and aggregate, browse subject-wise prep material, and practice timed MCQ drills with mistake review." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -20,6 +20,7 @@
       --brand-dark: #166534;
       --brand-soft: #dcfce7;
       --purple: #6d28d9;
+      --purple-soft: #ede9fe;
       --ok-bg: #dcfce7;
       --ok-text: #166534;
       --err-bg: #fee2e2;
@@ -45,7 +46,7 @@
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 1.25rem;
     }
@@ -100,11 +101,11 @@
     nav a:hover { color: var(--brand); }
 
     .hero {
-      padding: 2.1rem 0 1.2rem;
+      padding: 2rem 0 1.1rem;
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
       line-height: 1.14;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -115,7 +116,7 @@
 
     .hero p {
       margin-top: 0.65rem;
-      max-width: 660px;
+      max-width: 680px;
       color: var(--muted);
       font-size: 0.98rem;
     }
@@ -124,7 +125,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
-      margin-top: 1rem;
+      margin-top: 0.95rem;
     }
 
     .badge {
@@ -352,7 +353,7 @@
     }
 
     .bar {
-      height: 24px;
+      height: 26px;
       border-radius: 999px;
       overflow: hidden;
       display: flex;
@@ -363,8 +364,8 @@
     }
 
     .bar-locked {
-      background: #cbd5e1;
-      color: #1e293b;
+      background: #334155;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -374,7 +375,7 @@
 
     .bar-open {
       background: var(--purple);
-      color: #fff;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -400,18 +401,80 @@
       font-weight: 600;
     }
 
-    .q-box {
+    .study-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .study-panel {
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 1rem;
-      margin-top: 0.8rem;
+    }
+
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.65rem 0 0.85rem;
+    }
+
+    .chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .formula-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.8rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--brand);
+      width: 16.6%;
+      transition: width 0.2s ease;
+    }
+
+    .q-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.05rem;
     }
 
     .opts {
       display: grid;
-      gap: 0.45rem;
-      margin: 0.7rem 0;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
     }
 
     .opt {
@@ -419,12 +482,29 @@
       text-align: left;
       font-family: inherit;
       font-size: 0.88rem;
-      padding: 0.6rem 0.8rem;
-      border-radius: 8px;
+      padding: 0.62rem 0.82rem;
+      border-radius: 9px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .opt-key {
+      font-size: 0.74rem;
+      font-weight: 800;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .opt.ok {
@@ -476,7 +556,7 @@
 
     @media (max-width: 920px) {
       .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .calc-layout { grid-template-columns: 1fr; }
+      .calc-layout, .study-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 620px) {
@@ -490,6 +570,7 @@
       <a class="brand" href="#top"><span class="dot"></span>Prep Score</a>
       <nav>
         <a href="#calculators">Calculators</a>
+        <a href="#study-material">Study Material</a>
         <a href="#drills">MCQ Drills</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -498,12 +579,12 @@
 
   <main id="top" class="wrap">
     <section class="hero">
-      <h1>Know Your Real <span>Aggregate</span> &amp; Drill Timed MCQs</h1>
-      <p>Pick a test preset, check how much of your merit is locked vs. still open in the entry test, simulate extra test marks, and practice timed MCQs.</p>
+      <h1>Know Your Real <span>Aggregate</span>, Study Smart &amp; Drill MCQs</h1>
+      <p>Calculate entry test merit across top universities, select a subject for high-yield prep notes, and practice timed MCQs with mistake review.</p>
       <div class="badges">
         <span class="badge green">100% Free to Use</span>
         <span class="badge">No Sign-Up</span>
-        <span class="badge">Instant Browser Math</span>
+        <span class="badge">Subject Prep Notes</span>
         <span class="badge">Local Mistake Deck</span>
       </div>
     </section>
@@ -520,6 +601,7 @@
         <button class="tab" data-cat="Engineering" type="button">Engineering</button>
         <button class="tab" data-cat="Computing" type="button">Computing</button>
         <button class="tab" data-cat="Medical" type="button">Medical</button>
+        <button class="tab" data-cat="General BS" type="button">General BS</button>
       </div>
 
       <div class="presets" id="presetGrid"></div>
@@ -604,9 +686,28 @@
       </div>
     </section>
 
+    <section id="study-material" class="sec">
+      <div class="card">
+        <div class="sec-top" style="margin-bottom: 0.5rem;">
+          <div class="eyebrow">Preparation Material</div>
+          <h2 class="sec-title">Select Subject for Study Material</h2>
+          <p class="sec-desc">Pick a subject to see key topics, essential formulas/rules, and a quick drill shortcut.</p>
+        </div>
+
+        <div class="tabs" id="matTabs">
+          <button class="tab active" data-subj="Physics" type="button">Physics</button>
+          <button class="tab" data-subj="Mathematics" type="button">Mathematics</button>
+          <button class="tab" data-subj="Quantitative / Logic" type="button">Quantitative / Logic</button>
+          <button class="tab" data-subj="English" type="button">English</button>
+        </div>
+
+        <div class="study-grid" id="studyContent"></div>
+      </div>
+    </section>
+
     <section id="drills" class="sec">
       <div class="card">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+        <div class="quiz-header">
           <div>
             <div class="eyebrow">Practice &amp; Drills</div>
             <h2 class="sec-title">Timed MCQ Drills &amp; Mistake Deck</h2>
@@ -615,31 +716,39 @@
             <span id="timerText" class="badge">03:00</span>
             <button id="startTimer" class="btn btn-primary" type="button">Start Timer</button>
             <button id="mistakeBtn" class="btn btn-secondary" type="button">Review Mistakes (<span id="mistakeCnt">0</span>)</button>
+            <button id="clearMistakesBtn" class="btn btn-secondary" type="button">Clear Deck</button>
           </div>
         </div>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 0.85rem; font-size: 0.85rem;">
-          <label for="subjFilter" style="margin: 0;">Subject:</label>
-          <select id="subjFilter" style="max-width: 210px;">
-            <option value="All" selected>All Subjects</option>
-            <option value="Physics">Physics</option>
-            <option value="Mathematics">Mathematics</option>
-            <option value="Quantitative / Logic">Quantitative / Logic</option>
-            <option value="English">English</option>
-          </select>
-          <label style="margin: 0; display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer;">
-            <input id="negCheck" type="checkbox" style="width: auto;" />
-            <span>-0.25 negative marking</span>
-          </label>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; font-size: 0.85rem;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+            <label for="subjFilter" style="margin: 0;">Subject:</label>
+            <select id="subjFilter" style="max-width: 210px;">
+              <option value="All" selected>All Subjects</option>
+              <option value="Physics">Physics</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Quantitative / Logic">Quantitative / Logic</option>
+              <option value="English">English</option>
+            </select>
+            <label style="margin: 0; display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer;">
+              <input id="negCheck" type="checkbox" style="width: auto;" />
+              <span>-0.25 negative marking</span>
+            </label>
+          </div>
+          <div id="progressLabel" style="font-weight: 700; color: var(--muted);">Question 1 of 6</div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
         </div>
 
         <div class="q-box">
           <div id="qInfo" style="font-size: 0.78rem; font-weight: 700; color: var(--muted);"></div>
-          <div id="qPrompt" style="font-weight: 700; font-size: 0.98rem; margin-top: 0.3rem;"></div>
+          <div id="qPrompt" style="font-weight: 700; font-size: 1rem; margin-top: 0.3rem;"></div>
           <div id="qChoices" class="opts"></div>
           <div id="qNote" style="font-size: 0.85rem; color: var(--muted);"></div>
-          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.85rem;">
-            <span id="scoreText" style="font-size: 0.86rem; font-weight: 800;">Score: 0.00</span>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.9rem;">
+            <span id="scoreText" style="font-size: 0.88rem; font-weight: 800;">Score: 0.00</span>
             <div style="display: flex; gap: 0.5rem;">
               <button id="prevQ" class="btn btn-secondary" type="button">Previous</button>
               <button id="nextQ" class="btn btn-primary" type="button">Next Question</button>
@@ -656,11 +765,11 @@
         <div class="faq-list">
           <details open>
             <summary>Why can admission weightings vary by program or year?</summary>
-            <p>Universities and regulatory bodies occasionally update weightings, equivalence rules, or program-specific formulas. Always confirm against the current admission prospectus.</p>
+            <p>Universities occasionally update weightings, IBCC equivalence rules, or program-specific formulas. Always confirm against the current admission prospectus.</p>
           </details>
           <details>
-            <summary>How does the "Still Open" bar help?</summary>
-            <p>It shows how much of your aggregate comes from already-finished academic marks versus the entry test portion you can still influence.</p>
+            <summary>How should I use the Study Material section alongside MCQ Drills?</summary>
+            <p>Review the key topics and formulas for one subject, click Practice This Subject to jump straight into timed questions, and save any missed questions to your mistake deck.</p>
           </details>
         </div>
       </div>
@@ -669,7 +778,7 @@
 
   <footer>
     <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;">
-      <div><strong>Prep Score</strong> — Free browser-based aggregate calculator &amp; timed MCQ practice.</div>
+      <div><strong>Prep Score</strong> — Free browser-based aggregate calculator, study notes &amp; timed MCQ practice.</div>
       <div>Always verify official admission merit criteria with each university.</div>
     </div>
   </footer>
@@ -678,12 +787,43 @@
     const PRESETS = [
       { id: 'net', name: 'NUST NET', cat: 'Engineering', desc: '10% Matric • 15% FSc • 75% Test', w: [10, 15, 75] },
       { id: 'uet', name: 'ECAT / UET', cat: 'Engineering', desc: '17% Matric • 50% FSc • 33% Test', w: [17, 50, 33] },
+      { id: 'giki', name: 'GIKI', cat: 'Engineering', desc: '15% Matric • 0% FSc • 85% Test', w: [15, 0, 85] },
+      { id: 'ned', name: 'NED University', cat: 'Engineering', desc: '0% Matric • 50% FSc • 50% Test', w: [0, 50, 50] },
       { id: 'fast-cs', name: 'FAST Computing', cat: 'Computing', desc: '10% Matric • 40% FSc • 50% Test', w: [10, 40, 50] },
       { id: 'fast-eng', name: 'FAST Engineering', cat: 'Engineering', desc: '17% Matric • 50% FSc • 33% Test', w: [17, 50, 33] },
       { id: 'comsats', name: 'COMSATS', cat: 'Computing', desc: '10% Matric • 40% FSc • 50% Test', w: [10, 40, 50] },
+      { id: 'bahria', name: 'Bahria University', cat: 'Computing', desc: '10% Matric • 30% FSc • 60% Test', w: [10, 30, 60] },
+      { id: 'pu', name: 'Punjab University', cat: 'General BS', desc: '15% Matric • 60% FSc • 25% Test', w: [15, 60, 25] },
       { id: 'mdcat', name: 'MDCAT', cat: 'Medical', desc: '10% Matric • 40% FSc • 50% Test', w: [10, 40, 50] },
       { id: 'nums', name: 'NUMS', cat: 'Medical', desc: '10% Matric • 40% FSc • 50% Test', w: [10, 40, 50] }
     ];
+
+    const STUDY_DATA = {
+      Physics: {
+        summary: 'Focus on kinematic equations, circular motion, work-energy, waves, and basic circuits.',
+        topics: ['Kinematics', 'Circular Motion', 'Work & Energy', 'Electrostatics', 'Current & Circuits'],
+        formulas: 'v = u + at • s = ut + ½at² • a_c = v²/r • F = ma',
+        tip: 'Check SI units first—converting km/h to m/s (divide by 3.6) prevents careless unit traps.'
+      },
+      Mathematics: {
+        summary: 'Prioritize derivatives, basic integrals, logarithms, trigonometry identities, and conic/coordinate basics.',
+        topics: ['Derivatives', 'Logarithms & Exponents', 'Trigonometry', 'Quadratics', 'Sequences & Series'],
+        formulas: 'd/dx(xⁿ) = nxⁿ⁻¹ • log_a(b) = c ⇔ aᶜ = b • sin²θ + cos²θ = 1',
+        tip: 'Substitute easy test values when checking algebraic or trigonometric options under tight time.'
+      },
+      'Quantitative / Logic': {
+        summary: 'Drill ratios, percentages, rate/work problems, time-speed-distance, and logical deductions.',
+        topics: ['Ratios & Proportions', 'Work & Rate', 'Percentages', 'Number Series', 'Syllogisms'],
+        formulas: 'Work = Rate × Time • % Change = ((New - Old) / Old) × 100',
+        tip: 'Set up inverse vs. direct proportion clearly before multiplying or dividing.'
+      },
+      English: {
+        summary: 'Build vocabulary in context, subject-verb agreement, tense consistency, prepositions, and sentence correction.',
+        topics: ['Synonyms & Antonyms', 'Grammar & Tenses', 'Prepositions', 'Sentence Structure', 'Reading Clues'],
+        formulas: 'Subject-Verb Agreement • Parallelism • Context Clues',
+        tip: 'Read the full sentence with your choice plugged in to catch awkward tense or preposition pairings.'
+      }
+    };
 
     const MCQS = [
       {
@@ -738,6 +878,7 @@
 
     let activeCat = 'All';
     let activePreset = 'net';
+    let activeStudySubj = 'Physics';
 
     const presetGrid = document.getElementById('presetGrid');
     const wM = document.getElementById('wM');
@@ -773,7 +914,7 @@
       const btn = e.target.closest('.tab');
       if (!btn) return;
       activeCat = btn.dataset.cat;
-      document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t === btn));
+      document.querySelectorAll('#catTabs .tab').forEach((t) => t.classList.toggle('active', t === btn));
       drawPresets();
     });
 
@@ -866,8 +1007,47 @@
       runCalc();
     });
 
+    function renderStudyMaterial() {
+      const info = STUDY_DATA[activeStudySubj];
+      const box = document.getElementById('studyContent');
+      box.innerHTML = `
+        <div class="study-panel">
+          <div style="font-weight: 800; font-size: 1rem;">${activeStudySubj} Study Guide</div>
+          <p style="font-size: 0.86rem; color: var(--muted); margin-top: 0.3rem;">${info.summary}</p>
+          <div class="topic-chips">
+            ${info.topics.map((tp) => `<span class="chip">${tp}</span>`).join('')}
+          </div>
+          <button type="button" class="btn btn-primary" id="drillThisSubjBtn">Practice ${activeStudySubj} MCQs</button>
+        </div>
+        <div class="study-panel">
+          <div class="formula-box">
+            <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--brand); margin-bottom: 0.25rem;">Key Formulas &amp; Rules</div>
+            <div>${info.formulas}</div>
+          </div>
+          <div style="font-size: 0.84rem; color: var(--muted);">
+            <strong style="color: var(--ink);">Exam Tip:</strong> ${info.tip}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('drillThisSubjBtn').addEventListener('click', () => {
+        document.getElementById('subjFilter').value = activeStudySubj;
+        refreshPool();
+        document.getElementById('drills').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    document.getElementById('matTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab');
+      if (!btn) return;
+      activeStudySubj = btn.dataset.subj;
+      document.querySelectorAll('#matTabs .tab').forEach((t) => t.classList.toggle('active', t === btn));
+      renderStudyMaterial();
+    });
+
     drawPresets();
     runCalc();
+    renderStudyMaterial();
 
     let qPool = [...MCQS];
     let idxQ = 0;
@@ -895,17 +1075,23 @@
     function showQ() {
       const item = qPool[idxQ];
       const answered = doneIds.has(item.id);
-      document.getElementById('qInfo').textContent = `${item.subject} • Question ${idxQ + 1} of ${qPool.length}`;
+      const totalInPool = qPool.length;
+      const pctProg = Math.round(((idxQ + 1) / totalInPool) * 100);
+
+      document.getElementById('progressLabel').textContent = `Question ${idxQ + 1} of ${totalInPool}`;
+      document.getElementById('progressFill').style.width = `${pctProg}%`;
+      document.getElementById('qInfo').textContent = `${item.subject} • Drill Item #${idxQ + 1}`;
       document.getElementById('qPrompt').textContent = item.q;
       document.getElementById('qNote').textContent = answered ? item.exp : '';
 
       const box = document.getElementById('qChoices');
       box.innerHTML = '';
+      const keys = ['A', 'B', 'C', 'D'];
       item.opts.forEach((op, i) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'opt';
-        b.textContent = op;
+        b.innerHTML = `<span class="opt-key">${keys[i] || i + 1}</span><span>${op}</span>`;
         if (answered && i === item.ans) b.classList.add('ok');
         b.addEventListener('click', () => chooseAns(i, b, box, item));
         box.appendChild(b);
@@ -947,6 +1133,14 @@
     document.getElementById('mistakeBtn').addEventListener('click', () => {
       filterMistakes = !filterMistakes;
       document.getElementById('mistakeBtn').classList.toggle('active', filterMistakes);
+      refreshPool();
+    });
+    document.getElementById('clearMistakesBtn').addEventListener('click', () => {
+      savedMistakes = [];
+      filterMistakes = false;
+      document.getElementById('mistakeBtn').classList.remove('active');
+      localStorage.setItem('prepscore_mistakes', '[]');
+      syncBadge();
       refreshPool();
     });
 
