@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prep Score — University Aggregate Calculator, Study Material &amp; MCQ Drills</title>
-  <meta name="description" content="Calculate university entry test merit and aggregate, study detailed chapter notes and question-solving methods across subjects, and practice timed MCQ drills." />
+  <title>Prep Score — University Aggregate Calculator, Study Material &amp; 1,000+ MCQ Drills</title>
+  <meta name="description" content="Calculate university entry test merit and aggregate, study detailed chapter and topic guides across all subjects, and drill 1,000+ entry-test MCQs with step-by-step solutions." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -46,7 +46,7 @@
     }
 
     .wrap {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 1.25rem;
     }
@@ -109,14 +109,14 @@
       line-height: 1.14;
       font-weight: 800;
       letter-spacing: -0.02em;
-      max-width: 780px;
+      max-width: 820px;
     }
 
     .hero h1 span { color: var(--brand); }
 
     .hero p {
       margin-top: 0.65rem;
-      max-width: 680px;
+      max-width: 720px;
       color: var(--muted);
       font-size: 0.98rem;
     }
@@ -404,7 +404,7 @@
 
     .study-workspace {
       display: grid;
-      grid-template-columns: 0.85fr 1.45fr;
+      grid-template-columns: 0.88fr 1.42fr;
       gap: 1rem;
       margin-top: 0.75rem;
       align-items: start;
@@ -421,16 +421,16 @@
       display: grid;
       gap: 0.4rem;
       margin-top: 0.65rem;
-      max-height: 460px;
+      max-height: 520px;
       overflow-y: auto;
-      padding-right: 0.2rem;
+      padding-right: 0.25rem;
     }
 
     .chapter-item-btn {
       width: 100%;
       text-align: left;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       padding: 0.56rem 0.72rem;
       border-radius: 9px;
@@ -450,6 +450,16 @@
       color: var(--brand-dark);
     }
 
+    .prio-pill {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      white-space: nowrap;
+    }
+
     .chapter-detail-panel {
       background: var(--bg);
       border: 1px solid var(--line);
@@ -457,6 +467,23 @@
       padding: 1.1rem;
       display: grid;
       gap: 0.85rem;
+    }
+
+    .topics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+    }
+
+    .topic-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
     }
 
     .detail-two-col {
@@ -485,7 +512,7 @@
       margin-left: 1.15rem;
       display: grid;
       gap: 0.42rem;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--ink);
     }
 
@@ -509,7 +536,7 @@
 
     .filter-controls {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.75rem;
       background: var(--surface-soft);
       padding: 0.8rem;
@@ -528,7 +555,7 @@
     .progress-fill {
       height: 100%;
       background: var(--brand);
-      width: 4%;
+      width: 1%;
       transition: width 0.2s ease;
     }
 
@@ -661,7 +688,7 @@
       color: var(--muted);
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .calc-layout, .study-workspace, .detail-two-col, .filter-controls { grid-template-columns: 1fr; }
     }
@@ -678,7 +705,7 @@
       <nav>
         <a href="#calculators">Calculators</a>
         <a href="#study-material">Study Material</a>
-        <a href="#drills">MCQ Drills</a>
+        <a href="#drills">1,000+ MCQ Drills</a>
         <a href="#faq">FAQ</a>
       </nav>
     </div>
@@ -686,12 +713,12 @@
 
   <main id="top" class="wrap">
     <section class="hero">
-      <h1>Know Your Real <span>Aggregate</span>, Master Chapters &amp; Drill MCQs</h1>
-      <p>Calculate entry test merit across top universities, study chapter concepts and question-solving playbooks across subjects, and practice timed MCQs with step-by-step solutions.</p>
+      <h1>Know Your Real <span>Aggregate</span>, Study Every Chapter &amp; Drill 1,000+ MCQs</h1>
+      <p>Entry-test preparation hub across Mathematics, Physics, English, Chemistry, Biology, Computer Science, and Analytical / Quantitative Reasoning — with chapter study guides, question-solving methods, and step-by-step MCQ solutions.</p>
       <div class="badges">
         <span class="badge green">100% Free to Use</span>
-        <span class="badge">No Sign-Up</span>
-        <span class="badge">Question-Type Playbooks</span>
+        <span class="badge">7 Subjects • Full Syllabus</span>
+        <span class="badge">1,000+ Entry-Test MCQs</span>
         <span class="badge">Step-by-Step Solutions</span>
       </div>
     </section>
@@ -798,16 +825,17 @@
         <div class="sec-top" style="margin-bottom: 0.5rem;">
           <div class="eyebrow">Subject &amp; Chapter Study Material</div>
           <h2 class="sec-title">Choose a Subject &amp; Click a Chapter</h2>
-          <p class="sec-desc">Pick a subject to browse chapters, study core concepts and how to solve different question types, then practice MCQs.</p>
+          <p class="sec-desc">Browse every subject, chapter, and subtopic—built for entry-test MCQs with key concepts, question-solving playbooks, formulas/rules, and common traps.</p>
         </div>
 
         <div class="tabs" id="matTabs">
-          <button class="tab active" data-subj="Physics" type="button">Physics</button>
-          <button class="tab" data-subj="Mathematics" type="button">Mathematics</button>
+          <button class="tab active" data-subj="Mathematics" type="button">Mathematics</button>
+          <button class="tab" data-subj="Physics" type="button">Physics</button>
+          <button class="tab" data-subj="English" type="button">English</button>
           <button class="tab" data-subj="Chemistry" type="button">Chemistry</button>
           <button class="tab" data-subj="Biology" type="button">Biology</button>
-          <button class="tab" data-subj="Quantitative / Logic" type="button">Quantitative / Logic</button>
-          <button class="tab" data-subj="English" type="button">English</button>
+          <button class="tab" data-subj="Computer Science" type="button">Computer Science</button>
+          <button class="tab" data-subj="Analytical & Quantitative" type="button">Analytical &amp; Quantitative</button>
         </div>
 
         <div class="study-workspace" id="studyWorkspace"></div>
@@ -818,12 +846,13 @@
       <div class="card">
         <div class="quiz-header">
           <div>
-            <div class="eyebrow">Practice &amp; Drills</div>
+            <div class="eyebrow">Entry-Test MCQ Engine • 1,000+ Questions</div>
             <h2 class="sec-title">Timed MCQ Drills &amp; Mistake Deck</h2>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
             <span id="timerText" class="badge">05:00</span>
             <button id="startTimer" class="btn btn-primary" type="button">Start Timer</button>
+            <button id="newBatchBtn" class="btn btn-secondary" type="button">New Batch</button>
             <button id="mistakeBtn" class="btn btn-secondary" type="button">Review Mistakes (<span id="mistakeCnt">0</span>)</button>
             <button id="clearMistakesBtn" class="btn btn-secondary" type="button">Clear Deck</button>
           </div>
@@ -834,18 +863,28 @@
             <label for="subjFilter">Subject</label>
             <select id="subjFilter">
               <option value="All" selected>Overall (All Subjects)</option>
-              <option value="Physics">Physics</option>
               <option value="Mathematics">Mathematics</option>
+              <option value="Physics">Physics</option>
+              <option value="English">English</option>
               <option value="Chemistry">Chemistry</option>
               <option value="Biology">Biology</option>
-              <option value="Quantitative / Logic">Quantitative / Logic</option>
-              <option value="English">English</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Analytical & Quantitative">Analytical &amp; Quantitative</option>
             </select>
           </div>
           <div>
             <label for="chapterFilter">Chapter / Topic</label>
             <select id="chapterFilter">
               <option value="Overall" selected>Overall (All Chapters)</option>
+            </select>
+          </div>
+          <div>
+            <label for="setSizeSelect">Set Size (MCQs)</label>
+            <select id="setSizeSelect">
+              <option value="50">50 MCQs</option>
+              <option value="100">100 MCQs</option>
+              <option value="250">250 MCQs</option>
+              <option value="1000" selected>1,000 MCQs</option>
             </select>
           </div>
           <div style="display: flex; flex-direction: column; justify-content: flex-end;">
@@ -858,7 +897,7 @@
 
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; font-size: 0.85rem;">
           <div id="activeScopeText" style="font-weight: 700; color: var(--brand);">Scope: Overall Subjects • All Chapters</div>
-          <div id="progressLabel" style="font-weight: 700; color: var(--muted);">Question 1 of 28</div>
+          <div id="progressLabel" style="font-weight: 700; color: var(--muted);">Question 1 of 1000</div>
         </div>
 
         <div class="progress-track">
@@ -892,12 +931,12 @@
         <h2 class="sec-title" style="margin-bottom: 0.8rem;">Frequently Asked Questions</h2>
         <div class="faq-list">
           <details open>
-            <summary>How do I use the Question-Type Playbooks inside each chapter?</summary>
-            <p>Each chapter breaks down core concepts alongside how to solve different question styles—such as direct formula problems, proportional/ratio shifts, and statement/exception traps.</p>
+            <summary>How is the study material tailored to entry-test MCQs?</summary>
+            <p>Each chapter lists its exact syllabus topics along with key concepts, MCQ-solving strategies, essential formulas/rules, and common traps that create wrong distractors in entry tests.</p>
           </details>
           <details>
-            <summary>What happens when I pick a wrong answer in the drill?</summary>
-            <p>The correct answer is highlighted, step-by-step working appears so you can trace the exact method, and the question is saved to your Review Mistakes deck.</p>
+            <summary>Can I practice 1,000+ MCQs filtered by subject and chapter?</summary>
+            <p>Yes—select a Subject and Chapter (or Overall), choose up to 1,000 MCQs, click New Batch anytime for fresh variations, and inspect step-by-step solutions on every question.</p>
           </details>
         </div>
       </div>
@@ -906,8 +945,8 @@
 
   <footer>
     <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;">
-      <div><strong>Prep Score</strong> — Free aggregate calculator, chapter study material &amp; timed MCQ drills.</div>
-      <div>Always verify official admission merit criteria with each university.</div>
+      <div><strong>Prep Score</strong> — Aggregate calculator, full-syllabus chapter study guides &amp; 1,000+ MCQ drills.</div>
+      <div>Always verify current-cycle admission merit criteria with each university.</div>
     </div>
   </footer>
 
@@ -926,750 +965,1658 @@
       { id: 'nums', name: 'NUMS', cat: 'Medical', desc: '10% Matric • 40% FSc • 50% Test', w: [10, 40, 50] }
     ];
 
-    function makeChapter(concepts, playbook, formulas, trap) {
-      return { concepts, playbook, formulas, trap };
+    function ch(topics, concepts, playbook, formulas, trap, priority = false) {
+      return { topics, concepts, playbook, formulas, trap, priority };
     }
 
     const STUDY_SYLLABUS = {
-      Physics: {
-        overview: 'Complete high-weight chapters across mechanics, waves, thermodynamics, electricity, and modern physics.',
+      'Mathematics': {
+        overview: '7 domains across Algebra & Functions, Trigonometry, Analytical Geometry, Calculus, Vectors, Probability/Stats, and Basic/Quantitative Math.',
         chapters: {
-          'Motion & Force': makeChapter(
+          'Algebra and Functions': ch(
+            ['Sets, Functions and Groups', 'Number Systems', 'Matrices and Determinants', 'Quadratic Equations', 'Partial Fractions', 'Sequences and Series', 'Permutations and Combinations', 'Mathematical Induction', 'Binomial Theorem', 'Functions and Graphs'],
             [
-              'Displacement is the shortest straight-line vector from initial to final position; distance is total path length.',
-              'Uniform acceleration equations apply only when acceleration is constant in magnitude and direction.',
-              'Newton’s second law (F_net = ma) relates net force along an axis to acceleration along that same axis.'
+              'Functions map each domain input to a unique codomain value; groups require closure, associativity, identity, and inverses.',
+              'Discriminant (b² - 4ac) classifies quadratic roots; Vieta formulas give sum (-b/a) and product (c/a) without solving roots directly.',
+              'AP uses constant difference d, GP uses constant ratio r (infinite sum a/(1-r) for |r| < 1); general binomial term T_(r+1) = C(n,r) a^(n-r) b^r.'
             ],
             [
-              'Constant-acceleration numericals: list u, v, a, s, t, pick the equation missing the unknown/unused variable, and match SI units first.',
-              'Graph questions: slope of v-t graph = acceleration; area under v-t graph = displacement.',
-              'Relative motion / two-body problems: set up equations for each body or switch to a reference frame moving with one body.'
+              'Symmetric root expressions: rewrite α² + β² = (α+β)² - 2αβ and 1/α + 1/β = (α+β)/(αβ) before substituting -b/a and c/a.',
+              'Counting questions: ask whether order matters (permutation vs. combination) and subtract restricted cases from total arrangements.',
+              'Matrices & partial fractions: verify inner dimensions for AB, set det = 0 for singular matrices, and ensure proper fraction degree before partial decomposition.'
             ],
-            'v = u + at  |  s = ut + ½at²  |  2as = v² - u²  |  F_net = ma',
-            'Converting km/h to m/s requires dividing by 3.6 (multiplying by 5/18); starting from rest means u = 0.'
+            'Sum of roots = -b/a  |  Product = c/a  |  GP S_∞ = a/(1-r) (|r|<1)  |  T_(r+1) = C(n,r) a^(n-r) b^r',
+            'Using S_∞ = a/(1-r) when |r| ≥ 1, forgetting minus signs in -b/a, or omitting non-singular conditions when inverting matrices.'
           ),
-          'Work & Energy': makeChapter(
+          'Trigonometry': ch(
+            ['Trigonometric Ratios', 'Trigonometric Identities', 'Compound Angles', 'Multiple and Submultiple Angles', 'Solutions of Triangles', 'Inverse Trigonometric Functions'],
             [
-              'Work W = Fd cosθ depends on the angle θ between force and displacement; zero work occurs at θ = 90°.',
-              'Work-energy theorem connects net work to change in kinetic energy (W_net = ΔKE).',
-              'In conservative fields (like gravity), total mechanical energy KE + PE stays constant without friction/air drag.'
+              'ASTC quadrant rule governs signs of sin, cos, tan, and reciprocals across 0°–360°; standard angles (0°, 30°, 45°, 60°, 90°) recur across MCQs.',
+              'Compound, double-angle, and half-angle identities convert sums/products or higher powers into simpler forms.',
+              'Law of Sines and Law of Cosines solve general triangles; inverse trig functions obey strict principal value ranges.'
             ],
             [
-              'Energy conservation problems: equate initial (KE + PE) to final (KE + PE) before solving for height or speed.',
-              'Scaling/ratio questions: if speed changes by factor k, KE changes by k² at fixed mass.',
-              'Power questions: use P = W/t for average power and P = Fv cosθ when force and velocity are given.'
+              'Split angles like 75° = 45° + 30° or 15° = 45° - 30° for compound-angle questions.',
+              'Use cos(2θ) = 1 - 2sin²θ = 2cos²θ - 1 to simplify squares or double angles rapidly.',
+              'Check principal range boundaries before simplifying arcsin(sin x) or arccos(cos x).'
             ],
-            'W = Fd cosθ  |  KE = ½mv²  |  PE = mgh  |  P = W/t = Fv cosθ',
-            'If speed doubles, kinetic energy becomes 4×, not 2×.'
+            'sin²θ + cos²θ = 1  |  1 + tan²θ = sec²θ  |  sin(2θ) = 2sinθ cosθ  |  Law of Cosines: c² = a² + b² - 2ab cosC',
+            'Mixing up degrees and radians, applying right-triangle SOH-CAH-TOA to non-right triangles blindly, or ignoring quadrant signs.'
           ),
-          'Rotational & Circular Motion': makeChapter(
+          'Analytical Geometry': ch(
+            ['Straight Lines', 'Circles', 'Conic Sections', 'Parabola', 'Ellipse', 'Hyperbola'],
             [
-              'In uniform circular motion, speed is constant, while velocity and centripetal acceleration continually change direction.',
-              'Angular displacement θ (in radians), angular velocity ω, and angular acceleration α mirror linear kinematics.',
-              'Linear and angular quantities are related by s = rθ, v = rω, and a_t = rα.'
+              'Line slope m = tanθ = (y₂-y₁)/(x₂-x₁); parallel lines have equal slopes (m₁ = m₂) and perpendicular lines satisfy m₁·m₂ = -1.',
+              'Circles have constant radius from center; eccentricity e defines conics (e = 0 circle, 0 < e < 1 ellipse, e = 1 parabola, e > 1 hyperbola).',
+              'Parabola, ellipse, and hyperbola each have standard vertex/center equations, foci, directrices, and latus rectum lengths.'
             ],
             [
-              'Unit conversion first: convert rpm to rad/s via ω = 2πN / 60 before using v = rω or a_c = v²/r.',
-              'Centripetal force questions: identify which physical force supplies F_c (tension, friction, gravity, or normal force).',
-              'Angular kinematics: apply ω = ω₀ + αt and θ = ω₀t + ½αt² just like linear motion.'
+              'Convert general line Ax + By + C = 0 to y = (-A/B)x - C/B to read slope immediately.',
+              'Complete the square in x and y for circles and conics to locate center/vertex and semi-axes.',
+              'Check whether a² or b² is larger in ellipses, and use c² = a² + b² for hyperbolas vs. c² = a² - b² for ellipses.'
+            ],
+            'Slope m = (y₂-y₁)/(x₂-x₁)  |  (x-h)² + (y-k)² = r²  |  Ellipse: c² = a² - b²  |  Hyperbola: c² = a² + b²',
+            'Swapping the sign in c² = a² + b² (hyperbola) vs. c² = a² - b² (ellipse), or using m₁ = m₂ instead of m₁m₂ = -1 for perpendicular lines.'
+          ),
+          'Calculus': ch(
+            ['Limits', 'Continuity', 'Differentiation', 'Applications of Derivatives', 'Integration', 'Applications of Integration'],
+            [
+              'Limits evaluate approach values and resolve 0/0 or ∞/∞ forms; continuity requires left limit = right limit = f(a).',
+              'Derivatives give tangent slope and instantaneous rate; first/second derivatives locate local extrema, monotonicity, and concavity.',
+              'Integrals reverse differentiation (+C) and compute definite areas/volumes via antiderivatives F(b) - F(a).'
+            ],
+            [
+              'Test direct substitution first in limits; factor/cancel, rationalize, or apply standard limits like lim(θ→0)(sinθ)/θ = 1 (in radians).',
+              'Rewrite radicals and reciprocals as fractional/negative exponents before differentiating or integrating.',
+              'Set f′(x) = 0 for critical points; find curve intersections before setting definite integral limits for area.'
+            ],
+            'lim(θ→0)(sinθ)/θ = 1  |  d/dx(xⁿ) = nxⁿ⁻¹  |  ∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ -1)  |  ∫ₐᵇ f(x)dx = F(b) - F(a)',
+            'Using degrees in lim(θ→0)(sinθ)/θ = 1, forgetting chain-rule inner derivatives, or applying xⁿ⁺¹/(n+1) to 1/x (which integrates to ln|x| + C).'
+          ),
+          'Vectors': ch(
+            ['Vector Algebra', 'Scalar and Vector Products', 'Components of Vectors', 'Applications of Vectors'],
+            [
+              'Vectors combine via component addition/subtraction and scalar scaling; unit vector û = v / |v| gives direction with magnitude 1.',
+              'Dot product (a·b = |a||b|cosθ) yields a scalar (0 when perpendicular); cross product (|a×b| = |a||b|sinθ) yields a perpendicular vector (0 when parallel).',
+              'Components, direction cosines, scalar/vector projections, and equilibrium (ΣF = 0) drive 2D/3D vector problems.'
+            ],
+            [
+              'Use a·b = a₁b₁ + a₂b₂ + a₃b₃ = 0 to test orthogonality or find angles.',
+              'Compute scalar projection of a onto b as (a·b) / |b|.',
+              'Resolve forces into perpendicular components for equilibrium or work/torque calculations.'
+            ],
+            '|v| = √(x²+y²+z²)  |  a·b = |a||b|cosθ  |  |a×b| = |a||b|sinθ  |  Proj_b(a) = (a·b)/|b|',
+            'Treating dot product as a vector, confusing perpendicular (dot = 0) with parallel (cross = 0), or forgetting |b| in projection.'
+          ),
+          'Probability and Statistics': ch(
+            ['Basic Probability', 'Conditional Probability', 'Mean, Median and Mode', 'Standard Deviation', 'Data Interpretation'],
+            [
+              'Probability lies in [0, 1]; P(E′) = 1 - P(E); mutually exclusive events do not share outcomes; independent events satisfy P(A∩B) = P(A)P(B).',
+              'Conditional probability P(A|B) = P(A∩B)/P(B) narrows the sample space to event B.',
+              'Mean, median, and mode measure center; variance and standard deviation measure spread; graphs/tables test data reading.'
+            ],
+            [
+              'Use 1 - P(none) for "at least one" probability questions.',
+              'Sort numbers in ascending order before locating the median; convert averages to total sums when merging groups.',
+              'Remember shifting all data by +c leaves SD unchanged, while scaling by k scales SD by |k|.'
+            ],
+            'P(E) = n(E)/n(S)  |  P(A|B) = P(A∩B)/P(B)  |  Mean = Σx/n  |  SD(kx + c) = |k|·SD(x)',
+            'Finding the median without sorting first, or assuming events are independent when sampling is without replacement.'
+          ),
+          'Basic Mathematics and Quantitative Reasoning': ch(
+            ['Percentages', 'Ratios and Proportions', 'Averages', 'Fractions', 'Speed, Distance and Time', 'Profit and Loss', 'Basic Geometry', 'Mental Mathematics', 'Number Series'],
+            [
+              'Percentages, ratios, averages, and fractions form the core of quantitative word problems and speed math.',
+              'Distance = Speed × Time (with unit consistency and relative speed); Profit/Loss % compares against Cost Price (CP).',
+              'Basic geometry (angles, triangles, circles, areas/perimeters), mental shortcuts, and number series round out fast reasoning.'
+            ],
+            [
+              'Use multipliers for successive percentage shifts (e.g., +20% then -20% → 1.2 × 0.8 = 0.96, a 4% net drop).',
+              'Find 1 ratio unit first; use 2v₁v₂/(v₁+v₂) for average speed across equal distances.',
+              'Check first/second differences or alternating sub-series in number series before guessing.'
+            ],
+            '% Change = ((New-Old)/Old)×100  |  v_avg (equal dist) = 2v₁v₂/(v₁+v₂)  |  % Profit = ((SP-CP)/CP)×100',
+            'Calculating profit/loss % on SP instead of CP, using (v₁+v₂)/2 for equal-distance average speed, or forgetting unit conversions.'
+          )
+        }
+      },
+      'Physics': {
+        overview: '21 chapters across 1st Year (Measurements through Heat & Thermodynamics) and 2nd Year (Electrostatics through Nuclear Physics).',
+        chapters: {
+          '1. Measurements': ch(
+            ['SI units', 'dimensions', 'significant figures', 'errors'],
+            [
+              'SI base and derived units plus supplementary units (radian, steradian) standardize physical measurements.',
+              'Dimensional homogeneity requires both sides of any valid physical equation to share identical dimensions.',
+              'Significant figures and error propagation quantify precision and uncertainty in experimental readings.'
+            ],
+            [
+              'Check dimensions of LHS vs. RHS to spot invalid formulas or solve for unknown powers.',
+              'Add relative/percentage errors (multiplied by powers) even when quantities are divided or raised to powers.',
+              'Apply addition/subtraction decimal-place rules separately from multiplication/division sig-fig rules.'
+            ],
+            '[v] = LT⁻¹  |  [a] = LT⁻²  |  [F] = MLT⁻²  |  ΔZ/Z = m(Δa/a) + n(Δb/b) + p(Δc/c)',
+            'Treating dimensionless numbers (like 2, π, sinθ) as having dimensions, or subtracting relative errors instead of adding them.'
+          ),
+          '2. Vectors and Equilibrium': ch(
+            ['Vector addition', 'resolution', 'equilibrium', 'torque'],
+            [
+              'Vectors add via components or parallelogram/head-to-tail rules; dot product is scalar and cross product is vector.',
+              'Torque τ = rF sinθ measures rotational turning effect about a pivot.',
+              'Static equilibrium requires both ΣF = 0 (translational) and Στ = 0 (rotational).'
+            ],
+            [
+              'Resolve angled forces into x and y components (F cosθ, F sinθ) before summing.',
+              'Take moments/torques about a point where an unknown reaction force acts to eliminate that unknown immediately.'
+            ],
+            'R = √(R_x² + R_y²)  |  A·B = AB cosθ  |  |A×B| = AB sinθ  |  τ = rF sinθ',
+            'Confusing dot product with cross product, or forgetting sinθ in torque when force is not perpendicular to the lever arm.'
+          ),
+          '3. Motion and Force': ch(
+            ['Equations of motion', "Newton's laws", 'momentum'],
+            [
+              'Constant-acceleration kinematics links displacement, initial/final velocity, acceleration, and time.',
+              'Newton’s laws connect net force to acceleration (F = ma) and action-reaction pairs; impulse equals change in momentum.',
+              'Total linear momentum is conserved in an isolated system with zero net external force.'
+            ],
+            [
+              'Convert km/h to m/s (÷ 3.6) and match SI units before plugging into kinematic equations.',
+              'Use momentum conservation in collisions/explosions even if kinetic energy is not conserved.'
+            ],
+            'v_f = v_i + at  |  s = v_i t + ½at²  |  2as = v_f² - v_i²  |  J = FΔt = Δp',
+            'Plugging km/h directly into m/s equations or assuming kinetic energy is conserved in inelastic collisions.'
+          ),
+          '4. Work and Energy': ch(
+            ['Work', 'power', 'kinetic and potential energy'],
+            [
+              'Work W = Fd cosθ depends on force, displacement, and angle θ between them.',
+              'Work-energy theorem equates net work to ΔKE; conservative forces conserve mechanical energy KE + PE.',
+              'Power is rate of doing work (P = W/t = Fv cosθ).'
+            ],
+            [
+              'Equate initial and final mechanical energy when friction/air drag is negligible.',
+              'Scale KE by v² when velocity changes at fixed mass.'
+            ],
+            'W = Fd cosθ  |  KE = ½mv²  |  PE = mgh  |  P = W/t = Fv',
+            'Assuming doubling velocity doubles KE (it quadruples KE: 2² = 4), or counting work when θ = 90°.'
+          ),
+          '5. Circular Motion': ch(
+            ['Angular velocity', 'centripetal force'],
+            [
+              'Uniform circular motion maintains constant speed while changing velocity direction continuously.',
+              'Centripetal acceleration (v²/r = rω²) and centripetal force (mv²/r) point toward the center of curvature.'
+            ],
+            [
+              'Convert rpm to rad/s via ω = 2πN/60 before using v = rω or a_c = rω².',
+              'Identify which real force (tension, gravity, friction, normal) supplies centripetal force.'
             ],
             'ω = 2πN/60  |  v = rω  |  a_c = v²/r = rω²  |  F_c = mv²/r',
-            'Plugging rpm directly into v = rω without converting to rad/s is a classic mistake.'
+            'Treating centripetal force as an extra outward force, or using rpm directly as ω in rad/s.'
           ),
-          'Waves & Oscillations': makeChapter(
+          '6. Fluid Dynamics': ch(
+            ['Pressure', 'viscosity', "Bernoulli's equation"],
             [
-              'Simple harmonic motion (SHM) occurs when restoring force is proportional to displacement toward equilibrium (F = -kx).',
-              'Wave speed v, frequency f, and wavelength λ obey v = fλ; frequency depends on the source, while speed depends on the medium.',
-              'Standing waves and resonance involve nodes (zero displacement) and antinodes (maximum amplitude).'
+              'Fluid pressure increases with depth (P = ρgh); continuity (A₁v₁ = A₂v₂) links cross-sectional area and flow speed.',
+              'Viscosity measures internal fluid friction; Bernoulli’s equation relates pressure, kinetic energy per unit volume, and elevation.'
             ],
             [
-              'SHM extremes: speed is maximum at equilibrium (v_max = ωA) and zero at extreme positions; acceleration is maximum at extremes.',
-              'Wave medium-change questions: when a wave enters a new medium, frequency f stays unchanged while v and λ scale together.',
-              'Harmonics/beat questions: count loops or take |f₁ - f₂| for beat frequency.'
+              'Use A₁v₁ = A₂v₂ to find speed change in narrower/wider sections, then apply Bernoulli’s equation for pressure.'
             ],
-            'v = fλ  |  T = 1/f  |  ω = 2πf  |  v_max = ωA',
-            'Changing the medium changes wave speed and wavelength, not the source frequency.'
+            'A₁v₁ = A₂v₂  |  P + ½ρv² + ρgh = constant  |  F_buoyant = ρ_fluid V_sub g',
+            'Thinking higher fluid speed in a horizontal constriction creates higher pressure (it creates lower pressure).'
           ),
-          'Thermodynamics': makeChapter(
+          '7. Oscillations': ch(
+            ['SHM', 'time period', 'frequency', 'pendulum'],
             [
-              'First law of thermodynamics expresses energy conservation: Q = ΔU + W (with sign conventions for heat added/removed and work done by/on gas).',
-              'Isothermal (constant T, ΔU = 0 for ideal gas), adiabatic (Q = 0), isobaric (constant P), and isochoric (constant V, W = 0) are key processes.'
+              'SHM has restoring acceleration proportional and opposite to displacement (a = -ω²x).',
+              'Speed is greatest at equilibrium (ωA) and zero at extremes (A); acceleration peaks at extremes (ω²A).'
             ],
             [
-              'Process identification: match keywords ("insulated/sudden" → adiabatic, "constant temperature" → isothermal, "rigid/fixed volume" → isochoric).',
-              'First-law sign checks: heat absorbed by system is +Q; work done by system is +W.'
+              'Match spring oscillator (T = 2π√(m/k)) vs. simple pendulum (T = 2π√(L/g)) formulas carefully.'
             ],
-            'Q = ΔU + W  |  W = PΔV (constant P)  |  PV = nRT',
-            'For an ideal gas at constant temperature, internal energy change ΔU = 0, so Q = W.'
+            'T_pendulum = 2π√(L/g)  |  T_spring = 2π√(m/k)  |  v_max = ωA  |  a_max = ω²A',
+            'Assuming simple pendulum period depends on bob mass (for small angles it does not).'
           ),
-          'Electrostatics': makeChapter(
+          '8. Waves': ch(
+            ['Wave properties', 'sound', 'interference'],
             [
-              'Like charges repel and unlike charges attract along the line joining them; charge is quantized in multiples of e.',
-              'Electric field E is force per unit positive charge; electric potential V is potential energy per unit positive charge.'
+              'Wave speed v = fλ relates frequency, wavelength, and propagation speed.',
+              'Sound travels as a longitudinal mechanical wave; speed in ideal gases increases with √T (in Kelvin).'
             ],
             [
-              'Inverse-square scaling: changing distance r by factor k changes Coulomb force and field by 1/k².',
-              'Superposition: find vector sum for electric field E (magnitude and direction) and scalar sum for potential V.'
+              'Keep frequency fixed when a wave passes into another medium; update speed and wavelength accordingly.'
             ],
-            'F = k|q₁q₂|/r²  |  E = F/q = k|q|/r²  |  V = kq/r',
-            'Electric potential V is a scalar (signs add directly), whereas electric field E is a vector.'
+            'v = fλ  |  f_beat = |f₁ - f₂|  |  v_sound ∝ √T (Kelvin)',
+            'Using °C instead of Kelvin in temperature scaling of sound speed.'
           ),
-          'Current Electricity': makeChapter(
+          '9. Physical Optics': ch(
+            ['Interference', 'diffraction', 'polarization'],
             [
-              'Electric current is rate of charge flow (I = Q/t); Ohm’s law gives V = IR for ohmic conductors at constant temperature.',
-              'Series circuits share the same current; parallel circuits share the same voltage across branches.'
+              'Coherent light produces interference fringes (constructive vs. destructive) and diffraction patterns.',
+              'Polarization occurs only in transverse waves (such as light), restricting electric-field oscillations.'
             ],
             [
-              'Equivalent resistance: add directly in series (R_eq = R₁ + R₂ + ...); use 1/R_eq = 1/R₁ + 1/R₂ + ... in parallel.',
-              'Power & brightness questions: compare P = I²R in series vs. P = V²/R in parallel.'
+              'Check path difference (nλ vs. (n+½)λ) and fringe width formula Δy = λL/d.'
             ],
-            'I = Q/t  |  V = IR  |  R_series = ΣR  |  P = VI = I²R = V²/R',
-            'In parallel circuits, adding another resistor lowers total resistance and increases total current.'
+            'Δy = λL/d  |  Constructive: Δx = nλ  |  Grating: d sinθ = nλ',
+            'Claiming sound waves can be polarized (longitudinal waves cannot be polarized).'
           ),
-          'Electromagnetism & Modern Physics': makeChapter(
+          '10. Optical Instruments': ch(
+            ['Microscope', 'telescope', 'lenses'],
             [
-              'Moving charges experience magnetic force F = q(v × B); current-carrying wires experience F = BIL sinθ.',
-              'Faraday’s and Lenz’s laws describe induced EMF from changing magnetic flux and opposition to the change causing it.'
+              'Snell’s law governs refraction; total internal reflection requires n₁ > n₂ and angle of incidence > critical angle.',
+              'Lenses and mirrors follow focal/image relations and angular magnification principles in microscopes and telescopes.'
             ],
             [
-              'Right-hand rule questions: determine direction of magnetic force or induced current carefully before picking options.',
-              'Photoelectric & decay questions: check threshold frequency/work function and half-life remaining fraction (1/2)ⁿ.'
+              'Apply consistent sign conventions for p, q, and f before computing image position or magnification.'
             ],
-            'F_m = qvB sinθ  |  F_wire = BIL sinθ  |  ε = -N(ΔΦ/Δt)  |  N = N₀(1/2)ⁿ',
-            'A stationary charge (v = 0) or a charge moving parallel to B (θ = 0° or 180°) feels zero magnetic force.'
+            '1/f = 1/p + 1/q  |  n₁ sinθ₁ = n₂ sinθ₂  |  sin(i_c) = n₂/n₁ (n₁ > n₂)',
+            'Forgetting that total internal reflection requires light moving from denser to rarer medium.'
+          ),
+          '11. Heat and Thermodynamics': ch(
+            ['Temperature', 'heat', 'gas laws', 'thermodynamics'],
+            [
+              'First law Q = ΔU + W expresses energy conservation across thermodynamic processes.',
+              'Ideal gas law (PV = nRT) uses Kelvin temperature; Carnot efficiency sets the upper thermal limit between hot and cold reservoirs.'
+            ],
+            [
+              'Convert Celsius to Kelvin (K = °C + 273) for gas laws and Carnot efficiency.',
+              'Identify adiabatic (Q = 0), isothermal (ΔU = 0 for ideal gas), and isochoric (W = 0) conditions.'
+            ],
+            'Q = ΔU + W  |  PV = nRT  |  η_Carnot = 1 - T_C/T_H (T in K)',
+            'Plugging °C directly into gas laws or Carnot efficiency formulas.'
+          ),
+          '12. Electrostatics': ch(
+            ["Coulomb's law", 'electric fields', 'potential'],
+            [
+              'Coulomb force and electric field follow inverse-square scaling (1/r²); electric potential scales as 1/r.',
+              'Capacitors store electrostatic energy; series and parallel rules for capacitors are opposite to resistors.'
+            ],
+            [
+              'Add electric fields as vectors and potentials as scalars (preserving positive/negative signs).'
+            ],
+            'F = k|q₁q₂|/r²  |  E = k|q|/r²  |  V = kq/r  |  U = ½CV²',
+            'Applying resistor series/parallel formulas directly to capacitors.'
+          ),
+          '13. Current Electricity': ch(
+            ["Ohm's law", 'resistance', 'circuits', "Kirchhoff's laws"],
+            [
+              'Current I = Q/t; Ohm’s law V = IR; terminal potential difference V = ε - Ir accounts for internal resistance.',
+              'Series, parallel, Kirchhoff’s laws, and balanced Wheatstone bridge govern DC circuits.'
+            ],
+            [
+              'Simplify series/parallel blocks step-by-step; remember stretching a wire to n× length at constant volume scales R by n².'
+            ],
+            'R = ρL/A  |  V = ε - Ir  |  P = VI = I²R = V²/R  |  R₁/R₂ = R₃/R₄ (balanced bridge)',
+            'Assuming terminal voltage always equals EMF even when current flows through internal resistance.'
+          ),
+          '14. Electromagnetism': ch(
+            ['Magnetic fields', 'force on charges', 'motors'],
+            [
+              'Magnetic force on moving charge is F = qvB sinθ and on current wire is F = BIL sinθ.',
+              'Charged particles in perpendicular uniform B move in circles (r = mv/(qB)); current loops experience torque.'
+            ],
+            [
+              'Use right-hand rules carefully; note magnetic force is perpendicular to velocity and does zero work.'
+            ],
+            'F = qvB sinθ  |  F = BIL sinθ  |  r = mv/(qB)',
+            'Thinking magnetic force speeds up or slows down a charge in a uniform magnetic field (it changes direction, not speed).'
+          ),
+          '15. Electromagnetic Induction': ch(
+            ["Faraday's law", "Lenz's law", 'transformers'],
+            [
+              'Changing magnetic flux induces EMF (ε = -N ΔΦ/Δt); Lenz’s law reflects opposition to flux change and energy conservation.',
+              'Transformers step AC voltage up or down according to turns ratio N_s / N_p.'
+            ],
+            [
+              'Use V_s/V_p = N_s/N_p = I_p/I_s for ideal transformers.'
+            ],
+            'ε = -N(ΔΦ/Δt)  |  V_s/V_p = N_s/N_p',
+            'Expecting a standard transformer to work on steady direct current (DC).'
+          ),
+          '16. Alternating Current': ch(
+            ['AC circuits', 'reactance', 'impedance'],
+            [
+              'RMS values equal peak / √2; inductive reactance (X_L = 2πfL) rises with frequency while capacitive reactance (X_C = 1/(2πfC)) falls.',
+              'Series RLC resonance occurs when X_L = X_C, minimizing impedance (Z = R) and maximizing current.'
+            ],
+            [
+              'Track how changing frequency f affects X_L, X_C, impedance Z, and power factor cosφ.'
+            ],
+            'I_rms = I₀/√2  |  X_L = 2πfL  |  X_C = 1/(2πfC)  |  Z = √(R² + (X_L - X_C)²)',
+            'Confusing X_L with X_C when frequency increases or decreases.'
+          ),
+          '17. Physics of Solids': ch(
+            ['Crystal structure', 'mechanical properties'],
+            [
+              'Crystalline solids have ordered periodic lattices; stress, strain, and elastic moduli describe mechanical deformation.'
+            ],
+            [
+              'Check units: stress is Pa (N/m²), strain is unitless, and Young’s modulus Y = stress/strain.'
+            ],
+            'Stress = F/A  |  Strain = ΔL/L  |  Y = (FL)/(AΔL)',
+            'Treating strain as having units or confusing stress with force.'
+          ),
+          '18. Electronics': ch(
+            ['Semiconductors', 'diodes', 'transistors', 'logic gates'],
+            [
+              'Doped semiconductors (n-type, p-type) form p-n junctions used in diodes and rectification; transistors amplify/switch.',
+              'Logic gates (AND, OR, NOT, NAND, NOR, XOR, XNOR) follow deterministic Boolean truth tables.'
+            ],
+            [
+              'Evaluate gates step-by-step using input combinations; remember NAND and NOR are universal gates.'
+            ],
+            'I_E = I_B + I_C  |  β = ΔI_C / ΔI_B',
+            'Thinking doped semiconductors have net electric charge (they are electrically neutral).'
+          ),
+          '19. Dawn of Modern Physics': ch(
+            ['Relativity', 'photons', 'photoelectric effect'],
+            [
+              'Photons carry energy E = hf = hc/λ; photoelectric emission needs frequency above threshold f₀.',
+              'Maximum photoelectron kinetic energy depends on frequency (hf - φ), whereas current above threshold scales with intensity.'
+            ],
+            [
+              'Separate frequency/energy effects (K_max) from intensity effects (number of photons / current).'
+            ],
+            'E = hf = hc/λ  |  K_max = hf - φ = eV₀  |  λ = h/p',
+            'Assuming brighter light below threshold frequency ejects photoelectrons (it does not).'
+          ),
+          '20. Atomic Spectra': ch(
+            ['Atomic models', 'energy levels', 'spectra'],
+            [
+              'Quantized atomic orbits produce discrete emission/absorption lines (Lyman UV, Balmer visible, Paschen IR).'
+            ],
+            [
+              'Match transition series to lower orbit n_f and relate ΔE to photon frequency/wavelength.'
+            ],
+            'ΔE = E_high - E_low = hf = hc/λ',
+            'Forgetting that bound electron energies are negative and emission occurs when dropping to a lower level.'
+          ),
+          '21. Nuclear Physics': ch(
+            ['Radioactivity', 'nuclear reactions', 'binding energy'],
+            [
+              'Nuclei decay via α, β, and γ emission; half-life T₁/₂ governs exponential decay N = N₀(1/2)ⁿ.',
+              'Mass defect converts to binding energy via E = Δmc²; fission splits heavy nuclei and fusion joins light nuclei.'
+            ],
+            [
+              'Find number of half-lives n = t/T₁/₂ first, then multiply by (1/2)ⁿ.'
+            ],
+            'N = N₀(1/2)ⁿ  |  n = t / T₁/₂  |  T₁/₂ = 0.693 / λ  |  E = Δmc²',
+            'Thinking γ emission changes mass number A or atomic number Z (it changes neither).'
           )
         }
       },
-      Mathematics: {
-        overview: 'Comprehensive chapters covering functions, calculus, algebra, trigonometry, analytical geometry, and vectors.',
+      'English': {
+        overview: '5 domains across Grammar, Vocabulary, Sentence Correction, Reading Comprehension, and Verbal Reasoning.',
         chapters: {
-          'Functions & Limits': makeChapter(
+          'Grammar': ch(
+            ['Parts of Speech', 'Nouns, Pronouns, Verbs and Adjectives', 'Tenses', 'Subject-Verb Agreement', 'Articles (A, An, The)', 'Prepositions', 'Conjunctions', 'Active and Passive Voice', 'Direct and Indirect Speech', 'Conditional Sentences', 'Modals', 'Sentence Structure', 'Punctuation'],
             [
-              'A function assigns each input x in its domain to a single output f(x) in its range.',
-              'Limits describe the value f(x) approaches as x gets close to a point; indeterminate forms (0/0, ∞/∞) need algebraic or limit simplification.'
+              'Parts of speech and sentence structure depend on grammatical function and clause roles.',
+              'Verbs must agree in number with the true subject and match timeline/aspect cues (tenses, conditionals, modals, voice, speech).',
+              'Articles follow spoken sound (a/an) and specificity (the); prepositions and conjunctions link phrases/clauses accurately.'
             ],
             [
-              'Domain restrictions: exclude values making denominators zero or expressions inside even roots negative.',
-              'Limit evaluation: factor and cancel common terms, rationalize radicals, or divide numerator and denominator by highest power of x as x → ∞.'
+              'Strip prepositional/parenthetical phrases to find the true subject for verb agreement.',
+              'Match conditional clauses (zero/first/second/third) and keep tense intact when converting active ↔ passive voice.',
+              'Backshift tenses/time markers in indirect speech after past reporting verbs and convert questions to statement order.'
             ],
-            'lim(x→a) [f(x)/g(x)]  |  lim(θ→0) (sinθ)/θ = 1 (θ in radians)',
-            'In lim(θ→0) (sinθ)/θ = 1, θ must be in radians, not degrees.'
+            'for + duration | since + start point  |  a/an by initial sound  |  Passive: be + V3',
+            'Matching verb to nearest noun instead of head subject, or keeping question word order in indirect questions.'
           ),
-          'Differentiation': makeChapter(
+          'Vocabulary': ch(
+            ['Synonyms', 'Antonyms', 'One-word Substitution', 'Idioms and Phrases', 'Phrasal Verbs', 'Commonly Confused Words', 'Word Meanings', 'Contextual Vocabulary'],
             [
-              'Derivative gives instantaneous rate of change and tangent slope dy/dx.',
-              'Core rules: power rule, product rule, quotient rule, and chain rule for composite functions.'
+              'Synonyms match close meaning and tone; antonyms capture opposite meaning; one-word substitutions compress exact definitions.',
+              'Idioms and phrasal verbs carry idiomatic meanings beyond literal word-by-word definitions.',
+              'Commonly confused words and contextual clues require checking exact meaning, part of speech, and surrounding logic.'
             ],
             [
-              'Prep before differentiating: rewrite roots/fractions as powers (e.g., 1/x = x⁻¹, √x = x¹/²).',
-              'Tangent & extrema questions: find f′(x), plug in x for slope, or set f′(x) = 0 for stationary points.'
+              'Confirm whether the prompt asks for a synonym or antonym before eliminating choices.',
+              'Use contrast/support words in context to deduce tone and meaning of unfamiliar words.'
             ],
-            'd/dx(xⁿ) = nxⁿ⁻¹  |  d/dx[f(g(x))] = f′(g(x))·g′(x)  |  d/dx(eˣ) = eˣ  |  d/dx(ln x) = 1/x',
-            'Forgetting to multiply by the inner derivative g′(x) in chain-rule questions is a common error.'
+            'Contrast cues: although, however, yet  |  Support cues: moreover, therefore, similarly',
+            'Picking a synonym when an antonym is requested, or confusing homophones like affect/effect and principal/principle.'
           ),
-          'Integration': makeChapter(
+          'Sentence Correction': ch(
+            ['Error Detection', 'Sentence Completion', 'Correct Use of Tenses', 'Correct Use of Prepositions', 'Subject-Verb Agreement', 'Sentence Improvement', 'Identifying Grammatical Errors'],
             [
-              'Indefinite integration is the reverse of differentiation (+ C); definite integration evaluates net signed area between limits a and b.',
-              'Substitution reverses chain rule; integration by parts handles products when substitution does not fit directly.'
+              'Sentence correction tests spotting and fixing grammar, agreement, tense, preposition, parallelism, and modifier errors.',
+              'Sentence completion and improvement require preserving meaning while choosing the cleanest, most idiomatic option.'
             ],
             [
-              'Reverse-derivative check: differentiate your candidate answer to verify it matches the integrand.',
-              'Definite integrals: evaluate antiderivative at upper limit minus lower limit, F(b) - F(a).'
+              'Check verbs (agreement & tense) and pronouns first, then parallelism, modifiers, and prepositions.',
+              'Compare answer choices by what changes between them and eliminate any choice introducing a new error.'
             ],
-            '∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ -1)  |  ∫(1/x) dx = ln|x| + C  |  ∫ₐᵇ f(x) dx = F(b) - F(a)',
-            'For n = -1, ∫x⁻¹ dx is ln|x| + C, not x⁰/0.'
+            'Checklist: Subject-Verb → Tense/Form → Pronouns → Parallelism/Modifiers → Prepositions',
+            'Overlooking a subtle grammar flaw because the sentence sounds familiar, or changing intended meaning during improvement.'
           ),
-          'Matrices & Determinants': makeChapter(
+          'Reading Comprehension': ch(
+            ['Reading Passages', 'Finding Main Ideas', 'Understanding Context', 'Identifying Supporting Details', 'Drawing Conclusions', 'Making Inferences'],
             [
-              'Matrix multiplication AB requires columns of A to equal rows of B; matrix multiplication is generally non-commutative (AB ≠ BA).',
-              'A square matrix is singular when det(A) = 0 (no inverse); non-singular when det(A) ≠ 0.'
+              'Passages test main idea (central thesis), explicit supporting details, contextual word meaning, conclusions, and inferences.',
+              'Strong answers stay anchored in the text rather than importing outside opinions or extreme claims.'
             ],
             [
-              '2×2 determinant & inverse: det([[a,b],[c,d]]) = ad - bc; swap a and d, negate b and c, and divide by ad - bc.',
-              'Dimension check: write dimensions (m × n) · (n × p) → (m × p) immediately before multiplying.'
+              'Separate broad main ideas from narrow examples; verify supporting details directly against the passage.',
+              'Treat inferences as text-supported deductions—reject extreme words like "always" or "never" unless backed by text.'
             ],
-            'det([[a,b],[c,d]]) = ad - bc  |  A⁻¹ = adj(A)/det(A) (det(A) ≠ 0)',
-            'AD minus BC—do not mix up the order of the diagonals in a 2×2 determinant.'
+            'Main Idea = whole point  |  Detail = stated fact  |  Inference = text-backed deduction',
+            'Over-inferring beyond what the passage supports or picking an option contradicted by the text.'
           ),
-          'Trigonometry': makeChapter(
+          'Verbal Reasoning': ch(
+            ['Analogies', 'Sentence Arrangement', 'Logical Sentence Completion', 'Paragraph Completion', 'Choosing the Most Appropriate Word'],
             [
-              'Trigonometric ratios relate angles and sides in right triangles; unit circle extends them to all angles and quadrants.',
-              'Pythagorean, double-angle, and sum/difference identities simplify equations and expressions.'
+              'Analogies match identical relationships in the same order; sentence/paragraph arrangement builds logical flow.',
+              'Logical/paragraph completion and word choice test coherence, transitions, and exact contextual fit.'
             ],
             [
-              'Quadrant sign check: use All-Sine-Tangent-Cosine (ASTC) to check signs outside 0°–90°.',
-              'Identity substitution: replace sin²θ + cos²θ with 1 or tanθ with sinθ/cosθ to simplify.'
+              'State the exact relationship between the analogy pair in a short sentence and test options in the same direction.',
+              'Find the opening/anchor sentence in arrangements and track pronouns/transitions across adjacent sentences.'
             ],
-            'sin²θ + cos²θ = 1  |  1 + tan²θ = sec²θ  |  sin(2θ) = 2sinθ cosθ  |  cos(2θ) = cos²θ - sin²θ',
-            'Check whether the question gives angles in degrees or radians before computing.'
-          ),
-          'Conic Sections & Vectors': makeChapter(
-            [
-              'Parabola, circle, ellipse, and hyperbola are defined by geometric locus properties and standard equations.',
-              'Vectors have magnitude and direction; dot product gives a scalar (a·b = |a||b|cosθ) and cross product gives a perpendicular vector.'
-            ],
-            [
-              'Conic identification: look at signs and coefficients of x² and y² in standard/general conic equations.',
-              'Orthogonality/collinearity: dot product = 0 means perpendicular; parallel vectors have proportional components.'
-            ],
-            '(x - h)² + (y - k)² = r²  |  a·b = a₁b₁ + a₂b₂ + a₃b₃  |  |a × b| = |a||b|sinθ',
-            'Dot product is a scalar, whereas cross product is a vector.'
+            'Analogy: A : B :: C : D (same relation & direction)',
+            'Reversing analogy direction (e.g., cause:effect matched to effect:cause) or ignoring transition words.'
           )
         }
       },
-      Chemistry: {
-        overview: 'Essential physical, inorganic, and organic chemistry chapters for entry test preparation.',
+      'Chemistry': {
+        overview: '28 chapters across 1st Year (Basic Concepts through Reaction Kinetics) and 2nd Year (Periodic Classification through Environmental Chemistry).',
         chapters: {
-          'Stoichiometry & Mole Concept': makeChapter(
+          '1. Basic Concepts': ch(
+            ['Mole concept', "Avogadro's number", 'empirical and molecular formulas'],
             [
-              'One mole equals 6.022 × 10²³ particles; molar mass (g/mol) links mass in grams to moles.',
-              'Balanced equations give mole ratios between reactants and products; limiting reactant controls maximum product formed.'
+              'Mole links mass (g) and particle count via molar mass and Avogadro’s number (6.022 × 10²³).',
+              'Empirical formula gives simplest integer atom ratio; molecular formula is an integer multiple n of empirical formula.'
             ],
             [
-              'Three-step mole bridge: grams → moles (÷ molar mass) → mole ratio from balanced equation → target unit.',
-              'Limiting reagent questions: compute moles of each reactant available and compare against required stoichiometric ratio.'
+              'Convert mass → moles → mole ratio → target unit; find limiting reactant from available moles vs. equation ratio.'
             ],
-            'n = m / M  |  N = n × N_A  |  At STP (ideal gas): V_m = 22.414 L/mol',
-            'Always balance the chemical equation first—using unbalanced coefficients breaks mole ratios.'
+            'n = m/M  |  N = n·N_A  |  Molecular Formula = n × (Empirical Formula)',
+            'Using unbalanced equations for mole ratios or assuming the smaller starting mass is always the limiting reactant.'
           ),
-          'Atomic Structure': makeChapter(
+          '2. Experimental Techniques': ch(
+            ['Filtration', 'crystallization', 'distillation', 'chromatography'],
             [
-              'Atoms consist of protons and neutrons in the nucleus with electrons in orbitals described by four quantum numbers (n, l, m_l, m_s).',
-              'Aufbau principle, Hund’s rule, and Pauli exclusion govern electron configurations.'
+              'Separations rely on differences in solubility, boiling point, phase partitioning, or adsorption affinity (R_f value).'
             ],
             [
-              'Quantum number checks: for a given principal shell n, azimuthal l ranges from 0 to n-1, and m_l ranges from -l to +l.',
-              'Ion electron counts: add electrons for negative charge, subtract for positive charge from atomic number Z.'
+              'Match separation technique to physical property difference; remember R_f is always less than 1.'
             ],
-            'Mass Number A = Z + n°  |  Max electrons in shell = 2n²  |  E = hν = hc/λ',
-            'Half-filled and completely filled subshells (such as d⁵ and d¹⁰) have extra stability.'
+            'R_f = (Distance moved by solute) / (Distance moved by solvent front) < 1',
+            'Reporting an R_f value greater than 1.'
           ),
-          'Chemical Bonding': makeChapter(
+          '3. Gases': ch(
+            ['Gas laws', 'ideal gas equation', 'kinetic molecular theory'],
             [
-              'Ionic bonding involves electron transfer and electrostatic attraction; covalent bonding involves shared electron pairs.',
-              'VSEPR theory predicts electron-pair geometry and molecular shape from bonding and lone pairs around the central atom.'
+              'Boyle’s, Charles’s, and ideal gas laws govern P, V, T, and n; Dalton’s law covers partial pressures; Graham’s law covers effusion/diffusion.'
             ],
             [
-              'Polarity check: first check bond polarity (electronegativity difference), then check molecular symmetry.',
-              'Hybridization shortcut: count sigma bonds + lone pairs on central atom (2 → sp, 3 → sp², 4 → sp³).'
+              'Convert °C to Kelvin first; in Graham’s law, effusion/diffusion rate is inversely proportional to √M.'
             ],
-            'Bond Order = ½(N_bonding - N_antibonding)  |  Formal Charge = V - (L + B/2)',
-            'Symmetric molecules like CO₂ and CH₄ are non-polar overall even when individual bonds are polar.'
+            'PV = nRT  |  P₁V₁/T₁ = P₂V₂/T₂ (T in K)  |  r₁/r₂ = √(M₂/M₁)',
+            'Using Celsius in Charles’s law or PV = nRT.'
           ),
-          'Thermodynamics & Energetics': makeChapter(
+          '4. Liquids and Solids': ch(
+            ['Intermolecular forces', 'properties of liquids and solids'],
             [
-              'Enthalpy change (ΔH) at constant pressure equals heat absorbed/released; ΔH < 0 is exothermic and ΔH > 0 is endothermic.',
-              'Hess’s law states enthalpy change is path-independent across multi-step reactions.'
+              'Stronger intermolecular forces (H-bonding, dipole-dipole, dispersion) raise boiling point and viscosity while lowering vapor pressure.'
             ],
             [
-              'Hess’s law manipulation: flip an equation to change the sign of ΔH; multiply an equation by k to multiply ΔH by k.',
-              'Enthalpy of reaction from formation: ΔH°_rxn = ΣνΔH°_f(products) - ΣνΔH°_f(reactants).'
+              'Compare intermolecular attractions and molecular geometry to rank boiling points and vapor pressures.'
             ],
-            'ΔH°_rxn = ΣΔH°_f(products) - ΣΔH°_f(reactants)  |  ΔG = ΔH - TΔS',
-            'Reversing a reaction flips the sign of ΔH—do not forget to change + to - or - to +.'
+            'Stronger IMF → Higher Boiling Point & Viscosity, Lower Vapor Pressure',
+            'Assuming higher boiling point means higher vapor pressure at a given temperature (it means lower vapor pressure).'
           ),
-          'Chemical Equilibrium & Electrochemistry': makeChapter(
+          '5. Atomic Structure': ch(
+            ['Atomic models', 'quantum numbers', 'electronic configuration'],
             [
-              'Dynamic equilibrium occurs when forward and reverse reaction rates become equal while macroscopic concentrations stay constant.',
-              'Le Chatelier’s principle predicts how equilibrium shifts when concentration, pressure (gases), or temperature changes.'
+              'Quantum numbers (n, l, m_l, m_s) define orbitals and spin; Aufbau, Pauli, and Hund’s rules govern electron filling.'
             ],
             [
-              'Pressure shift on gases: increasing pressure favors the side with fewer moles of gas.',
-              'Electrochemistry: oxidation occurs at anode, reduction at cathode; galvanic/voltaic cells have E°_cell > 0.'
+              'Check n > l and |m_l| ≤ l; remove outer-shell (4s before 3d) electrons when forming transition metal cations.'
             ],
-            'K_c = [products]^coeff / [reactants]^coeff  |  E°_cell = E°_cathode - E°_anode',
-            'Pure solids and pure liquids are omitted from equilibrium constant expressions (K_c and K_p).'
+            'l = 0..(n-1)  |  m_l = -l..+l  |  Max shell e⁻ = 2n²',
+            'Forgetting Cr (3d⁵ 4s¹) and Cu (3d¹⁰ 4s¹) exceptions or removing 3d before 4s.'
           ),
-          'Organic Chemistry Basics': makeChapter(
+          '6. Chemical Bonding': ch(
+            ['Ionic, covalent and coordinate bonds', 'VSEPR theory'],
             [
-              'Carbon forms four covalent bonds and chains/rings (catenation); functional groups determine characteristic reactions.',
-              'Isomerism includes structural isomers (same formula, different connectivity) and stereoisomers (spatial arrangement).'
+              'Ionic transfer, covalent sharing, and coordinate dative bonds determine structure; VSEPR predicts molecular geometry from bond/lone pairs.'
             ],
             [
-              'Reaction type spotting: alkanes undergo free-radical substitution; alkenes undergo electrophilic addition.',
-              'Naming/structure checks: locate the principal functional group and longest carbon chain.'
+              'Count bonding and lone pairs around the central atom; check symmetry for net dipole moment.'
+            ],
+            'Steric # (σ + lone pairs): 2 → sp, 3 → sp², 4 → sp³',
+            'Calling symmetrical molecules like CO₂ or CCl₄ polar because their individual bonds are polar.'
+          ),
+          '7. Thermochemistry': ch(
+            ['Enthalpy', 'heat of reaction', "Hess's law"],
+            [
+              'Exothermic reactions have ΔH < 0; endothermic have ΔH > 0; Hess’s law sums enthalpy changes across reaction steps.'
+            ],
+            [
+              'Flip sign of ΔH when reversing a reaction; multiply ΔH when scaling coefficients.'
+            ],
+            'ΔH°_rxn = ΣνΔH°_f(products) - ΣνΔH°_f(reactants)',
+            'Forgetting to flip the sign of ΔH when reversing an equation.'
+          ),
+          '8. Chemical Equilibrium': ch(
+            ['Equilibrium constant', "Le Chatelier's principle"],
+            [
+              'At dynamic equilibrium, forward and reverse rates match; Le Chatelier’s principle predicts shifts from concentration, pressure, or temperature changes.'
+            ],
+            [
+              'Omit pure solids and liquids from K_c; remember only temperature changes K_c (catalysts do not).'
+            ],
+            'K_p = K_c(RT)^(Δn_g)',
+            'Thinking a catalyst shifts equilibrium position or changes K_c.'
+          ),
+          '9. Solutions': ch(
+            ['Concentration', 'molarity', 'solubility'],
+            [
+              'Molarity uses L of solution; molality uses kg of solvent; colligative properties depend on solute particle count (van ’t Hoff factor i).'
+            ],
+            [
+              'Check whether denominator is volume of solution (M) or mass of solvent (m), and include electrolyte dissociation.'
+            ],
+            'M = mol / L_sol  |  m = mol / kg_solvent  |  ΔT_b = i K_b m',
+            'Confusing mass of solvent with mass of solution in molality.'
+          ),
+          '10. Electrochemistry': ch(
+            ['Oxidation', 'reduction', 'electrochemical cells'],
+            [
+              'Oxidation is electron loss (anode); reduction is electron gain (cathode); galvanic cells generate current spontaneously (E°_cell > 0).'
+            ],
+            [
+              'Assign oxidation numbers carefully and check whether the cell is galvanic/voltaic or electrolytic.'
+            ],
+            'E°_cell = E°_cathode - E°_anode',
+            'Swapping anode/cathode signs between galvanic and electrolytic cells.'
+          ),
+          '11. Reaction Kinetics': ch(
+            ['Rate of reaction', 'activation energy', 'catalysts'],
+            [
+              'Rate law R = k[A]^m[B]^n uses experimental orders; catalysts lower activation energy E_a.'
+            ],
+            [
+              'Find order from rate data rather than reaction coefficients, and match units of k to overall order.'
+            ],
+            'Order n → k units: (mol/L)^(1-n) · s⁻¹',
+            'Assuming reaction order always equals balanced equation coefficients.'
+          ),
+          '12. Periodic Classification': ch(
+            ['Periodic trends', 'atomic and ionic radii'],
+            [
+              'Across periods, atomic radius shrinks and IE/EN generally rise; down groups, radius grows and IE/EN generally fall.'
+            ],
+            [
+              'Compare isoelectronic ions by nuclear charge Z; cations are smaller than parent atoms and anions are larger.'
+            ],
+            'Anion radius > Neutral atom > Cation radius (same element)',
+            'Thinking cations are larger than neutral atoms.'
+          ),
+          '13. s-Block Elements': ch(
+            ['Properties and reactions of Group 1 and 2 elements'],
+            [
+              'Alkali metals (+1) and alkaline earth metals (+2) show clear trends in reactivity, oxide types, and thermal stability.'
+            ],
+            [
+              'Recall Li normal oxide vs. Na peroxide vs. K/Rb/Cs superoxides, and diagonal relationships (Li-Mg, Be-Al).'
+            ],
+            'Group 1: +1 oxidation state  |  Group 2: +2 oxidation state',
+            'Assuming lithium forms a superoxide like potassium.'
+          ),
+          '14. Group IIIA and IVA': ch(
+            ['Properties and compounds of important elements'],
+            [
+              'Covers boron/aluminum compounds, carbon allotropes (diamond vs. graphite), silicones, and the inert pair effect in heavier elements.'
+            ],
+            [
+              'Spot amphoteric oxides/hydroxides and note boric acid’s Lewis acid behavior.'
+            ],
+            'Inert pair effect: lower oxidation state (+1 for Tl, +2 for Pb) stabilizes down heavier groups',
+            'Treating boric acid (H₃BO₃) as a triprotic acid rather than a Lewis acid accepting OH⁻.'
+          ),
+          '15. Group VA and VIA': ch(
+            ['Nitrogen, phosphorus, oxygen and sulfur'],
+            [
+              'Covers NH₃, HNO₃, phosphorus allotropes, O₃/H₂O₂, sulfur allotropes, and H₂SO₄ industrial/chemical behavior.'
+            ],
+            [
+              'Track oxidation states and distinguish oxidizing vs. dehydrating roles of concentrated H₂SO₄.'
+            ],
+            'Haber (NH₃) & Contact (H₂SO₄) core industrial reactions',
+            'Confusing white phosphorus reactivity/toxicity with red phosphorus.'
+          ),
+          '16. Halogens and Noble Gases': ch(
+            ['Properties, reactions and compounds'],
+            [
+              'Oxidizing power peaks at F₂; HX acid strength in water increases from HF to HI; noble gases form special compounds like xenon fluorides.'
+            ],
+            [
+              'Use halogen displacement series and bond-strength/hydration logic for HX acid strength.'
+            ],
+            'Oxidizing power: F₂ > Cl₂ > Br₂ > I₂  |  HX acidity in water: HI > HBr > HCl > HF',
+            'Assuming HF is the strongest acid among hydrogen halides because fluorine is most electronegative.'
+          ),
+          '17. Transition Elements': ch(
+            ['Properties, oxidation states, complexes'],
+            [
+              'Variable oxidation states, colored complexes, catalysis, and magnetic moments come from d-electrons and coordination bonding.'
+            ],
+            [
+              'Count unpaired electrons in the metal ion’s d-subshell to check paramagnetism and spin-only magnetic moment.'
+            ],
+            'μ ≈ √(n(n+2)) BM (n = unpaired electrons)',
+            'Assuming d¹⁰ ions like Zn²⁺ or Cu⁺ have unpaired d-electrons.'
+          ),
+          '18. Fundamental Principles of Organic Chemistry': ch(
+            ['Functional groups', 'nomenclature', 'isomerism'],
+            [
+              'IUPAC naming prioritizes principal functional groups and lowest locants; isomerism spans structural and stereoisomers (cis/trans, optical).'
+            ],
+            [
+              'Find longest chain with principal functional group; check for four different groups for chirality or two different groups per alkene carbon for cis/trans.'
+            ],
+            'Max stereoisomers (asymmetric) ≈ 2ⁿ for n chiral centers',
+            'Predicting cis/trans isomerism when a double-bonded carbon has two identical groups.'
+          ),
+          '19. Aliphatic Hydrocarbons': ch(
+            ['Alkanes', 'alkenes and alkynes'],
+            [
+              'Alkanes undergo radical substitution; alkenes/alkynes undergo electrophilic addition (Markovnikov’s rule) and oxidation/ozonolysis.'
+            ],
+            [
+              'Match unsaturation and reagent conditions to addition, elimination, or radical pathways.'
             ],
             'Alkane: CₙH₂ₙ₊₂  |  Alkene: CₙH₂ₙ  |  Alkyne: CₙH₂ₙ₋₂',
-            'Addition across an unsymmetrical alkene follows Markovnikov’s rule for H-X addition.'
+            'Applying peroxide anti-Markovnikov rule to HCl/HI instead of HBr.'
+          ),
+          '20. Aromatic Hydrocarbons': ch(
+            ['Benzene', 'aromaticity and reactions'],
+            [
+              'Aromatic systems follow Hückel’s (4n+2) π-electron rule; substituents direct electrophilic substitution to ortho/para or meta positions.'
+            ],
+            [
+              'Identify whether an existing ring group is ortho/para or meta directing and activating or deactivating.'
+            ],
+            'Hückel rule: (4n + 2) π-electrons in planar cyclic conjugation',
+            'Forgetting that halogens are ortho/para directors even though they are deactivating.'
+          ),
+          '21. Alkyl Halides': ch(
+            ['Preparation and reactions'],
+            [
+              'Alkyl halides undergo SN1, SN2, E1, and E2 reactions depending on substrate structure, nucleophile/base strength, and solvent, and form Grignard reagents.'
+            ],
+            [
+              'Compare 1° vs. 3° halides and strong nucleophile/base vs. weak nucleophile/solvolysis.'
+            ],
+            'Reactivity order: R-I > R-Br > R-Cl > R-F',
+            'Exposing Grignard reagents (RMgX) to moisture/protic solvents, which destroys them into alkanes.'
+          ),
+          '22. Alcohols, Phenols and Ethers': ch(
+            ['Preparation and chemical properties'],
+            [
+              'Alcohol oxidation depends on 1°/2°/3° class; phenols are more acidic than alcohols due to phenoxide resonance; ethers cleave with strong acid.'
+            ],
+            [
+              'Classify the carbon attached to -OH first to predict oxidation products or Lucas test behavior.'
+            ],
+            'Acidity: Carboxylic acids > Phenols > H₂O > Alcohols',
+            'Assuming tertiary alcohols oxidize easily to ketones without breaking C-C bonds.'
+          ),
+          '23. Aldehydes and Ketones': ch(
+            ['Preparation and reactions'],
+            [
+              'Carbonyls undergo nucleophilic addition; aldehydes reduce Tollens/Fehling reagents, and α-hydrogens drive aldol condensation while absence of α-H favors Cannizzaro.'
+            ],
+            [
+              'Check for α-hydrogens and Tollens/Fehling reactivity to separate aldehydes and ketones.'
+            ],
+            'Aldehyde + [O] → Carboxylic acid  |  Ketone (mild [O]) → Resistant',
+            'Expecting formaldehyde or benzaldehyde to undergo normal aldol condensation without α-hydrogens.'
+          ),
+          '24. Carboxylic Acids': ch(
+            ['Properties and reactions'],
+            [
+              'Carboxylic acids form H-bonded dimers, show higher acidity than phenols/alcohols, and convert into esters, amides, acyl chlorides, and anhydrides.'
+            ],
+            [
+              'Electron-withdrawing groups stabilize carboxylate anions and increase acidity; electron-donating groups decrease acidity.'
+            ],
+            'EWG increases -COOH acidity; EDG decreases -COOH acidity',
+            'Confusing acid strength trends when comparing halogen-substituted acids.'
+          ),
+          '25. Amines': ch(
+            ['Classification', 'preparation and properties'],
+            [
+              'Amines (1°, 2°, 3°) act as bases via nitrogen’s lone pair; Hofmann bromamide reaction steps down carbon chain length by one carbon.'
+            ],
+            [
+              'Compare lone-pair availability (aliphatic vs. aromatic amines like aniline) and count carbons in Hofmann degradation.'
+            ],
+            'Hofmann bromamide: -CONH₂ → -NH₂ (loses 1 carbon as carbonate)',
+            'Assuming aniline is more basic than aliphatic amines (ring resonance makes aniline less basic).'
+          ),
+          '26. Macromolecules': ch(
+            ['Polymers', 'proteins', 'carbohydrates'],
+            [
+              'Addition vs. condensation polymers; amino acids linked by peptide bonds; carbohydrates (monosaccharides, disaccharides, polysaccharides).'
+            ],
+            [
+              'Match monomers and linkages (peptide, glycosidic, ester/amide) and distinguish reducing vs. non-reducing sugars.'
+            ],
+            'Peptide = amide bond  |  Carbohydrates = glycosidic bond',
+            'Treating sucrose as a reducing sugar or confusing starch/glycogen with cellulose.'
+          ),
+          '27. Common Chemical Industries': ch(
+            ['Important industrial processes'],
+            [
+              'Covers key raw materials, reactions, conditions, and outputs of major chemical industries (ammonia, sulfuric acid, sodium carbonate, fertilizers, etc.).'
+            ],
+            [
+              'Pair each industrial process name with its starting materials, key reaction/catalyst, and final product.'
+            ],
+            'Match Process ↔ Raw Materials ↔ Key Product',
+            'Mixing up Haber (NH₃), Contact (H₂SO₄), and Solvay (Na₂CO₃) outputs.'
+          ),
+          '28. Environmental Chemistry': ch(
+            ['Air and water pollution', 'environmental effects'],
+            [
+              'Covers air pollutants, acid rain, ozone depletion, greenhouse warming, water quality/BOD, and eutrophication.'
+            ],
+            [
+              'Connect specific pollutants/nutrients to ecological outcomes and pollution control.'
+            ],
+            'SO₂/NO_x → Acid rain  |  Excess N/P → Eutrophication',
+            'Assuming higher BOD means higher dissolved oxygen (higher BOD means greater oxygen demand by microbes).'
           )
         }
       },
-      Biology: {
-        overview: 'High-yield chapters across cell biology, metabolism, genetics, physiology, and ecology.',
+      'Biology': {
+        overview: '26 chapters across 1st Year (Biodiversity through Kingdom Animalia) and 2nd Year (Gaseous Exchange through Man and His Environment).',
         chapters: {
-          'Cell Structure & Division': makeChapter(
+          '1. Biodiversity': ch(
+            ['Classification', 'taxonomy', 'kingdoms'],
             [
-              'Prokaryotic cells lack membrane-bound nuclei and organelles; eukaryotic cells have compartmentalized organelles.',
-              'Mitosis maintains chromosome number (2n → 2n) for growth/repair; meiosis reduces chromosome number (2n → n) for gametes.'
+              'Taxonomic hierarchy and binomial nomenclature classify organisms; viruses are acellular obligate intracellular agents.'
             ],
             [
-              'Organelle function matching: tie structure directly to role (mitochondria → ATP/respiration, ribosome → protein synthesis, lysosome → digestion).',
-              'Cell cycle phase checks: identify where DNA replicates (S phase), chromosomes align (metaphase), or crossing over happens (meiosis prophase I).'
+              'Check cellular organization, nutrition, and cell wall type to assign organisms to kingdoms.'
             ],
-            'Mitosis: 1 division → 2 diploid cells (2n)  |  Meiosis: 2 divisions → 4 haploid cells (n)',
-            'Crossing over occurs in prophase I of meiosis, not in mitosis.'
+            'Hierarchy: Domain/Kingdom → Phylum → Class → Order → Family → Genus → Species',
+            'Placing viruses inside Whittaker’s five cellular kingdoms.'
           ),
-          'Biological Molecules & Enzymes': makeChapter(
+          '2. Bioenergetics': ch(
+            ['ATP', 'photosynthesis', 'respiration'],
             [
-              'Carbohydrates, lipids, proteins, and nucleic acids are the four major macromolecule classes with distinct monomers and bonds.',
-              'Enzymes are biological catalysts (mostly proteins) that lower activation energy without altering ΔG of the reaction.'
+              'Photosynthesis (light reactions & Calvin cycle) and respiration (glycolysis, Krebs cycle, ETC) drive ATP synthesis and energy flow.'
             ],
             [
-              'Monomer-to-polymer & bond matching: monosaccharides (glycosidic), amino acids (peptide), nucleotides (phosphodiester).',
-              'Inhibition questions: competitive inhibitors bind the active site and can be overcome by higher substrate concentration.'
+              'Match each pathway to its exact organelle/compartment and electron/energy carrier roles.'
             ],
-            'Enzyme lowers Activation Energy (E_a)  |  Rate increases up to optimum temp/pH, then drops on denaturation',
-            'Enzymes speed up attainment of equilibrium—they do not change the free energy of reactants or products.'
+            'Glycolysis: cytoplasm  |  Krebs: matrix  |  ETC: inner membrane / thylakoid',
+            'Assuming glycolysis requires molecular oxygen directly or happens inside mitochondria.'
           ),
-          'Bioenergetics': makeChapter(
+          '3. Biological Molecules': ch(
+            ['Carbohydrates', 'proteins', 'lipids', 'nucleic acids'],
             [
-              'Cellular respiration harvests energy from glucose via glycolysis, Krebs cycle/citric acid cycle, and oxidative phosphorylation.',
-              'Photosynthesis light reactions capture light energy (ATP, NADPH) and the Calvin cycle fixes carbon into sugars.'
+              'Water’s hydrogen bonding supports life; carbs, proteins, lipids, and nucleic acids have distinct monomers, bonds, and functions.'
             ],
             [
-              'Location matching: glycolysis occurs in cytoplasm; Krebs cycle in mitochondrial matrix; electron transport along inner mitochondrial/thylakoid membrane.',
-              'Aerobic vs. anaerobic: oxygen acts as the final electron acceptor in aerobic respiration.'
+              'Pair monomers with bonds and polymers; apply Chargaff’s rules (A=T, G=C) in double-stranded DNA.'
             ],
-            'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy  |  6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (light)',
-            'Glycolysis does not require oxygen directly and takes place in the cytosol.'
+            'DNA: A=T, G=C  |  RNA: U replaces T',
+            'Using Thymine in RNA or forgetting glycosidic vs. peptide vs. phosphodiester bond names.'
           ),
-          'Genetics & Inheritance': makeChapter(
+          '4. Cell Structure and Function': ch(
+            ['Cell organelles', 'prokaryotic and eukaryotic cells'],
             [
-              'Alleles are alternative forms of a gene; dominant alleles mask recessive alleles in heterozygotes, while codominance/incomplete dominance show distinct patterns.',
-              'Independent assortment and linkage determine how traits segregate together.'
+              'Prokaryotes lack membrane-bound nuclei/organelles; eukaryotic organelles divide labor across synthesis, transport, energy, and digestion.'
             ],
             [
-              'Cross ratio questions: monohybrid Aa × Aa gives 3:1 phenotype (1:2:1 genotype); test cross with aa reveals unknown dominant genotype.',
-              'Sex-linked traits: males (XY) express a single X-linked recessive allele directly.'
+              'Link each organelle directly to its biochemical job and distinguish plant vs. animal cell features.'
             ],
-            'Monohybrid F2 Phenotype: 3 : 1  |  Dihybrid F2 Phenotype (unlinked): 9 : 3 : 3 : 1',
-            'Check whether the question asks for phenotype ratio or genotype ratio before answering.'
+            'Prokaryote: 70S ribosomes, no nucleus  |  Eukaryote: membrane-bound organelles',
+            'Confusing rough ER (protein synthesis/folding) with smooth ER (lipids/detoxification).'
           ),
-          'Human Physiology & Ecology': makeChapter(
+          '5. Coordination and Control': ch(
+            ['Nervous system', 'hormones', 'receptors'],
             [
-              'Homeostasis keeps internal variables (temperature, blood glucose, water balance) within narrow limits via feedback loops.',
-              'In ecosystems, energy flows one way from producers to consumers/decomposers while nutrients cycle.'
+              'Neurons transmit rapid electrical/synaptic signals; hormones act via blood circulation and feedback loops; receptors detect stimuli.'
             ],
             [
-              'System pathway questions: trace blood flow (vena cava → right atrium → right ventricle → pulmonary artery → lungs → pulmonary vein → left side) or nerve impulse path.',
-              'Trophic/energy questions: only ~10% of energy typically transfers from one trophic level to the next.'
+              'Trace reflex arcs in order and distinguish fast nervous responses from slower endocrine responses.'
             ],
-            'Cardiac Output = HR × SV  |  Trophic Energy Transfer ≈ ~10% rule of thumb',
-            'Pulmonary artery carries deoxygenated blood; pulmonary vein carries oxygenated blood.'
+            'Stimulus → Receptor → Integrator → Effector → Response',
+            'Assuming myelin conducts continuously instead of enabling saltatory conduction at nodes of Ranvier.'
+          ),
+          '6. Enzymes': ch(
+            ['Enzyme action', 'factors affecting enzymes'],
+            [
+              'Enzymes lower activation energy E_a; temperature, pH, substrate concentration, and inhibitors regulate reaction rate.'
+            ],
+            [
+              'Contrast competitive vs. non-competitive inhibition and note denaturation at extreme temp/pH.'
+            ],
+            'Enzymes lower E_a without changing ΔG or equilibrium constant',
+            'Thinking enzymes change the free energy ΔG of a reaction.'
+          ),
+          '7. Evolution': ch(
+            ['Natural selection', 'theories of evolution'],
+            [
+              'Darwin’s natural selection vs. Lamarck’s acquired traits; anatomical homology vs. analogy and fossil/molecular evidence.'
+            ],
+            [
+              'Separate homologous structures (common origin) from analogous structures (convergent function).'
+            ],
+            'Homologous = common ancestry  |  Analogous = similar function, separate origin',
+            'Thinking individual organisms evolve within their own lifetime rather than populations across generations.'
+          ),
+          '8. Kingdom Prokaryotae': ch(
+            ['Bacteria', 'structure and reproduction'],
+            [
+              'Bacteria are prokaryotes with peptidoglycan cell walls, diverse shapes/metabolisms, binary fission, and genetic recombination.'
+            ],
+            [
+              'Identify bacterial structures and modes of genetic transfer (transformation, transduction, conjugation).'
+            ],
+            'Cell wall: peptidoglycan  |  Asexual division: binary fission',
+            'Treating bacterial plasmids as the main chromosome rather than extra circular DNA.'
+          ),
+          '9. Kingdom Protista': ch(
+            ['Characteristics and classification'],
+            [
+              'Eukaryotic protists include plant-like algae, fungus-like molds, and animal-like protozoa classified by motility and life cycles.'
+            ],
+            [
+              'Match locomotion structures or key examples (e.g., diatoms, Plasmodium) to protist groups.'
+            ],
+            'Protists = Eukaryotic organisms outside Plantae, Fungi, and Animalia',
+            'Classifying protists as prokaryotes.'
+          ),
+          '10. Fungi': ch(
+            ['Structure', 'reproduction and classification'],
+            [
+              'Fungi are absorptive heterotrophs with chitin cell walls, hyphae/mycelium, spores, and key symbioses (mycorrhizae, lichens).'
+            ],
+            [
+              'Check chitin cell wall and saprophytic/symbiotic roles across fungal groups.'
+            ],
+            'Fungal cell wall = chitin  |  Storage carb = glycogen',
+            'Assuming fungi are photosynthetic like plants.'
+          ),
+          '11. Kingdom Plantae': ch(
+            ['Plant classification and characteristics'],
+            [
+              'Alternation of generations across bryophytes (gametophyte dominant), seedless vascular plants, gymnosperms, and angiosperms (sporophyte dominant).'
+            ],
+            [
+              'Track dominant generation, vascular tissue, seeds/fruits, and monocot vs. dicot traits.'
+            ],
+            'Bryophytes: gametophyte dominant  |  Tracheophytes: sporophyte dominant',
+            'Thinking gymnosperms have enclosed fruits like angiosperms.'
+          ),
+          '12. Kingdom Animalia': ch(
+            ['Animal classification and characteristics'],
+            [
+              'Animals are multicellular heterotrophs without cell walls, organized by symmetry, germ layers, coelom, segmentation, and phylum traits.'
+            ],
+            [
+              'Match signature traits (choanocytes, cnidocytes, jointed legs, water vascular system, notochord) to phyla.'
+            ],
+            'Arthropoda = largest phylum  |  Chordata = notochord + dorsal hollow nerve cord',
+            'Treating sponges (Porifera) as having true tissues or calling echinoderms vertebrates.'
+          ),
+          '13. Gaseous Exchange': ch(
+            ['Respiration', 'lungs', 'gas exchange'],
+            [
+              'Breathing mechanics move air into/out of alveoli; O₂ and CO₂ diffuse along partial pressure gradients and transport in blood.'
+            ],
+            [
+              'Trace diaphragm/ribcage motion during inhalation vs. exhalation and blood gas transport forms.'
+            ],
+            'Gases diffuse down partial pressure gradients; most CO₂ travels as HCO₃⁻',
+            'Thinking the diaphragm domes upward during inhalation (it contracts and flattens downward).'
+          ),
+          '14. Homeostasis': ch(
+            ['Kidney', 'osmoregulation', 'excretion'],
+            [
+              'Negative feedback maintains internal balance; nephrons filter, reabsorb, and secrete to regulate water, ions, and wastes.'
+            ],
+            [
+              'Match nephron segments and hormones (such as ADH) to filtration, reabsorption, and urine concentration.'
+            ],
+            'Glomerulus/Bowman = filtration  |  PCT = bulk reabsorption  |  ADH = water retention',
+            'Confusing glomerular filtration (pressure-driven) with selective tubular reabsorption.'
+          ),
+          '15. Support and Movement': ch(
+            ['Skeleton', 'muscles', 'joints'],
+            [
+              'Axial/appendicular skeleton, joints, and sliding-filament muscle contraction (actin, myosin, Ca²⁺, ATP) enable movement.'
+            ],
+            [
+              'Identify joint types, antagonistic pairs, and Ca²⁺/ATP roles in muscle contraction.'
+            ],
+            'Ca²⁺ exposes myosin sites on actin; ATP powers cross-bridge cycling & detachment',
+            'Forgetting that ATP is also needed to detach myosin from actin.'
+          ),
+          '16. Coordination and Control': ch(
+            ['Brain', 'spinal cord', 'nervous system'],
+            [
+              'CNS (brain and spinal cord) and PNS (somatic and autonomic sympathetic/parasympathetic) coordinate reflexes, behavior, and vital functions.'
+            ],
+            [
+              'Match brain parts (cerebrum, cerebellum, medulla, hypothalamus) and autonomic branches to functions.'
+            ],
+            'Medulla = vital involuntary centers  |  Cerebellum = balance/coordination',
+            'Swapping sympathetic ("fight/flight") and parasympathetic ("rest/digest") responses.'
+          ),
+          '17. Reproduction': ch(
+            ['Human reproduction', 'reproductive systems'],
+            [
+              'Gametogenesis, reproductive anatomy, menstrual cycle hormones (FSH, LH, estrogen, progesterone), fertilization, and pregnancy.'
+            ],
+            [
+              'Track hormone roles across the cycle and pinpoint anatomical sites of gamete formation, fertilization, and implantation.'
+            ],
+            'LH surge → ovulation  |  Progesterone → maintains endometrium',
+            'Saying fertilization occurs in the uterus instead of the fallopian tube (oviduct).'
+          ),
+          '18. Growth and Development': ch(
+            ['Cell division', 'growth', 'development'],
+            [
+              'Plant meristems and phytohormones regulate growth; embryonic germ layers (ectoderm, mesoderm, endoderm) form tissues/organs.'
+            ],
+            [
+              'Map germ layers to organ systems and plant hormones to physiological effects.'
+            ],
+            'Ectoderm → nervous/epidermis  |  Mesoderm → muscle/bone/blood  |  Endoderm → gut/respiratory lining',
+            'Confusing growth-promoting gibberellins/auxins with dormancy/stress-linked abscisic acid.'
+          ),
+          '19. Chromosomes and DNA': ch(
+            ['DNA structure', 'genes', 'chromosomes'],
+            [
+              'DNA double helix, semiconservative replication (5′→3′), transcription to mRNA, and translation into proteins.'
+            ],
+            [
+              'Track antiparallel polarity, complementary bases, and codon/anticodon rules carefully.'
+            ],
+            'DNA synthesis direction: 5′ → 3′  |  A=T (2 H-bonds), G≡C (3 H-bonds)',
+            'Reading or writing strands without checking 5′ to 3′ direction.'
+          ),
+          '20. Cell Cycle': ch(
+            ['Mitosis and meiosis'],
+            [
+              'Interphase (G₁, S DNA synthesis, G₂) precedes mitosis (2n → 2×2n) or meiosis (2n → 4×n with crossing over in prophase I).'
+            ],
+            [
+              'Distinguish meiosis I homologous separation from meiosis II / mitosis sister-chromatid separation.'
+            ],
+            'Crossing over: Prophase I of meiosis  |  DNA replication: S phase',
+            'Saying crossing over happens in mitosis or DNA replicates during anaphase.'
+          ),
+          '21. Variation and Genetics': ch(
+            ['Mendelian genetics', 'inheritance'],
+            [
+              'Segregation, independent assortment, incomplete/codominance, multiple alleles (ABO), polygenic traits, and sex linkage.'
+            ],
+            [
+              'Check genotypic vs. phenotypic ratios and trace X-linked inheritance carefully.'
+            ],
+            'Monohybrid Aa×Aa: 3:1 phenotype (1:2:1 genotype)  |  Dihybrid unlinked: 9:3:3:1',
+            'Assuming a father passes an X-linked trait to his sons (he passes Y to sons and X to daughters).'
+          ),
+          '22. Biotechnology': ch(
+            ['Genetic engineering', 'applications'],
+            [
+              'Restriction enzymes, DNA ligase, vectors, PCR, gel electrophoresis, GMOs, and medical/agricultural applications.'
+            ],
+            [
+              'Match each enzyme/technique to its specific molecular function.'
+            ],
+            'Restriction enzyme = cuts DNA  |  DNA ligase = joins DNA  |  PCR = amplifies DNA',
+            'Swapping restriction enzymes and DNA ligase roles.'
+          ),
+          '23. Evolution': ch(
+            ['Evidence and mechanisms of evolution'],
+            [
+              'Mutation, gene flow, genetic drift (bottleneck, founder effect), stabilizing/directional/disruptive selection, and speciation.'
+            ],
+            [
+              'Distinguish random genetic drift (strong in small populations) from adaptive natural selection.'
+            ],
+            'Drift = chance allele shift (stronger in small populations)',
+            'Treating genetic drift as adaptive selection.'
+          ),
+          '24. Ecosystem': ch(
+            ['Food chains', 'food webs', 'energy flow'],
+            [
+              'Biotic/abiotic components, trophic levels, ecological pyramids, unidirectional energy flow, and nutrient cycling.'
+            ],
+            [
+              'Identify trophic levels and trace carbon/nitrogen cycle steps.'
+            ],
+            'Energy flows one-way (heat lost)  |  Nutrients recycle',
+            'Assuming energy recycles through an ecosystem the way carbon or nitrogen does.'
+          ),
+          '25. Some Major Ecosystems': ch(
+            ['Aquatic and terrestrial ecosystems'],
+            [
+              'Terrestrial biomes and aquatic zones (freshwater/marine, photic/aphotic) shaped by climate, light, and limiting factors.'
+            ],
+            [
+              'Match biome adaptations and aquatic zones to light, moisture, and temperature.'
+            ],
+            'Photic zone = sufficient light for photosynthesis  |  Aphotic = low/no light',
+            'Assuming all deserts are hot (cold deserts also exist).'
+          ),
+          '26. Man and His Environment': ch(
+            ['Pollution', 'conservation', 'environmental issues'],
+            [
+              'Pollution, deforestation, biodiversity loss, climate change, resource conservation, and sustainable practices.'
+            ],
+            [
+              'Link environmental causes to downstream effects and conservation solutions.'
+            ],
+            'Conservation & sustainable use protect biodiversity and ecosystem services',
+            'Treating all greenhouse effect as purely harmful rather than distinguishing natural vs. enhanced warming.'
           )
         }
       },
-      'Quantitative / Logic': {
-        overview: 'Quantitative reasoning, arithmetic shortcuts, series, data/word problems, and logical deduction.',
+      'Computer Science': {
+        overview: '9 chapters with high priority on Digital Logic and Design and Programming Fundamentals.',
         chapters: {
-          'Ratios, Proportions & Percentages': makeChapter(
+          '1. Fundamentals of Computer': ch(
+            ['Introduction to Computer', 'Generations of Computers', 'Types of Computers', 'Hardware and Software', 'Input and Output Devices', 'Memory and Storage Devices'],
             [
-              'Percentages express parts per hundred; percentage change compares change against the original base value.',
-              'Direct proportion moves in the same direction (y/x = k); inverse proportion moves in opposite directions (xy = k).'
+              'Computers process data via IPO cycle across generations (vacuum tubes, transistors, ICs, microprocessors, AI/ULSI) and device classes.',
+              'Hardware, system software (OS, drivers, translators), and application software work together with volatile RAM and non-volatile ROM/storage.'
             ],
             [
-              'Unit-part method: divide known quantity by its ratio share to get 1 part, then multiply by target share.',
-              'Successive percentage changes: multiply factors (e.g., +20% then -10% → × 1.2 × 0.9 = × 1.08, i.e., +8%).'
+              'Match generation hardware breakthroughs and device types to their roles; use binary powers (2¹⁰ = 1024) for storage conversions.'
             ],
-            '% Change = ((New - Original) / Original) × 100  |  Inverse: x₁y₁ = x₂y₂',
-            'A 20% increase followed by a 20% decrease does NOT return to the original value (1.2 × 0.8 = 0.96, a 4% net drop).'
+            '1 Byte = 8 bits  |  1 KB = 1024 B  |  1 MB = 1024 KB  |  1 GB = 1024 MB',
+            'Calling RAM non-volatile or ROM volatile.'
           ),
-          'Rate, Work & Time': makeChapter(
+          '2. Information Networks': ch(
+            ['Computer Networks', 'Types of Networks (LAN, MAN, WAN)', 'Network Topologies', 'Communication Protocols', 'Internet and Intranet'],
             [
-              'Work = Rate × Time, and Distance = Speed × Time.',
-              'Combined rates add when working together in the same direction and subtract when opposing (e.g., fill pipe vs. leak).'
+              'LAN, MAN, and WAN differ by geographic scale and ownership; topologies (Bus, Star, Ring, Mesh) trade off fault tolerance and cabling.',
+              'Protocols (TCP/IP, HTTP/HTTPS, DNS, FTP) enable communication across Internet (public) and Intranet (private) networks.'
             ],
             [
-              'Worker-days shortcut: total work = workers × days × hours/day when rate per worker is equal.',
-              'Average speed over equal distances: use harmonic mean 2v₁v₂/(v₁ + v₂), never simple average (v₁ + v₂)/2.'
+              'Identify network scope, topology failure points, and protocol responsibilities (e.g., DNS resolves domain names to IPs).'
             ],
-            'Work = Rate × Time  |  v_avg (equal distances) = 2v₁v₂ / (v₁ + v₂)',
-            'Average speed over two equal distances is 2v₁v₂/(v₁+v₂), not (v₁+v₂)/2.'
+            'Full mesh links = n(n-1)/2  |  DNS = domain-to-IP resolution',
+            'Confusing DNS (name resolution) with DHCP (dynamic IP assignment).'
           ),
-          'Number Series & Patterns': makeChapter(
+          '3. Data Communication': ch(
+            ['Data Transmission', 'Transmission Modes', 'Communication Channels', 'Bandwidth', 'Network Devices'],
             [
-              'Number and letter sequences follow arithmetic differences, geometric ratios, powers/squares, alternating sub-series, or position rules.',
-              'Write differences between consecutive terms first—first differences or second differences often reveal the pattern quickly.'
+              'Covers serial/parallel, synchronous/asynchronous transmission, simplex/half-duplex/full-duplex modes, guided/unguided media, and bandwidth.',
+              'Network devices operate across layers: Repeaters/Hubs, Switches (MAC/LAN forwarding), Routers (IP packet routing across networks), Gateways.'
             ],
             [
-              'Difference table: compute d₁ = t₂ - t₁, t₃ - t₂, ...; if d₁ varies, compute d₂.',
-              'Alternating check: separate odd-indexed (1st, 3rd, 5th) and even-indexed (2nd, 4th, 6th) terms if a single rule does not fit.'
+              'Check directionality for transmission modes and match each device to MAC vs. IP or signal regeneration.'
             ],
-            'Arithmetic: tₙ = a + (n - 1)d  |  Geometric: tₙ = a·rⁿ⁻¹',
-            'Do not stop at the first term pair—verify the pattern across at least three consecutive steps.'
+            'Simplex (1-way) | Half-Duplex (2-way one at a time) | Full-Duplex (simultaneous 2-way)',
+            'Confusing Switch (forwards frames within LAN using MAC addresses) with Router (routes packets across networks using IP).'
           ),
-          'Deductive & Logical Reasoning': makeChapter(
+          '4. Digital Logic and Design': ch(
+            ['Number Systems (Binary, Decimal, Octal, Hexadecimal)', 'Number System Conversions', 'Binary Arithmetic', 'Logic Gates (AND, OR, NOT, NAND, NOR, XOR, XNOR)', 'Truth Tables', 'Boolean Algebra', 'Logic Circuits'],
             [
-              'Deductive conclusions must follow necessarily from the given premises without adding outside assumptions.',
-              'Conditional statements ("If P, then Q") have contrapositive ("If not Q, then not P"), which is logically equivalent.'
+              'Binary (base 2), Decimal (base 10), Octal (base 8), and Hexadecimal (base 16, A–F = 10–15) convert via place values, repeated division, or 3-bit/4-bit grouping.',
+              'Binary addition, 1’s/2’s complement subtraction, logic gates, truth tables, Boolean laws/De Morgan’s theorems, and logic circuits form core digital design.'
             ],
             [
-              'Venn/set inclusion: if all A are B and all B are C, then all A are C—but not all C are A.',
-              'Eliminate extreme or unsupported choices: reject answers that overreach beyond what the premises state.'
+              'Group binary digits in 3s for octal and 4s for hexadecimal from the radix point outward.',
+              'Apply De Morgan’s laws (push bar over expression and flip · ↔ +) and evaluate XOR (1 when inputs differ) vs. XNOR (1 when inputs match).'
             ],
-            'P → Q  ≡  ¬Q → ¬P (Contrapositive)  |  A ⊂ B and B ⊂ C ⇒ A ⊂ C',
-            '"All A are B" does not imply "All B are A" or "No A are B".'
+            'De Morgan: ¬(A·B) = ¬A + ¬B, ¬(A+B) = ¬A·¬B  |  XOR: A⊕B = A·¬B + ¬A·B',
+            'In XOR, equal inputs (0,0 or 1,1) give 0 and unequal inputs give 1; in hex, F = 15 (not 16).'
+          , true),
+          '5. Computer Architecture': ch(
+            ['CPU', 'ALU and Control Unit', 'Registers', 'RAM and ROM', 'Cache Memory', 'Instruction Cycle'],
+            [
+              'CPU contains ALU (arithmetic/logic), Control Unit (control signals/decoding), and fast registers (PC, IR, MAR, MDR, ACC) connected via buses.',
+              'Cache (fast SRAM-based buffer), RAM, and ROM support the Fetch–Decode–Execute instruction cycle.'
+            ],
+            [
+              'Track PC (address of next instruction) vs. IR (current instruction) and compute addressable space 2^n from n address lines.'
+            ],
+            'Addressable locations = 2^n (for n-bit address bus)  |  Cycle: Fetch → Decode → Execute',
+            'Saying Program Counter (PC) holds the instruction itself rather than the memory address of the next instruction.'
+          ),
+          '6. Operating Systems': ch(
+            ['Functions of Operating Systems', 'Types of Operating Systems', 'Process Management', 'Memory Management', 'File Management'],
+            [
+              'OS manages hardware/software resources, user interfaces, processes (states, scheduling, deadlocks), memory (paging, virtual memory), and files.'
+            ],
+            [
+              'Distinguish program vs. process, match OS types to workloads (batch, time-sharing, RTOS), and spot deadlock/paging concepts.'
+            ],
+            'Process states: New → Ready ↔ Running (↔ Waiting) → Terminated',
+            'Confusing virtual memory expansion with physical RAM size or missing thrashing causes.'
+          ),
+          '7. Programming Fundamentals': ch(
+            ['Algorithms', 'Flowcharts', 'Variables and Constants', 'Data Types', 'Operators', 'Conditional Statements', 'Loops', 'Arrays', 'Functions', 'Basic Programming Concepts'],
+            [
+              'Algorithms and flowcharts structure logic; variables/constants, data types, operators, conditionals, loops, arrays, and functions build programs.'
+            ],
+            [
+              'Dry-run variables step-by-step across conditions and loop iterations; check array bounds (0 to n-1) and break vs. continue.'
+            ],
+            'Array indices: 0 to n-1  |  do-while runs ≥ 1 time  |  continue skips current iteration',
+            'Confusing break (exits loop) with continue (skips to next iteration), or ignoring integer division truncation.'
+          , true),
+          '8. Database Systems': ch(
+            ['Introduction to Databases', 'DBMS', 'Tables, Records and Fields', 'Primary and Foreign Keys', 'Database Models', 'SQL Basics'],
+            [
+              'DBMS reduces redundancy and enforces integrity across tables (rows/records and columns/fields) using Primary Keys (unique, non-null) and Foreign Keys.'
+            ],
+            [
+              'Identify keys and trace basic SQL queries (SELECT, FROM, WHERE, ORDER BY, GROUP BY, INSERT, UPDATE, DELETE).'
+            ],
+            'Primary Key = Unique + NOT NULL  |  Foreign Key = references parent key',
+            'Assuming a table can have multiple primary keys (only one primary key per table, though multiple foreign keys are allowed).'
+          ),
+          '9. Information Technology': ch(
+            ['Information Systems', 'Cybersecurity Basics', 'Data Processing', 'Computer Applications', 'Ethics and Privacy'],
+            [
+              'Information systems combine people, processes, data, and tech; security rests on Confidentiality, Integrity, and Availability against malware/attacks.'
+            ],
+            [
+              'Match threats (virus, worm, Trojan, phishing) and defenses (encryption, 2FA, backups) to scenarios and ethical/privacy rules.'
+            ],
+            'CIA Triad: Confidentiality, Integrity, Availability',
+            'Confusing a Trojan horse (disguised program) with a worm (self-replicating network code) or virus (attaches to host file).'
           )
         }
       },
-      English: {
-        overview: 'Vocabulary, grammar rules, sentence structure, and reading comprehension strategies for entry tests.',
+      'Analytical & Quantitative': {
+        overview: 'Analytical Reasoning / IQ (logical reasoning, series, patterns, coding/decoding, puzzles) and Basic Mathematics / Quantitative Reasoning.',
         chapters: {
-          'Vocabulary & Context': makeChapter(
+          'Logical reasoning': ch(
+            ['Logical reasoning'],
             [
-              'Entry test vocabulary items test exact synonyms, antonyms, and contextual meaning.',
-              'Word roots, prefixes, and suffixes help decode unfamiliar words under time pressure.'
+              'Evaluates deductive validity, conditional implications (P → Q and its contrapositive ¬Q → ¬P), syllogisms, and necessary vs. sufficient conditions.'
             ],
             [
-              'Check task first: confirm whether the question asks for CLOSEST meaning (synonym) or OPPOSITE meaning (antonym).',
-              'Context & polarity: decide if the blank needs a positive, negative, or contrast word based on signal words like "although", "however", or "because".'
+              'Rely strictly on given premises without adding outside assumptions; use contrapositive or set inclusion to test conclusions.'
             ],
-            'Contrast signals: although, however, yet, despite  |  Support signals: similarly, moreover, therefore',
-            'Picking a strong synonym when the prompt actually asks for an antonym is an easy-to-prevent mistake.'
+            'P → Q  ≡  ¬Q → ¬P  |  All A are B does NOT imply All B are A',
+            'Treating a plausible real-world statement as logically required when the premises do not force it.'
           ),
-          'Subject-Verb Agreement': makeChapter(
+          'Number and letter series': ch(
+            ['Number and letter series'],
             [
-              'A singular subject takes a singular verb; a plural subject takes a plural verb.',
-              'Indefinite pronouns like each, every, either, neither, and everyone take singular verbs.'
+              'Sequences follow arithmetic/geometric steps, alternating sub-series, squares/cubes/primes, or alphabetical positions (A=1 .. Z=26).'
             ],
             [
-              'Strip modifiers: cross out prepositional phrases ("of the books") and parentheticals ("along with his friends") to find the true subject.',
-              'Compound subjects: "A and B" is usually plural, while "A or B" agrees with the subject closer to the verb.'
+              'Check first and second differences first; if uneven, test alternating odd/even positions or letter index shifts.'
             ],
-            'Singular subject → singular verb (is/was/has/writes)  |  Plural subject → plural verb (are/were/have/write)',
-            'Do not match the verb to a plural noun inside a prepositional phrase like "The quality of these mangoes".'
+            'First diff d₁ = x_(k+1) - x_k  |  Alphabet index 1..26',
+            'Stopping after checking only the first step instead of verifying across the whole series.'
           ),
-          'Tenses & Prepositions': makeChapter(
+          'Patterns': ch(
+            ['Patterns'],
             [
-              'Verb tenses anchor actions in past, present, or future and show sequence or duration.',
-              'Prepositions show time, place, direction, or fixed idiomatic pairings (e.g., interested in, capable of, good at).'
+              'Visual grids and number matrices rely on rotation angles, reflection, shading/element counts, or row/column arithmetic patterns.'
             ],
             [
-              'Time markers: use "for" with a duration (for 4 years) and "since" with a starting point (since 2022).',
-              'Conditionals & sequence: keep tense shifts logical and consistent across clauses.'
+              'Track one visual or numeric property at a time and verify the rule across every row, column, or step.'
             ],
-            'for + duration  |  since + starting point  |  capable of + -ing  |  interested in + -ing',
-            'Using "since" with a duration ("since two weeks") is incorrect—use "for two weeks".'
+            '90° CW = 270° CCW  |  180° reverses direction',
+            'Mixing clockwise and counter-clockwise turns or overlooking a simple row/column sum or product.'
           ),
-          'Sentence Correction & Parallelism': makeChapter(
+          'Coding and decoding': ch(
+            ['Coding and decoding'],
             [
-              'Parallelism requires items in a list or comparison to share the same grammatical form.',
-              'Modifiers should sit next to what they modify to avoid dangling or misplaced modifier errors.'
+              'Codes use letter shifts (+k/-k), opposite letters (positions summing to 27), symbol/number substitution, or shared words across clues.'
             ],
             [
-              'List test: check every item joined by "and" or "or" (e.g., to read, to write, and to edit—or reading, writing, and editing).',
-              'Comparison check: compare like with like (e.g., "his score is higher than hers" or "than her score").'
+              'Align letters side-by-side to spot shifts or reversals; compare overlapping words/numbers across clues in word-coding puzzles.'
             ],
-            'Parallel items: same part of speech / verb form  |  Logical comparison: same category on both sides',
-            'Mixing gerunds and infinitives ("likes reading and to swim") breaks parallel structure.'
+            'Opposite letter index = 27 - position (A=1 .. Z=26)',
+            'Applying a forward shift when decoding a shifted cipher backward.'
+          ),
+          'Analytical puzzles': ch(
+            ['Analytical puzzles'],
+            [
+              'Covers seating/linear arrangements, ordering/scheduling, blood relations, directions/distances, and logical constraints.'
+            ],
+            [
+              'Place definite facts first, sketch a grid/diagram, and eliminate any arrangement that conflicts with a constraint.'
+            ],
+            'Perpendicular displacement = √((ΔN/S)² + (ΔE/W)²)',
+            'Reversing left/right when facing outward vs. inward or misreading relative position clues.'
+          ),
+          'Percentages': ch(
+            ['Percentages'],
+            [
+              'Covers part-to-whole percentages, % increase/decrease on the original base, and successive percentage multipliers.'
+            ],
+            [
+              'Always divide % change by the original value; multiply factors (1 ± r/100) for chained percentage changes.'
+            ],
+            '% Change = ((New - Old) / Old) × 100',
+            'Assuming +x% followed by -x% returns to the original value (it yields a net loss of x²/100 %).'
+          ),
+          'Ratios': ch(
+            ['Ratios'],
+            [
+              'Covers simplest ratio form, dividing totals into parts, combining ratios, and direct vs. inverse proportion.'
+            ],
+            [
+              'Match units first, find the value of 1 ratio unit, and set up x₁/y₁ = x₂/y₂ (direct) or x₁y₁ = x₂y₂ (inverse).'
+            ],
+            'Direct: y/x = k  |  Inverse: xy = k',
+            'Comparing quantities with mismatched units or using direct proportion for an inverse relationship.'
+          ),
+          'Averages': ch(
+            ['Averages'],
+            [
+              'Covers arithmetic mean, total sum = average × count, group/weighted averages, and equal-distance average speed.'
+            ],
+            [
+              'Convert averages into total sums when adding/removing items or combining groups; use 2v₁v₂/(v₁+v₂) for equal distances.'
+            ],
+            'Sum = Average × Count  |  Equal-distance v_avg = 2v₁v₂/(v₁+v₂)',
+            'Using (v₁+v₂)/2 instead of 2v₁v₂/(v₁+v₂) for two speeds over equal distances.'
+          ),
+          'Fractions': ch(
+            ['Fractions'],
+            [
+              'Covers proper/improper/mixed fractions, equivalent fractions, ordering/comparison, and arithmetic operations.'
+            ],
+            [
+              'Convert mixed numbers to improper fractions before multiplying/dividing; multiply by reciprocal when dividing.'
+            ],
+            '(a/b) ÷ (c/d) = (a/b) × (d/c)',
+            'Forgetting to flip the divisor fraction in division or adding denominators directly.'
+          ),
+          'Basic arithmetic': ch(
+            ['Basic arithmetic'],
+            [
+              'Covers order of operations (BODMAS/PEMDAS), signed integers, LCM/GCD, powers/roots, speed-distance-time, and profit/loss.'
+            ],
+            [
+              'Follow order of operations left-to-right at equal precedence; compute profit/loss % on Cost Price (CP).'
+            ],
+            'LCM(a,b) × GCD(a,b) = |a·b|  |  % Profit = ((SP - CP)/CP) × 100',
+            'Doing subtraction/division right-to-left instead of left-to-right, or basing % profit on SP instead of CP.'
           )
         }
       }
     };
 
-    const MCQS = [
-      // Physics
+    const CORE_MCQS = [
       {
-        id: 'p1', subject: 'Physics', chapter: 'Motion & Force',
-        q: 'A body starts from rest with uniform acceleration 4 m/s². What is its velocity after 3 seconds?',
-        opts: ['7 m/s', '12 m/s', '1.33 m/s', '18 m/s'], ans: 1,
-        steps: [
-          'Identify given values: u = 0 m/s, a = 4 m/s², t = 3 s.',
-          'Use v = u + at.',
-          'Calculate: v = 0 + (4)(3) = 12 m/s.'
-        ]
+        id: 'core_math_1', subject: 'Mathematics', chapter: 'Algebra and Functions',
+        q: 'If α and β are the roots of 2x² - 8x + 6 = 0, what is α + β?',
+        opts: ['3', '4', '-4', '6'], ans: 1,
+        steps: ['In ax² + bx + c = 0, a = 2, b = -8, c = 6.', 'Sum of roots = -b / a.', 'Calculate: -(-8) / 2 = 8 / 2 = 4.']
       },
       {
-        id: 'p2', subject: 'Physics', chapter: 'Motion & Force',
-        q: 'A car travels 90 km in 2 hours at constant speed. What is its speed in m/s?',
-        opts: ['12.5 m/s', '25 m/s', '45 m/s', '9 m/s'], ans: 0,
-        steps: [
-          'Find speed in km/h: 90 / 2 = 45 km/h.',
-          'Convert km/h to m/s by dividing by 3.6.',
-          'Calculate: 45 / 3.6 = 12.5 m/s.'
-        ]
+        id: 'core_phys_1', subject: 'Physics', chapter: '1. Measurements',
+        q: 'Which physical quantity has dimensions [ML²T⁻²]?',
+        opts: ['Force', 'Momentum', 'Work / Kinetic Energy', 'Power'], ans: 2,
+        steps: ['Force has dimensions MLT⁻².', 'Work/energy = Force × displacement → (MLT⁻²)(L) = ML²T⁻².', 'Power is work/time → ML²T⁻³.']
       },
       {
-        id: 'p3', subject: 'Physics', chapter: 'Rotational & Circular Motion',
-        q: 'Which quantity remains constant in uniform circular motion?',
-        opts: ['Velocity', 'Acceleration', 'Speed', 'Displacement'], ans: 2,
-        steps: [
-          'Uniform circular motion keeps speed constant.',
-          'Direction changes continuously, changing velocity and centripetal acceleration.',
-          'Therefore, speed is the constant quantity.'
-        ]
-      },
-      {
-        id: 'p4', subject: 'Physics', chapter: 'Rotational & Circular Motion',
-        q: 'An object moves in a circle of radius 2 m with speed 6 m/s. What is its centripetal acceleration?',
-        opts: ['3 m/s²', '12 m/s²', '18 m/s²', '36 m/s²'], ans: 2,
-        steps: [
-          'Use a_c = v² / r.',
-          'Square speed: 6² = 36.',
-          'Divide by r = 2: 36 / 2 = 18 m/s².'
-        ]
-      },
-      {
-        id: 'p5', subject: 'Physics', chapter: 'Work & Energy',
-        q: 'What is the kinetic energy of a 2 kg mass moving at 5 m/s?',
-        opts: ['10 J', '20 J', '25 J', '50 J'], ans: 2,
-        steps: [
-          'Use KE = ½mv².',
-          'Substitute m = 2 and v = 5: KE = 0.5 × 2 × 25.',
-          'Simplify: 25 J.'
-        ]
-      },
-      {
-        id: 'p6', subject: 'Physics', chapter: 'Electrostatics',
-        q: 'If the distance between two point charges is doubled, how does the electrostatic force change?',
-        opts: ['Becomes half', 'Becomes one-fourth', 'Doubles', 'Quadruples'], ans: 1,
-        steps: [
-          'By Coulomb’s law, F ∝ 1/r².',
-          'Replacing r with 2r gives (2r)² = 4r² in the denominator.',
-          'Thus force becomes one-fourth (F/4).'
-        ]
-      },
-
-      // Mathematics
-      {
-        id: 'm1', subject: 'Mathematics', chapter: 'Differentiation',
-        q: 'What is the derivative of f(x) = 3x² + 5x - 7 with respect to x?',
-        opts: ['6x + 5', '3x + 5', '6x - 7', '9x + 5'], ans: 0,
-        steps: [
-          'Apply power rule d/dx(xⁿ) = nxⁿ⁻¹ to each term.',
-          'd/dx(3x²) = 6x and d/dx(5x) = 5.',
-          'Derivative of constant -7 is 0, giving 6x + 5.'
-        ]
-      },
-      {
-        id: 'm2', subject: 'Mathematics', chapter: 'Differentiation',
-        q: 'What is d/dx(4x³)?',
-        opts: ['7x²', '12x²', '12x³', '4x²'], ans: 1,
-        steps: [
-          'Multiply exponent 3 by coefficient 4 → 12.',
-          'Subtract 1 from exponent 3 → x².',
-          'Result is 12x².'
-        ]
-      },
-      {
-        id: 'm3', subject: 'Mathematics', chapter: 'Functions & Limits',
-        q: 'If log₂(x) = 5, what is the value of x?',
-        opts: ['10', '25', '32', '64'], ans: 2,
-        steps: [
-          'Rewrite log₂(x) = 5 in exponential form: x = 2⁵.',
-          'Compute 2 × 2 × 2 × 2 × 2.',
-          'x = 32.'
-        ]
-      },
-      {
-        id: 'm4', subject: 'Mathematics', chapter: 'Matrices & Determinants',
-        q: 'What is the determinant of [[3, 2], [1, 4]]?',
-        opts: ['10', '14', '6', '2'], ans: 0,
-        steps: [
-          'Use det([[a,b],[c,d]]) = ad - bc.',
-          'Compute ad = 3 × 4 = 12 and bc = 2 × 1 = 2.',
-          'Subtract: 12 - 2 = 10.'
-        ]
-      },
-      {
-        id: 'm5', subject: 'Mathematics', chapter: 'Trigonometry',
-        q: 'What is the value of sin²(35°) + cos²(35°)?',
-        opts: ['0', '1', '2', '70'], ans: 1,
-        steps: [
-          'Recall sin²θ + cos²θ = 1 for any angle θ.',
-          'Both terms share θ = 35°.',
-          'Value equals 1.'
-        ]
-      },
-      {
-        id: 'm6', subject: 'Mathematics', chapter: 'Integration',
-        q: 'What is ∫ 6x dx?',
-        opts: ['6x² + C', '3x² + C', '6 + C', '3x + C'], ans: 1,
-        steps: [
-          'Apply power rule for integration: ∫ x¹ dx = x²/2 + C.',
-          'Multiply by constant 6: 6 × (x²/2) = 3x².',
-          'Add integration constant C → 3x² + C.'
-        ]
-      },
-
-      // Chemistry
-      {
-        id: 'c1', subject: 'Chemistry', chapter: 'Stoichiometry & Mole Concept',
-        q: 'How many moles are present in 36 g of water (H₂O, molar mass = 18 g/mol)?',
-        opts: ['0.5 mol', '1 mol', '2 mol', '4 mol'], ans: 2,
-        steps: [
-          'Use n = mass / molar mass.',
-          'Given mass = 36 g and molar mass of H₂O = 18 g/mol.',
-          'Divide: 36 / 18 = 2 mol.'
-        ]
-      },
-      {
-        id: 'c2', subject: 'Chemistry', chapter: 'Atomic Structure',
-        q: 'An atom has atomic number 17 and mass number 35. How many neutrons does it have?',
-        opts: ['17', '18', '35', '52'], ans: 1,
-        steps: [
-          'Mass number A = protons (Z) + neutrons.',
-          'Neutrons = A - Z = 35 - 17.',
-          'Number of neutrons is 18.'
-        ]
-      },
-      {
-        id: 'c3', subject: 'Chemistry', chapter: 'Chemical Bonding',
-        q: 'Which molecule has a non-polar overall geometry despite having polar bonds?',
-        opts: ['H₂O', 'NH₃', 'CO₂', 'HCl'], ans: 2,
-        steps: [
-          'CO₂ is linear (O=C=O) with two equal C=O dipoles pointing in opposite directions.',
-          'Opposite bond dipoles cancel out symmetrically.',
-          'Hence CO₂ is non-polar overall.'
-        ]
-      },
-
-      // Biology
-      {
-        id: 'b1', subject: 'Biology', chapter: 'Cell Structure & Division',
-        q: 'During which division process does crossing over between homologous chromosomes occur?',
-        opts: ['Mitosis', 'Meiosis', 'Binary fission', 'Cytokinesis alone'], ans: 1,
-        steps: [
-          'Crossing over exchanges genetic segments between homologous chromosomes.',
-          'This happens in prophase I of meiosis, creating genetic variation.',
-          'Normal mitosis does not involve homologous crossing over.'
-        ]
-      },
-      {
-        id: 'b2', subject: 'Biology', chapter: 'Genetics & Inheritance',
-        q: 'In a monohybrid cross between two heterozygotes (Aa × Aa), what is the expected dominant-to-recessive phenotype ratio?',
-        opts: ['1 : 1', '2 : 1', '3 : 1', '9 : 3 : 3 : 1'], ans: 2,
-        steps: [
-          'Punnett square for Aa × Aa gives 1 AA, 2 Aa, and 1 aa.',
-          'AA and Aa (3 out of 4) show the dominant phenotype; aa (1 out of 4) shows recessive.',
-          'Phenotype ratio is 3 : 1.'
-        ]
-      },
-      {
-        id: 'b3', subject: 'Biology', chapter: 'Human Physiology & Ecology',
-        q: 'Which blood vessel carries oxygenated blood back to the heart?',
-        opts: ['Pulmonary artery', 'Pulmonary vein', 'Vena cava', 'Renal artery'], ans: 1,
-        steps: [
-          'Blood picks up oxygen in the lungs and returns to the heart via pulmonary veins.',
-          'Pulmonary artery carries deoxygenated blood from the heart to the lungs.',
-          'Therefore, the answer is pulmonary vein.'
-        ]
-      },
-
-      // Quantitative / Logic
-      {
-        id: 'q1', subject: 'Quantitative / Logic', chapter: 'Rate, Work & Time',
-        q: 'If 5 workers complete a task in 12 days at the same rate, how many days will 10 workers take?',
-        opts: ['24 days', '10 days', '6 days', '4 days'], ans: 2,
-        steps: [
-          'Total work = 5 × 12 = 60 worker-days.',
-          'With 10 workers, days needed = 60 / 10.',
-          'Answer is 6 days.'
-        ]
-      },
-      {
-        id: 'q2', subject: 'Quantitative / Logic', chapter: 'Ratios, Proportions & Percentages',
-        q: 'What is 25% of 240?',
-        opts: ['48', '60', '72', '80'], ans: 1,
-        steps: [
-          '25% equals 1/4.',
-          'Divide 240 by 4.',
-          'Result is 60.'
-        ]
-      },
-      {
-        id: 'q3', subject: 'Quantitative / Logic', chapter: 'Ratios, Proportions & Percentages',
-        q: 'If boys to girls is 3 : 2 and there are 15 boys, how many girls are there?',
-        opts: ['10', '12', '15', '25'], ans: 0,
-        steps: [
-          '3 parts = 15 boys → 1 part = 5.',
-          'Girls = 2 parts.',
-          '2 × 5 = 10 girls.'
-        ]
-      },
-      {
-        id: 'q4', subject: 'Quantitative / Logic', chapter: 'Number Series & Patterns',
-        q: 'What is the next number in the series: 3, 6, 12, 24, ___?',
-        opts: ['30', '36', '48', '54'], ans: 2,
-        steps: [
-          'Each term is multiplied by 2 (3×2=6, 6×2=12, 12×2=24).',
-          'Multiply 24 by 2.',
-          'Next number is 48.'
-        ]
-      },
-      {
-        id: 'q5', subject: 'Quantitative / Logic', chapter: 'Deductive & Logical Reasoning',
-        q: 'All squares are rectangles. All rectangles are polygons. Therefore:',
-        opts: ['All polygons are squares', 'All squares are polygons', 'No square is a polygon', 'Some rectangles are triangles'], ans: 1,
-        steps: [
-          'Squares are inside rectangles, and rectangles are inside polygons.',
-          'Following the transitive chain, every square is also a polygon.',
-          'Option B is logically valid.'
-        ]
-      },
-
-      // English
-      {
-        id: 'e1', subject: 'English', chapter: 'Vocabulary & Context',
-        q: 'Choose the word closest in meaning to "METICULOUS":',
-        opts: ['Careless', 'Careful and precise', 'Hasty', 'Vague'], ans: 1,
-        steps: [
-          '"Meticulous" means careful and exact in every detail.',
-          'Rule out opposite or unrelated words.',
-          '"Careful and precise" is the closest match.'
-        ]
-      },
-      {
-        id: 'e2', subject: 'English', chapter: 'Vocabulary & Context',
-        q: 'Choose the word closest in meaning to "BENEVOLENT":',
-        opts: ['Kind and generous', 'Hostile', 'Selfish', 'Stubborn'], ans: 0,
-        steps: [
-          '"Benevolent" means charitable, kind, and well-meaning.',
-          'Eliminate hostile and selfish.',
-          '"Kind and generous" matches best.'
-        ]
-      },
-      {
-        id: 'e3', subject: 'English', chapter: 'Subject-Verb Agreement',
-        q: 'Each of the students ___ given a test booklet.',
+        id: 'core_eng_1', subject: 'English', chapter: 'Grammar',
+        q: 'Each of the participants ___ given a certificate.',
         opts: ['are', 'were', 'was', 'have been'], ans: 2,
-        steps: [
-          'Subject is singular "Each", not plural "students".',
-          'A singular subject takes a singular verb.',
-          '"Was" fits both singular agreement and past context.'
-        ]
+        steps: ['The grammatical subject is singular "Each", not plural "participants".', 'A singular subject pairs with a singular verb.', '"Was" matches singular agreement.']
       },
       {
-        id: 'e4', subject: 'English', chapter: 'Tenses & Prepositions',
-        q: 'She has lived in Lahore ___ five years.',
-        opts: ['since', 'for', 'from', 'by'], ans: 1,
-        steps: [
-          '"Five years" expresses a duration of time.',
-          'Use "for" with durations.',
-          '"For" is the correct preposition.'
-        ]
+        id: 'core_chem_1', subject: 'Chemistry', chapter: '1. Basic Concepts',
+        q: 'How many moles are in 36 g of H₂O (molar mass = 18 g/mol)?',
+        opts: ['0.5 mol', '1 mol', '2 mol', '4 mol'], ans: 2,
+        steps: ['Use moles n = mass / molar mass.', 'Compute 36 / 18 = 2.', 'Answer is 2 mol.']
       },
       {
-        id: 'e5', subject: 'English', chapter: 'Sentence Correction & Parallelism',
-        q: 'Which sentence uses parallel structure correctly?',
-        opts: [
-          'She likes reading, to swim, and running.',
-          'She likes to read, swim, and run.',
-          'She likes reading, swimming, and running.',
-          'She likes read, swimming, and run.'
-        ], ans: 2,
-        steps: [
-          'Parallel structure keeps verb forms consistent in a list.',
-          '"Reading, swimming, and running" all use the -ing form.',
-          'The other options mix -ing, infinitives, or base verbs inconsistently.'
-        ]
+        id: 'core_bio_1', subject: 'Biology', chapter: '20. Cell Cycle',
+        q: 'During which meiotic stage does crossing over between homologous chromosomes occur?',
+        opts: ['Prophase I', 'Metaphase II', 'Anaphase I', 'Telophase II'], ans: 0,
+        steps: ['Homologous chromosomes pair and exchange segments in Prophase I.', 'This increases genetic variation in gametes.', 'Select Prophase I.']
+      },
+      {
+        id: 'core_cs_1', subject: 'Computer Science', chapter: '4. Digital Logic and Design',
+        q: 'What is the decimal value of hexadecimal number 1A?',
+        opts: ['16', '26', '27', '36'], ans: 1,
+        steps: ['In hexadecimal (base 16), A represents 10.', 'Compute 1 × 16¹ + 10 × 16⁰ = 16 + 10.', 'Decimal value is 26.']
+      },
+      {
+        id: 'core_aq_1', subject: 'Analytical & Quantitative', chapter: 'Percentages',
+        q: 'A price increases by 20% and then decreases by 20%. What is the net percentage change?',
+        opts: ['0% change', '4% decrease', '4% increase', '2% decrease'], ans: 1,
+        steps: ['Start with 100: +20% gives 120.', '-20% of 120 is 24, leaving 120 - 24 = 96.', 'Net change from 100 to 96 is a 4% decrease.']
       }
     ];
 
+    function createRng(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return () => {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function makeUniqueOpts(correctStr, distractors, rng) {
+      const set = new Set([correctStr]);
+      for (const d of distractors) {
+        if (set.size >= 4) break;
+        if (d !== undefined && d !== null && String(d) !== correctStr) {
+          set.add(String(d));
+        }
+      }
+      let k = 1;
+      while (set.size < 4) {
+        set.add(`${correctStr} (alt ${k++})`);
+      }
+      const arr = [...set];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return { opts: arr, ans: arr.indexOf(correctStr) };
+    }
+
+    function generateQuestion(subject, chapter, index, batchSeed) {
+      const rng = createRng(batchSeed + index * 7919 + chapter.length * 149 + subject.length * 37);
+      const randInt = (min, max) => Math.floor(rng() * (max - min + 1)) + min;
+      const id = `mcq_${subject}_${chapter}_${batchSeed}_${index}`;
+
+      if (subject === 'Mathematics') {
+        if (chapter === 'Algebra and Functions') {
+          const mode = index % 3;
+          if (mode === 0) {
+            const a = randInt(1, 3);
+            const sumR = randInt(2, 9);
+            const b = -a * sumR;
+            const c = a * randInt(1, 6);
+            const built = makeUniqueOpts(`${sumR}`, [`${-sumR}`, `${c}`, `${a + c}`], rng);
+            return {
+              id, subject, chapter,
+              q: `Find the sum of the roots of ${a}x² ${b < 0 ? `- ${Math.abs(b)}x` : `+ ${b}x`} + ${c} = 0.`,
+              ...built,
+              steps: [`Identify a = ${a}, b = ${b}, c = ${c}.`, 'Sum of roots = -b / a.', `Compute -(${b}) / ${a} = ${sumR}.`]
+            };
+          }
+          if (mode === 1) {
+            const a1 = randInt(2, 10);
+            const d = randInt(2, 6);
+            const n = randInt(4, 9);
+            const termN = a1 + (n - 1) * d;
+            const built = makeUniqueOpts(`${termN}`, [`${a1 + n * d}`, `${termN - d}`, `${termN + d}`], rng);
+            return {
+              id, subject, chapter,
+              q: `In an arithmetic progression with first term ${a1} and common difference ${d}, what is the ${n}th term?`,
+              ...built,
+              steps: ['Use a_n = a₁ + (n - 1)d.', `Substitute a₁ = ${a1}, d = ${d}, n = ${n}: ${a1} + (${n} - 1)×${d}.`, `a_${n} = ${termN}.`]
+            };
+          }
+          const nVal = randInt(4, 8);
+          const rIdx = randInt(1, nVal - 1);
+          let comb = 1;
+          for (let i = 1; i <= rIdx; i++) comb = (comb * (nVal - i + 1)) / i;
+          const built = makeUniqueOpts(`${comb}`, [`${nVal * rIdx}`, `${comb + nVal}`, `${Math.max(1, comb - 1)}`], rng);
+          return {
+            id, subject, chapter,
+            q: `Evaluate C(${nVal}, ${rIdx}) (number of combinations of ${nVal} items taken ${rIdx} at a time).`,
+            ...built,
+            steps: [`Use C(n, r) = n! / [r!(n - r)!] for n = ${nVal}, r = ${rIdx}.`, `Simplify numerator and denominator carefully.`, `Value = ${comb}.`]
+          };
+        }
+        if (chapter === 'Trigonometry') {
+          const deg = randInt(10, 80);
+          const built = makeUniqueOpts('1', ['0', '2', `${deg}`], rng);
+          return {
+            id, subject, chapter,
+            q: `What is the value of sin²(${deg}°) + cos²(${deg}°)?`,
+            ...built,
+            steps: ['Apply the Pythagorean identity sin²θ + cos²θ = 1.', `Angle θ = ${deg}° is identical in both terms.`, 'Result is 1.']
+          };
+        }
+        if (chapter === 'Analytical Geometry') {
+          const y2 = randInt(6, 16);
+          const y1 = randInt(1, 5);
+          const x2 = randInt(5, 12);
+          const x1 = randInt(1, 4);
+          const slope = ((y2 - y1) / (x2 - x1));
+          const ansStr = Number.isInteger(slope) ? `${slope}` : slope.toFixed(2);
+          const built = makeUniqueOpts(ansStr, [`${(x2 - x1) / (y2 - y1)}`, `${y2 + y1}`, `${Number(ansStr) + 2}`], rng);
+          return {
+            id, subject, chapter,
+            q: `Find the slope of the line passing through (${x1}, ${y1}) and (${x2}, ${y2}).`,
+            ...built,
+            steps: ['Use slope formula m = (y₂ - y₁) / (x₂ - x₁).', `Compute (${y2} - ${y1}) / (${x2} - ${x1}) = ${y2 - y1} / ${x2 - x1}.`, `Slope = ${ansStr}.`]
+          };
+        }
+        if (chapter === 'Calculus') {
+          const coeff = randInt(2, 8);
+          const pow = randInt(2, 5);
+          const dCoeff = coeff * pow;
+          const dPow = pow - 1;
+          const ansStr = dPow === 1 ? `${dCoeff}x` : `${dCoeff}x^${dPow}`;
+          const built = makeUniqueOpts(ansStr, [`${coeff + pow}x^${dPow}`, `${dCoeff}x^${pow}`, `${coeff}x^${dPow}`], rng);
+          return {
+            id, subject, chapter,
+            q: `Differentiate ${coeff}x^${pow} with respect to x.`,
+            ...built,
+            steps: ['Use power rule d/dx(a·xⁿ) = a·n·xⁿ⁻¹.', `Multiply ${coeff} × ${pow} = ${dCoeff} and reduce power ${pow} by 1.`, `Derivative = ${ansStr}.`]
+          };
+        }
+        if (chapter === 'Vectors') {
+          const ax = randInt(1, 6), ay = randInt(1, 6);
+          const bx = randInt(1, 6), by = randInt(1, 6);
+          const dot = ax * bx + ay * by;
+          const built = makeUniqueOpts(`${dot}`, [`${ax * bx - ay * by}`, `${ax + by}`, `${dot + 4}`], rng);
+          return {
+            id, subject, chapter,
+            q: `Find the dot product of a = (${ax}i + ${ay}j) and b = (${bx}i + ${by}j).`,
+            ...built,
+            steps: ['Use a·b = a_x b_x + a_y b_y.', `Compute (${ax})(${bx}) + (${ay})(${by}) = ${ax * bx} + ${ay * by}.`, `Dot product = ${dot}.`]
+          };
+        }
+        if (chapter === 'Probability and Statistics') {
+          const fav = randInt(1, 5);
+          const tot = fav + randInt(2, 7);
+          const built = makeUniqueOpts(`${fav}/${tot}`, [`${tot - fav}/${tot}`, `${tot}/${fav}`, `1/${tot}`], rng);
+          return {
+            id, subject, chapter,
+            q: `A bag has ${fav} red balls and ${tot - fav} blue balls. What is the probability of drawing a red ball at random?`,
+            ...built,
+            steps: ['Probability P(E) = favorable outcomes / total outcomes.', `Favorable = ${fav}, total balls = ${tot}.`, `P(red) = ${fav}/${tot}.`]
+          };
+        }
+        const pct = [10, 20, 25, 50][index % 4];
+        const base = randInt(4, 15) * 20;
+        const val = (pct * base) / 100;
+        const built = makeUniqueOpts(`${val}`, [`${base - val}`, `${val * 2}`, `${base + val}`], rng);
+        return {
+          id, subject, chapter,
+          q: `Calculate ${pct}% of ${base}.`,
+          ...built,
+          steps: [`Convert ${pct}% to ${pct}/100.`, `Multiply (${pct}/100) × ${base}.`, `Value = ${val}.`]
+        };
+      }
+
+      if (subject === 'Physics') {
+        const a = randInt(2, 8);
+        const t = randInt(2, 7);
+        const v = a * t;
+        const built = makeUniqueOpts(`${v} m/s`, [`${a + t} m/s`, `${v * 2} m/s`, `${Math.max(1, v - 2)} m/s`], rng);
+        return {
+          id, subject, chapter,
+          q: `[${chapter}] Starting from rest with acceleration ${a} m/s², what is the speed after ${t} s?`,
+          ...built,
+          steps: [`Given u = 0 m/s, a = ${a} m/s², t = ${t} s.`, 'Apply v = u + at.', `v = 0 + ${a} × ${t} = ${v} m/s.`]
+        };
+      }
+
+      if (subject === 'English') {
+        if (chapter === 'Vocabulary') {
+          const pairs = [
+            { w: 'METICULOUS', ans: 'Careful and precise', bad: ['Careless', 'Hasty', 'Vague'] },
+            { w: 'BENEVOLENT', ans: 'Kind and generous', bad: ['Hostile', 'Cruel', 'Selfish'] },
+            { w: 'PRUDENT', ans: 'Wise and cautious', bad: ['Reckless', 'Rash', 'Careless'] }
+          ];
+          const p = pairs[index % pairs.length];
+          const built = makeUniqueOpts(p.ans, p.bad, rng);
+          return {
+            id, subject, chapter,
+            q: `Choose the option closest in meaning to "${p.w}":`,
+            ...built,
+            steps: [`Identify the meaning of "${p.w}".`, 'Eliminate unrelated or opposite choices.', `Best match is "${p.ans}".`]
+          };
+        }
+        const items = [
+          { q: 'Neither of the two answers ___ correct.', ans: 'is', bad: ['are', 'were', 'have'] },
+          { q: 'She has studied at this college ___ three years.', ans: 'for', bad: ['since', 'from', 'during'] },
+          { q: 'Choose the grammatically parallel list:', ans: 'reading, writing, and speaking', bad: ['reading, to write, and speaking', 'to read, writing, and speak', 'read, writing, and speaking'] }
+        ];
+        const it = items[index % items.length];
+        const built = makeUniqueOpts(it.ans, it.bad, rng);
+        return {
+          id, subject, chapter,
+          q: `[${chapter}] ${it.q}`,
+          ...built,
+          steps: ['Check subject-verb number, preposition time rules, or parallel phrasing.', 'Eliminate options that violate grammar or usage.', `Correct choice is "${it.ans}".`]
+        };
+      }
+
+      if (subject === 'Chemistry') {
+        const moles = randInt(2, 6);
+        const grams = moles * 18;
+        const built = makeUniqueOpts(`${moles} mol`, [`${grams} mol`, `${moles * 2} mol`, '1 mol'], rng);
+        return {
+          id, subject, chapter,
+          q: `[${chapter}] How many moles of water (M = 18 g/mol) correspond to ${grams} g?`,
+          ...built,
+          steps: ['Use n = mass / molar mass.', `Compute ${grams} / 18 = ${moles}.`, `Moles = ${moles} mol.`]
+        };
+      }
+
+      if (subject === 'Biology') {
+        const bank = [
+          { q: 'Which organelle is the primary site of aerobic ATP generation via oxidative phosphorylation?', ans: 'Mitochondrion', bad: ['Golgi apparatus', 'Lysosome', 'Ribosome'] },
+          { q: 'Which process exchanges genetic segments between homologous chromosomes in meiosis I?', ans: 'Crossing over', bad: ['Cytokinesis', 'Binary fission', 'Translation'] },
+          { q: 'Which vessel carries oxygenated blood from the lungs to the heart?', ans: 'Pulmonary vein', bad: ['Pulmonary artery', 'Vena cava', 'Coronary sinus'] }
+        ];
+        const bItem = bank[index % bank.length];
+        const built = makeUniqueOpts(bItem.ans, bItem.bad, rng);
+        return {
+          id, subject, chapter,
+          q: `[${chapter}] ${bItem.q}`,
+          ...built,
+          steps: ['Recall the core biological structure or process involved.', 'Eliminate misclassified structures.', `Correct answer is ${bItem.ans}.`]
+        };
+      }
+
+      if (subject === 'Computer Science') {
+        if (chapter === '4. Digital Logic and Design') {
+          const decVal = randInt(10, 30);
+          const binStr = decVal.toString(2);
+          const built = makeUniqueOpts(`${decVal}`, [`${decVal + 2}`, `${Math.max(1, decVal - 2)}`, `${decVal * 2}`], rng);
+          return {
+            id, subject, chapter,
+            q: `Convert binary number ${binStr}₂ to decimal.`,
+            ...built,
+            steps: [`Sum powers of 2 for each '1' bit in ${binStr}₂.`, 'Add the positional weights carefully.', `Decimal value = ${decVal}.`]
+          };
+        }
+        if (chapter === '7. Programming Fundamentals') {
+          const init = randInt(1, 5);
+          const stepsCount = randInt(2, 4);
+          const inc = randInt(2, 4);
+          const finalVal = init + stepsCount * inc;
+          const built = makeUniqueOpts(`${finalVal}`, [`${init + stepsCount}`, `${finalVal + inc}`, `${init}`], rng);
+          return {
+            id, subject, chapter,
+            q: `A variable starts at ${init} and adds ${inc} in each of ${stepsCount} loop iterations. What is its final value?`,
+            ...built,
+            steps: [`Initial value = ${init}.`, `Add ${inc} across ${stepsCount} iterations: ${init} + (${stepsCount} × ${inc}).`, `Final value = ${finalVal}.`]
+          };
+        }
+        const csBank = [
+          { q: 'Which network device forwards frames within a LAN using MAC addresses?', ans: 'Switch', bad: ['Hub', 'Repeater', 'Modem'] },
+          { q: 'Which key uniquely identifies each record in a database table and cannot be NULL?', ans: 'Primary Key', bad: ['Foreign Key', 'Duplicate Index', 'Alias'] },
+          { q: 'Which CPU register holds the address of the next instruction to be fetched?', ans: 'Program Counter (PC)', bad: ['Accumulator', 'Status Flag', 'Cache Line'] }
+        ];
+        const cItem = csBank[index % csBank.length];
+        const built = makeUniqueOpts(cItem.ans, cItem.bad, rng);
+        return {
+          id, subject, chapter,
+          q: `[${chapter}] ${cItem.q}`,
+          ...built,
+          steps: ['Match the component or concept to its standard computing role.', 'Rule out distractors from other layers or functions.', `Correct answer is ${cItem.ans}.`]
+        };
+      }
+
+      if (chapter === 'Number and letter series') {
+        const start = randInt(2, 10);
+        const diff = randInt(3, 8);
+        const s1 = start, s2 = s1 + diff, s3 = s2 + diff, s4 = s3 + diff, nxt = s4 + diff;
+        const built = makeUniqueOpts(`${nxt}`, [`${s4 + diff * 2}`, `${nxt - 2}`, `${s4 * 2}`], rng);
+        return {
+          id, subject, chapter,
+          q: `What comes next in the series: ${s1}, ${s2}, ${s3}, ${s4}, ___?`,
+          ...built,
+          steps: [`Check consecutive differences: each step adds +${diff}.`, `Add ${diff} to ${s4}.`, `Next number = ${nxt}.`]
+        };
+      }
+      const rateA = randInt(2, 6);
+      const daysA = randInt(4, 10) * 2;
+      const rateB = rateA * 2;
+      const daysB = daysA / 2;
+      const built = makeUniqueOpts(`${daysB} days`, [`${daysA * 2} days`, `${daysA} days`, `${daysB + 2} days`], rng);
+      return {
+        id, subject, chapter,
+        q: `[${chapter}] If ${rateA} workers complete a task in ${daysA} days, how many days will ${rateB} workers take at the same rate?`,
+        ...built,
+        steps: [`Total work = ${rateA} × ${daysA} = ${rateA * daysA} worker-days.`, `Divide by ${rateB} workers: (${rateA * daysA}) / ${rateB}.`, `Time required = ${daysB} days.`]
+      };
+    }
+
+    function buildPool(subject, chapter, setSize, batchSeed) {
+      const target = Math.max(10, Number(setSize) || 1000);
+      const subjects = subject === 'All' ? Object.keys(STUDY_SYLLABUS) : [subject];
+      const chaptersMap = {};
+      for (const s of subjects) {
+        const allCh = Object.keys(STUDY_SYLLABUS[s].chapters);
+        chaptersMap[s] = (chapter === 'Overall' || !allCh.includes(chapter)) ? allCh : [chapter];
+      }
+
+      const pool = [];
+      const matchingCore = CORE_MCQS.filter((item) => {
+        if (subject !== 'All' && item.subject !== subject) return false;
+        if (chapter !== 'Overall' && item.chapter !== chapter) return false;
+        return true;
+      });
+      for (const cItem of matchingCore) {
+        if (pool.length < target) pool.push({ ...cItem, id: `${cItem.id}_b${batchSeed}` });
+      }
+
+      let idx = 0;
+      while (pool.length < target) {
+        const s = subjects[idx % subjects.length];
+        const chList = chaptersMap[s];
+        const cName = chList[Math.floor(idx / subjects.length) % chList.length];
+        pool.push(generateQuestion(s, cName, idx, batchSeed));
+        idx += 1;
+      }
+
+      return pool;
+    }
+
     let activeCat = 'All';
     let activePreset = 'net';
-    let activeStudySubj = 'Physics';
-    let activeStudyChapter = Object.keys(STUDY_SYLLABUS.Physics.chapters)[0];
+    let activeStudySubj = 'Mathematics';
+    let activeStudyChapter = Object.keys(STUDY_SYLLABUS['Mathematics'].chapters)[0];
 
     const presetGrid = document.getElementById('presetGrid');
     const wM = document.getElementById('wM');
@@ -1801,11 +2748,11 @@
     function populateChapterDropdown(subject, preferredChapter = 'Overall') {
       const sel = document.getElementById('chapterFilter');
       const chapters = subject === 'All'
-        ? [...new Set(MCQS.map((m) => m.chapter))]
+        ? [...new Set(Object.values(STUDY_SYLLABUS).flatMap((s) => Object.keys(s.chapters)))]
         : Object.keys(STUDY_SYLLABUS[subject].chapters);
 
       sel.innerHTML = `<option value="Overall">Overall (All Chapters)</option>` +
-        chapters.map((ch) => `<option value="${ch}">${ch}</option>`).join('');
+        chapters.map((cName) => `<option value="${cName}">${cName}</option>`).join('');
 
       sel.value = chapters.includes(preferredChapter) ? preferredChapter : 'Overall';
     }
@@ -1821,15 +2768,18 @@
 
       box.innerHTML = `
         <div class="chapter-list-panel">
-          <div style="font-weight: 800; font-size: 0.98rem;">${activeStudySubj} Chapters (${chapterNames.length})</div>
+          <div style="font-weight: 800; font-size: 0.98rem;">${activeStudySubj} (${chapterNames.length} Chapters)</div>
           <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem;">${subjData.overview}</div>
           <div class="chapter-list">
-            ${chapterNames.map((ch, idx) => `
-              <button type="button" class="chapter-item-btn ${ch === activeStudyChapter ? 'active' : ''}" data-ch="${ch}">
-                <span>${idx + 1}. ${ch}</span>
-                <span>→</span>
-              </button>
-            `).join('')}
+            ${chapterNames.map((cName) => {
+              const item = subjData.chapters[cName];
+              return `
+                <button type="button" class="chapter-item-btn ${cName === activeStudyChapter ? 'active' : ''}" data-ch="${cName}">
+                  <span>${cName}</span>
+                  ${item.priority ? '<span class="prio-pill">High Priority</span>' : '<span>→</span>'}
+                </button>
+              `;
+            }).join('')}
           </div>
         </div>
 
@@ -1842,16 +2792,23 @@
             <button type="button" class="btn btn-primary" id="practiceChapterBtn">Practice ${activeStudyChapter} MCQs</button>
           </div>
 
+          <div>
+            <div class="box-label">Topics to Prepare</div>
+            <div class="topics-strip">
+              ${chData.topics.map((t) => `<span class="topic-chip">${t}</span>`).join('')}
+            </div>
+          </div>
+
           <div class="detail-two-col">
             <div class="concept-box">
-              <div class="box-label">Core Concepts to Master</div>
+              <div class="box-label">Key Entry-Test Concepts</div>
               <ul class="concept-list">
                 ${chData.concepts.map((c) => `<li>${c}</li>`).join('')}
               </ul>
             </div>
 
             <div class="playbook-card">
-              <div class="box-label">How to Solve Question Types</div>
+              <div class="box-label">How to Solve MCQ Types</div>
               <ul class="playbook-list">
                 ${chData.playbook.map((p) => `<li>${p}</li>`).join('')}
               </ul>
@@ -1859,7 +2816,7 @@
           </div>
 
           <div class="formula-card">
-            <div class="box-label">Key Formulas &amp; Rules</div>
+            <div class="box-label">Essential Formulas &amp; Rules</div>
             <div class="formula-text">${chData.formulas}</div>
           </div>
 
@@ -1880,7 +2837,7 @@
       document.getElementById('practiceChapterBtn').addEventListener('click', () => {
         document.getElementById('subjFilter').value = activeStudySubj;
         populateChapterDropdown(activeStudySubj, activeStudyChapter);
-        refreshPool();
+        refreshPool(true);
         document.getElementById('drills').scrollIntoView({ behavior: 'smooth' });
       });
     }
@@ -1894,22 +2851,18 @@
       renderStudyWorkspace();
     });
 
-    drawPresets();
-    runCalc();
-    populateChapterDropdown('All', 'Overall');
-    renderStudyWorkspace();
-
-    let qPool = [...MCQS];
+    let batchSeed = 101;
+    let qPool = [];
     let idxQ = 0;
     let pts = 0;
     let pickedByQuestion = {};
-    let savedMistakes = JSON.parse(localStorage.getItem('prepscore_mistakes') || '[]');
+    let mistakeItems = JSON.parse(localStorage.getItem('prepscore_mistake_items') || '[]');
     let filterMistakes = false;
     let remSec = 300;
     let ticker = null;
 
     function syncBadge() {
-      document.getElementById('mistakeCnt').textContent = savedMistakes.length;
+      document.getElementById('mistakeCnt').textContent = mistakeItems.length;
     }
 
     function updateScopeText(subj, ch) {
@@ -1919,15 +2872,27 @@
         `Scope: ${subjLabel} • ${chLabel}${filterMistakes ? ' (Mistakes Only)' : ''}`;
     }
 
-    function refreshPool() {
+    function refreshPool(resetAnswers = true) {
       const s = document.getElementById('subjFilter').value;
       const ch = document.getElementById('chapterFilter').value;
-      let arr = [...MCQS];
-      if (filterMistakes) arr = arr.filter((item) => savedMistakes.includes(item.id));
-      if (s !== 'All') arr = arr.filter((item) => item.subject === s);
-      if (ch !== 'Overall') arr = arr.filter((item) => item.chapter === ch);
+      const sz = Number(document.getElementById('setSizeSelect').value) || 1000;
 
-      qPool = arr;
+      if (resetAnswers) {
+        pickedByQuestion = {};
+        pts = 0;
+        document.getElementById('scoreText').textContent = `Score: ${pts.toFixed(2)}`;
+      }
+
+      if (filterMistakes) {
+        qPool = mistakeItems.filter((item) => {
+          if (s !== 'All' && item.subject !== s) return false;
+          if (ch !== 'Overall' && item.chapter !== ch) return false;
+          return true;
+        });
+      } else {
+        qPool = buildPool(s, ch, sz, batchSeed);
+      }
+
       idxQ = 0;
       updateScopeText(s, ch);
       showQ();
@@ -1947,7 +2912,7 @@
       const isCorrect = chosenIdx === item.ans;
       stepsBox.className = isCorrect ? 'steps-box correct-mode' : 'steps-box visible';
       stepsTitle.textContent = isCorrect
-        ? 'Correct — Step-by-Step Recap'
+        ? 'Correct — Step-by-Step Solution'
         : `Incorrect (You picked ${['A', 'B', 'C', 'D'][chosenIdx]}) — Step-by-Step Solution`;
 
       stepsList.innerHTML = item.steps.map((st) => `<li>${st}</li>`).join('');
@@ -1959,7 +2924,9 @@
         document.getElementById('progressLabel').textContent = '0 questions';
         document.getElementById('progressFill').style.width = '0%';
         document.getElementById('qInfo').textContent = 'No matching questions';
-        document.getElementById('qPrompt').textContent = 'No questions match this filter right now. Switch Chapter or Subject to Overall.';
+        document.getElementById('qPrompt').textContent = filterMistakes
+          ? 'No saved mistakes match this filter yet. Answer drill questions or switch back from Review Mistakes.'
+          : 'No questions match this filter right now. Switch Chapter or Subject to Overall.';
         document.getElementById('qChoices').innerHTML = '';
         renderSteps(null, undefined);
         return;
@@ -2000,13 +2967,15 @@
 
       if (i === item.ans) {
         pts += 1;
-        savedMistakes = savedMistakes.filter((id) => id !== item.id);
+        mistakeItems = mistakeItems.filter((m) => m.id !== item.id);
       } else {
         if (neg) pts -= 0.25;
-        if (!savedMistakes.includes(item.id)) savedMistakes.push(item.id);
+        if (!mistakeItems.some((m) => m.id === item.id)) {
+          mistakeItems.push(item);
+        }
       }
 
-      localStorage.setItem('prepscore_mistakes', JSON.stringify(savedMistakes));
+      localStorage.setItem('prepscore_mistake_items', JSON.stringify(mistakeItems));
       syncBadge();
       document.getElementById('scoreText').textContent = `Score: ${pts.toFixed(2)}`;
       showQ();
@@ -2014,10 +2983,16 @@
 
     document.getElementById('subjFilter').addEventListener('change', (e) => {
       populateChapterDropdown(e.target.value, 'Overall');
-      refreshPool();
+      refreshPool(true);
     });
 
-    document.getElementById('chapterFilter').addEventListener('change', refreshPool);
+    document.getElementById('chapterFilter').addEventListener('change', () => refreshPool(true));
+    document.getElementById('setSizeSelect').addEventListener('change', () => refreshPool(true));
+
+    document.getElementById('newBatchBtn').addEventListener('click', () => {
+      batchSeed += 97;
+      refreshPool(true);
+    });
 
     document.getElementById('nextQ').addEventListener('click', () => {
       if (!qPool.length) return;
@@ -2034,16 +3009,16 @@
     document.getElementById('mistakeBtn').addEventListener('click', () => {
       filterMistakes = !filterMistakes;
       document.getElementById('mistakeBtn').classList.toggle('active', filterMistakes);
-      refreshPool();
+      refreshPool(false);
     });
 
     document.getElementById('clearMistakesBtn').addEventListener('click', () => {
-      savedMistakes = [];
+      mistakeItems = [];
       filterMistakes = false;
       document.getElementById('mistakeBtn').classList.remove('active');
-      localStorage.setItem('prepscore_mistakes', '[]');
+      localStorage.setItem('prepscore_mistake_items', '[]');
       syncBadge();
-      refreshPool();
+      refreshPool(true);
     });
 
     document.getElementById('startTimer').addEventListener('click', () => {
@@ -2058,8 +3033,12 @@
       }, 1000);
     });
 
+    drawPresets();
+    runCalc();
+    populateChapterDropdown('All', 'Overall');
+    renderStudyWorkspace();
     syncBadge();
-    showQ();
+    refreshPool(true);
   </script>
 </body>
 </html>
