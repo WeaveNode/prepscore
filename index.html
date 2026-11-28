@@ -3,26 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prep Score — University Entry Test Aggregate Calculator &amp; Timed MCQ Drills</title>
-  <meta name="description" content="Calculate university entry test aggregate and merit scores, practice timed MCQ drills with prep explanations, and review mistakes in your browser." />
+  <title>Prep Score — University Aggregate Calculator &amp; Timed MCQ Drills</title>
+  <meta name="description" content="Calculate university entry test merit and aggregate across NUST NET, MDCAT, ECAT, FAST, COMSATS, and NUMS, plus practice timed MCQ drills." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f4f7f5;
       --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
+      --surface-soft: #eef3f0;
+      --ink: #0f1f17;
+      --muted: #52635a;
+      --line: #dce5df;
+      --brand: #15803d;
+      --brand-dark: #166534;
+      --brand-light: #dcfce7;
+      --accent: #6d28d9;
+      --accent-light: #ede9fe;
       --ok-bg: #dcfce7;
       --ok-text: #166534;
       --err-bg: #fee2e2;
       --err-text: #991b1b;
-      --radius: 10px;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --radius: 14px;
     }
 
     *, *::before, *::after {
@@ -31,23 +36,30 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 2.5rem;
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 3.5rem;
     }
 
     header {
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    .header-inner {
-      max-width: 1040px;
+    .nav-wrap {
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 0.85rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -55,130 +67,365 @@
       gap: 0.75rem;
     }
 
-    .brand {
-      font-weight: 700;
-      font-size: 1.12rem;
-      letter-spacing: -0.01em;
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
-    .badge {
-      font-size: 0.78rem;
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
     }
 
-    .container {
-      max-width: 1040px;
-      margin: 1.25rem auto 0;
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
       padding: 0 1.25rem;
+    }
+
+    .hero {
+      padding: 2rem 0 1.25rem;
       display: grid;
-      gap: 1.25rem;
+      gap: 0.85rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--brand);
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.25rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .pill.green {
+      background: var(--brand-light);
+      border-color: #bbf7d0;
+      color: var(--brand-dark);
+    }
+
+    .section {
+      margin-top: 1.5rem;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 1.15rem;
+      padding: 1.35rem;
     }
 
-    .card h1, .card h2 {
-      font-size: 1.08rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .sub {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
       margin-bottom: 1rem;
     }
 
-    .form-grid {
+    .sec-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 0.2rem;
+    }
+
+    .sec-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .sec-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .uni-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .uni-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.9rem;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .uni-card:hover {
+      border-color: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    .uni-card.selected {
+      border-color: var(--brand);
+      background: #f0fdf4;
+    }
+
+    .uni-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .uni-cat {
+      display: inline-block;
+      margin-top: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+
+    .uni-formula {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .calc-btn-mini {
+      align-self: flex-start;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.34rem 0.7rem;
+      border-radius: 7px;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .inputs-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.85rem;
+      gap: 0.9rem;
       margin-bottom: 0.9rem;
+    }
+
+    .weights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      background: var(--surface-soft);
+      padding: 0.9rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
     }
 
     .field label {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       margin-bottom: 0.3rem;
     }
 
     .pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     input, select {
       width: 100%;
       font-family: inherit;
       font-size: 0.88rem;
-      padding: 0.5rem 0.65rem;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    .weights-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.85rem;
-      background: var(--surface-alt);
-      padding: 0.75rem;
+      padding: 0.52rem 0.65rem;
+      border: 1px solid var(--line);
       border-radius: 8px;
-      margin-bottom: 0.9rem;
+      background: var(--surface);
+      color: var(--ink);
     }
 
     .btn {
       font-family: inherit;
       font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.52rem 0.95rem;
-      border-radius: 7px;
+      font-weight: 700;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
       border: 1px solid transparent;
       cursor: pointer;
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: var(--brand);
       color: #fff;
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
+      background: var(--brand-dark);
     }
 
     .btn-secondary {
       background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
+      color: var(--ink);
+      border-color: var(--line);
     }
 
-    .result-box {
-      margin-top: 0.9rem;
-      padding: 0.85rem 1rem;
-      border-radius: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+    .btn-secondary.active {
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      border-color: #86efac;
+    }
+
+    .result-panel {
+      margin-top: 1rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .result-top {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 0.75rem;
     }
 
-    .aggregate-score {
-      font-size: 1.4rem;
+    .agg-val {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .split-bar {
+      height: 26px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: #e2e8f0;
+      font-size: 0.74rem;
       font-weight: 700;
-      color: var(--primary);
+    }
+
+    .seg-locked {
+      background: #cbd5e1;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.5rem;
+      white-space: nowrap;
+    }
+
+    .seg-open {
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.5rem;
+      white-space: nowrap;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .warn-box {
+      display: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
     }
 
     .quiz-top {
@@ -186,78 +433,94 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
+      gap: 0.75rem;
       margin-bottom: 0.9rem;
     }
 
-    .timer-pill {
-      font-weight: 700;
-      font-size: 0.86rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.7rem;
+    .timer-badge {
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.38rem 0.75rem;
       border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
     }
 
-    .question-box {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
+    .q-box {
       background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem;
     }
 
-    .options {
+    .opts {
       display: grid;
       gap: 0.5rem;
       margin: 0.75rem 0;
     }
 
-    .option-btn {
-      text-align: left;
+    .opt-btn {
       width: 100%;
+      text-align: left;
       font-family: inherit;
       font-size: 0.88rem;
-      padding: 0.6rem 0.8rem;
-      border-radius: 7px;
-      border: 1px solid var(--border);
+      padding: 0.62rem 0.82rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
       background: var(--surface);
-      color: var(--text);
+      color: var(--ink);
       cursor: pointer;
     }
 
-    .option-btn.correct {
+    .opt-btn.correct {
       background: var(--ok-bg);
       color: var(--ok-text);
       border-color: #86efac;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .option-btn.wrong {
+    .opt-btn.wrong {
       background: var(--err-bg);
       color: var(--err-text);
       border-color: #fca5a5;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .explain {
-      margin-top: 0.6rem;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .prep-notes {
+    .faq-list {
       display: grid;
-      gap: 0.55rem;
-      font-size: 0.86rem;
+      gap: 0.6rem;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      background: var(--bg);
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    details p {
+      margin-top: 0.45rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
-    .prep-notes li {
-      margin-left: 1.1rem;
+    @media (max-width: 900px) {
+      .uni-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .weights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    @media (max-width: 760px) {
-      .form-grid, .weights-row {
+    @media (max-width: 640px) {
+      .uni-grid, .inputs-grid, .weights-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -265,116 +528,200 @@
 </head>
 <body>
   <header>
-    <div class="header-inner">
-      <div class="brand">Prep Score</div>
-      <span class="badge">Free &bull; Merit Calculator &amp; Timed MCQ Drills</span>
+    <div class="nav-wrap">
+      <a class="logo" href="#top"><span class="logo-dot"></span>Prep Score</a>
+      <nav class="nav-links">
+        <a href="#calculators">Aggregate Calculators</a>
+        <a href="#drills">Timed MCQ Drills</a>
+        <a href="#faq">FAQ</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="card">
-      <h1>University Aggregate &amp; Merit Calculator</h1>
-      <p class="sub">Select a test preset or set custom weights for Matric/SSC, FSc/HSSC, and Entry Test marks.</p>
-
-      <div class="field" style="max-width: 350px; margin-bottom: 0.85rem;">
-        <label for="presetSelect">Weight Preset</label>
-        <select id="presetSelect">
-          <option value="net" selected>NUST NET Preset (10% Matric / 15% FSc / 75% Test)</option>
-          <option value="mdcat">MDCAT Preset (10% Matric / 40% FSc / 50% Test)</option>
-          <option value="uet">ECAT / UET Preset (17% Matric / 50% FSc / 33% Test)</option>
-          <option value="custom">Custom Weights</option>
-        </select>
-      </div>
-
-      <div class="form-grid">
-        <div class="field">
-          <label>Matric / SSC (Obtained / Total)</label>
-          <div class="pair">
-            <input id="matricObt" type="number" value="980" min="0" />
-            <input id="matricTot" type="number" value="1100" min="1" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label>FSc / HSSC (Obtained / Total)</label>
-          <div class="pair">
-            <input id="fscObt" type="number" value="950" min="0" />
-            <input id="fscTot" type="number" value="1100" min="1" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Entry Test (Obtained / Total)</label>
-          <div class="pair">
-            <input id="testObt" type="number" value="145" min="0" />
-            <input id="testTot" type="number" value="200" min="1" />
-          </div>
-        </div>
-      </div>
-
-      <div class="weights-row">
-        <div class="field">
-          <label for="wMatric">Matric Weight (%)</label>
-          <input id="wMatric" type="number" value="10" min="0" max="100" />
-        </div>
-        <div class="field">
-          <label for="wFsc">FSc Weight (%)</label>
-          <input id="wFsc" type="number" value="15" min="0" max="100" />
-        </div>
-        <div class="field">
-          <label for="wTest">Entry Test Weight (%)</label>
-          <input id="wTest" type="number" value="75" min="0" max="100" />
-        </div>
-      </div>
-
-      <button id="calcBtn" class="btn btn-primary" type="button">Calculate Merit Score</button>
-
-      <div class="result-box">
-        <div>
-          <div style="font-size: 0.8rem; color: var(--muted);">Estimated Aggregate</div>
-          <div id="aggResult" class="aggregate-score">0.00%</div>
-        </div>
-        <div id="aggBreakdown" style="font-size: 0.84rem; color: var(--muted);"></div>
+  <main id="top" class="wrap">
+    <section class="hero">
+      <h1>Know Your Real <span>Aggregate</span> &amp; Drill Timed MCQs</h1>
+      <p>Pick a test preset, check how much of your aggregate is locked vs. still open in the entry test, simulate score boosts, and practice timed MCQs in your browser.</p>
+      <div class="trust-row">
+        <span class="pill green">100% Free to Use</span>
+        <span class="pill">No Sign-Up</span>
+        <span class="pill">Instant Browser Math</span>
+        <span class="pill">Mistake Deck Saved Locally</span>
       </div>
     </section>
 
-    <section class="card">
-      <div class="quiz-top">
-        <div>
-          <h2>Timed MCQ Drills</h2>
-          <p class="sub" style="margin-bottom: 0;">Practice timed questions with step-by-step explanations. Missed items save to your review deck.</p>
+    <section id="calculators" class="section">
+      <div class="card">
+        <div class="sec-head">
+          <div>
+            <div class="sec-tag">Merit &amp; Aggregate Calculator</div>
+            <h2 class="sec-title">Pick Your Test or University Preset</h2>
+            <p class="sec-sub">Click any preset card below or enter custom weights to calculate your aggregate and target marks.</p>
+          </div>
         </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
-          <span id="timerDisplay" class="timer-pill">02:00</span>
-          <button id="startQuizBtn" class="btn btn-primary" type="button">Start / Reset Timer</button>
-          <button id="mistakesOnlyBtn" class="btn btn-secondary" type="button">Review Mistakes (<span id="mistakeCount">0</span>)</button>
-        </div>
-      </div>
 
-      <div class="question-box">
-        <div id="qMeta" style="font-size: 0.8rem; color: var(--muted); margin-bottom: 0.35rem;">Question 1 of 3</div>
-        <div id="qText" style="font-weight: 600; font-size: 0.96rem;"></div>
-        <div id="qOptions" class="options"></div>
-        <div id="qExplain" class="explain"></div>
-        <div style="margin-top: 0.85rem; display: flex; justify-content: space-between; align-items: center;">
-          <span id="quizScore" style="font-size: 0.85rem; font-weight: 600;">Score: 0</span>
-          <button id="nextQBtn" class="btn btn-secondary" type="button">Next Question</button>
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-cat="All" type="button">All</button>
+          <button class="filter-btn" data-cat="Engineering" type="button">Engineering</button>
+          <button class="filter-btn" data-cat="Computing" type="button">Computing</button>
+          <button class="filter-btn" data-cat="Medical" type="button">Medical</button>
+        </div>
+
+        <div class="uni-grid" id="uniGrid"></div>
+
+        <div class="inputs-grid">
+          <div class="field">
+            <label>Matric / SSC (Obtained / Total)</label>
+            <div class="pair">
+              <input id="matricObt" type="number" value="980" min="0" />
+              <input id="matricTot" type="number" value="1100" min="1" />
+            </div>
+          </div>
+          <div class="field">
+            <label>FSc / HSSC (Obtained / Total)</label>
+            <div class="pair">
+              <input id="fscObt" type="number" value="950" min="0" />
+              <input id="fscTot" type="number" value="1100" min="1" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Entry Test (Obtained / Total)</label>
+            <div class="pair">
+              <input id="testObt" type="number" value="145" min="0" />
+              <input id="testTot" type="number" value="200" min="1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="weights-grid">
+          <div class="field">
+            <label for="wMatric">Matric Weight (%)</label>
+            <input id="wMatric" type="number" value="10" min="0" max="100" />
+          </div>
+          <div class="field">
+            <label for="wFsc">FSc Weight (%)</label>
+            <input id="wFsc" type="number" value="15" min="0" max="100" />
+          </div>
+          <div class="field">
+            <label for="wTest">Entry Test Weight (%)</label>
+            <input id="wTest" type="number" value="75" min="0" max="100" />
+          </div>
+          <div class="field">
+            <label for="targetAgg">Target Aggregate (%)</label>
+            <input id="targetAgg" type="number" value="78" min="0" max="100" step="0.1" />
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+          <button id="calcBtn" class="btn btn-primary" type="button">Calculate Aggregate</button>
+          <button id="resetBtn" class="btn btn-secondary" type="button">Reset</button>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-top">
+            <div>
+              <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">Estimated Aggregate (<span id="activePresetLabel">NUST NET</span>)</div>
+              <div id="aggOut" class="agg-val">0.00%</div>
+            </div>
+            <div style="text-align: right;">
+              <div id="targetOut" style="font-size: 0.86rem; font-weight: 700;"></div>
+              <div id="boostOut" style="font-size: 0.8rem; color: var(--muted);"></div>
+            </div>
+          </div>
+
+          <div class="split-bar">
+            <div id="lockedBar" class="seg-locked" style="width: 25%;">Locked 25%</div>
+            <div id="openBar" class="seg-open" style="width: 75%;">Still Open 75%</div>
+          </div>
+
+          <div class="legend-row">
+            <span id="breakdownOut"></span>
+            <span>Locked in Matric + FSc vs. Still open in Entry Test</span>
+          </div>
+
+          <div id="weightWarn" class="warn-box">Weights do not add up to 100%. Verify custom weights before relying on the estimate.</div>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Quick Prep Notes &amp; Drill Checklist</h2>
-      <p class="sub">High-yield habits for building speed and accuracy before exam day.</p>
-      <ul class="prep-notes">
-        <li><strong>Track formula triggers:</strong> Write down the exact equation or rule before calculating so you do not lose seconds on setup.</li>
-        <li><strong>Drill weak topics first:</strong> Use <strong>Review Mistakes</strong> to re-test missed MCQs until you get them right on the first try.</li>
-        <li><strong>Check official admission weightings:</strong> Verify current-year merit weightings and negative-marking rules for each university cycle.</li>
-      </ul>
+    <section id="drills" class="section">
+      <div class="card">
+        <div class="quiz-top">
+          <div>
+            <div class="sec-tag">Practice &amp; Drills</div>
+            <h2 class="sec-title">Timed MCQ Drills &amp; Mistake Deck</h2>
+            <p class="sec-sub">Filter by subject, toggle negative marking, and review missed questions saved in your browser.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+            <span id="timerOut" class="timer-badge">03:00</span>
+            <button id="timerBtn" class="btn btn-primary" type="button">Start Timer</button>
+            <button id="mistakeBtn" class="btn btn-secondary" type="button">Review Mistakes (<span id="mistakeNum">0</span>)</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 0.85rem; font-size: 0.85rem;">
+          <label for="subjSelect" style="font-weight: 700;">Subject:</label>
+          <select id="subjSelect" style="max-width: 210px;">
+            <option value="All" selected>All Subjects</option>
+            <option value="Physics">Physics</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Quantitative / Logic">Quantitative / Logic</option>
+            <option value="English">English</option>
+          </select>
+          <label style="display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer;">
+            <input id="negToggle" type="checkbox" style="width: auto;" />
+            <span>-0.25 negative marking on wrong answers</span>
+          </label>
+        </div>
+
+        <div class="q-box">
+          <div id="qMeta" style="font-size: 0.8rem; color: var(--muted); font-weight: 700;"></div>
+          <div id="qText" style="font-weight: 700; font-size: 0.98rem; margin-top: 0.3rem;"></div>
+          <div id="qOpts" class="opts"></div>
+          <div id="qExp" style="font-size: 0.85rem; color: var(--muted);"></div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.85rem;">
+            <span id="scoreOut" style="font-size: 0.86rem; font-weight: 800;">Score: 0.00</span>
+            <div style="display: flex; gap: 0.5rem;">
+              <button id="prevBtn" class="btn btn-secondary" type="button">Previous</button>
+              <button id="nextBtn" class="btn btn-primary" type="button">Next Question</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="card">
+        <div class="sec-tag">Quick Answers</div>
+        <h2 class="sec-title" style="margin-bottom: 0.85rem;">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>How is aggregate calculated in Prep Score?</summary>
+            <p>Each component percentage is multiplied by its weight percentage (Matric weight + FSc weight + Entry Test weight) and added together.</p>
+          </details>
+          <details>
+            <summary>Can I enter custom weightings for different universities or cycles?</summary>
+            <p>Yes. Click any preset card to load common weightings or type your own Matric, FSc, and Entry Test weights directly into the weight boxes.</p>
+          </details>
+          <details>
+            <summary>Are my quiz mistakes saved?</summary>
+            <p>Yes. Questions you miss are stored in your browser's local storage so you can click Review Mistakes and re-drill them anytime.</p>
+          </details>
+        </div>
+      </div>
     </section>
   </main>
 
   <script>
+    const PRESET_CARDS = [
+      { id: 'net', name: 'NUST NET', cat: 'Engineering', formula: '10% Matric • 15% FSc • 75% Test', w: [10, 15, 75] },
+      { id: 'uet', name: 'ECAT / UET', cat: 'Engineering', formula: '17% Matric • 50% FSc • 33% Test', w: [17, 50, 33] },
+      { id: 'fast', name: 'FAST-NUCES', cat: 'Computing', formula: '0% Matric • 50% FSc • 50% Test', w: [0, 50, 50] },
+      { id: 'comsats', name: 'COMSATS', cat: 'Computing', formula: '0% Matric • 50% FSc • 50% Test', w: [0, 50, 50] },
+      { id: 'mdcat', name: 'MDCAT', cat: 'Medical', formula: '10% Matric • 40% FSc • 50% Test', w: [10, 40, 50] },
+      { id: 'nums', name: 'NUMS', cat: 'Medical', formula: '10% Matric • 40% FSc • 50% Test', w: [10, 40, 50] }
+    ];
+
     const QUESTIONS = [
       {
         id: 'q1',
@@ -386,6 +733,14 @@
       },
       {
         id: 'q2',
+        subject: 'Physics',
+        question: 'Which quantity remains constant in uniform circular motion?',
+        options: ['Velocity', 'Acceleration', 'Speed', 'Displacement'],
+        answer: 2,
+        explanation: 'Speed stays constant while direction—and therefore velocity and centripetal acceleration—changes.'
+      },
+      {
+        id: 'q3',
         subject: 'Mathematics',
         question: 'What is the derivative of f(x) = 3x² + 5x - 7 with respect to x?',
         options: ['6x + 5', '3x + 5', '6x - 7', '9x + 5'],
@@ -393,147 +748,261 @@
         explanation: 'Power rule gives d/dx(3x²) = 6x and d/dx(5x) = 5.'
       },
       {
-        id: 'q3',
+        id: 'q4',
+        subject: 'Mathematics',
+        question: 'If log₂(x) = 5, what is the value of x?',
+        options: ['10', '25', '32', '64'],
+        answer: 2,
+        explanation: 'log₂(x) = 5 means x = 2⁵ = 32.'
+      },
+      {
+        id: 'q5',
         subject: 'Quantitative / Logic',
         question: 'If 5 workers complete a task in 12 days at the same rate, how many days will 10 workers take?',
         options: ['24 days', '10 days', '6 days', '4 days'],
         answer: 2,
         explanation: 'Work is inversely proportional to workers: (5 × 12) / 10 = 6 days.'
+      },
+      {
+        id: 'q6',
+        subject: 'English',
+        question: 'Choose the word closest in meaning to "METICULOUS":',
+        options: ['Careless', 'Careful and precise', 'Hasty', 'Vague'],
+        answer: 1,
+        explanation: '"Meticulous" means careful and exact down to small details.'
       }
     ];
 
-    const presetSelect = document.getElementById('presetSelect');
+    let currentCat = 'All';
+    let selectedPresetId = 'net';
+
+    const uniGrid = document.getElementById('uniGrid');
     const wMatric = document.getElementById('wMatric');
     const wFsc = document.getElementById('wFsc');
     const wTest = document.getElementById('wTest');
 
-    const PRESETS = {
-      net: [10, 15, 75],
-      mdcat: [10, 40, 50],
-      uet: [17, 50, 33]
-    };
+    function renderUniCards() {
+      const list = currentCat === 'All'
+        ? PRESET_CARDS
+        : PRESET_CARDS.filter((item) => item.cat === currentCat);
 
-    presetSelect.addEventListener('change', () => {
-      const p = PRESETS[presetSelect.value];
-      if (p) {
-        [wMatric.value, wFsc.value, wTest.value] = p;
-        calculateAggregate();
-      }
-    });
-
-    function calculateAggregate() {
-      const mObt = Number(document.getElementById('matricObt').value) || 0;
-      const mTot = Number(document.getElementById('matricTot').value) || 1;
-      const fObt = Number(document.getElementById('fscObt').value) || 0;
-      const fTot = Number(document.getElementById('fscTot').value) || 1;
-      const tObt = Number(document.getElementById('testObt').value) || 0;
-      const tTot = Number(document.getElementById('testTot').value) || 1;
-
-      const wm = Number(wMatric.value) || 0;
-      const wf = Number(wFsc.value) || 0;
-      const wt = Number(wTest.value) || 0;
-
-      const mPct = (mObt / mTot) * 100;
-      const fPct = (fObt / fTot) * 100;
-      const tPct = (tObt / tTot) * 100;
-
-      const cMatric = (mPct * wm) / 100;
-      const cFsc = (fPct * wf) / 100;
-      const cTest = (tPct * wt) / 100;
-      const totalAgg = cMatric + cFsc + cTest;
-
-      document.getElementById('aggResult').textContent = `${totalAgg.toFixed(2)}%`;
-      document.getElementById('aggBreakdown').textContent =
-        `Matric: ${cMatric.toFixed(2)} + FSc: ${cFsc.toFixed(2)} + Test: ${cTest.toFixed(2)} (Weights: ${wm + wf + wt}%)`;
-    }
-
-    document.getElementById('calcBtn').addEventListener('click', calculateAggregate);
-    calculateAggregate();
-
-    let activePool = [...QUESTIONS];
-    let currentIdx = 0;
-    let score = 0;
-    let answered = false;
-    let secondsLeft = 120;
-    let timerId = null;
-    let mistakes = JSON.parse(localStorage.getItem('prepscore_mistakes') || '[]');
-
-    function updateMistakeBadge() {
-      document.getElementById('mistakeCount').textContent = mistakes.length;
-    }
-
-    function renderQuestion() {
-      const q = activePool[currentIdx];
-      answered = false;
-      document.getElementById('qMeta').textContent = `${q.subject} • Question ${currentIdx + 1} of ${activePool.length}`;
-      document.getElementById('qText').textContent = q.question;
-      document.getElementById('qExplain').textContent = '';
-
-      const optionsEl = document.getElementById('qOptions');
-      optionsEl.innerHTML = '';
-
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'option-btn';
-        btn.textContent = opt;
-        btn.addEventListener('click', () => handleAnswer(idx, btn, optionsEl, q));
-        optionsEl.appendChild(btn);
+      uniGrid.innerHTML = '';
+      list.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = `uni-card${selectedPresetId === item.id ? ' selected' : ''}`;
+        card.innerHTML = `
+          <div>
+            <div class="uni-name">${item.name}</div>
+            <span class="uni-cat">${item.cat}</span>
+            <div class="uni-formula" style="margin-top: 0.45rem;">${item.formula}</div>
+          </div>
+          <button type="button" class="calc-btn-mini">Use Formula</button>
+        `;
+        card.addEventListener('click', () => {
+          selectedPresetId = item.id;
+          [wMatric.value, wFsc.value, wTest.value] = item.w;
+          document.getElementById('activePresetLabel').textContent = item.name;
+          renderUniCards();
+          calcAggregate();
+        });
+        uniGrid.appendChild(card);
       });
     }
 
-    function handleAnswer(selectedIdx, btn, optionsEl, q) {
-      if (answered) return;
-      answered = true;
-      const buttons = [...optionsEl.querySelectorAll('button')];
+    document.getElementById('filterBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      currentCat = btn.dataset.cat;
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      renderUniCards();
+    });
 
-      if (selectedIdx === q.answer) {
+    function pct(obtId, totId) {
+      const obt = Number(document.getElementById(obtId).value);
+      const tot = Number(document.getElementById(totId).value);
+      if (!Number.isFinite(obt) || obt < 0 || !Number.isFinite(tot) || tot <= 0) return 0;
+      return (obt / tot) * 100;
+    }
+
+    function calcAggregate() {
+      const mPct = pct('matricObt', 'matricTot');
+      const fPct = pct('fscObt', 'fscTot');
+      const tPct = pct('testObt', 'testTot');
+
+      const wm = Math.max(0, Number(wMatric.value) || 0);
+      const wf = Math.max(0, Number(wFsc.value) || 0);
+      const wt = Math.max(0, Number(wTest.value) || 0);
+
+      const cM = (mPct * wm) / 100;
+      const cF = (fPct * wf) / 100;
+      const cT = (tPct * wt) / 100;
+      const total = cM + cF + cT;
+
+      document.getElementById('aggOut').textContent = `${total.toFixed(2)}%`;
+      document.getElementById('breakdownOut').textContent =
+        `Matric: ${cM.toFixed(2)} + FSc: ${cF.toFixed(2)} + Test: ${cT.toFixed(2)} (Sum: ${wm + wf + wt}%)`;
+
+      const totalW = Math.max(1, wm + wf + wt);
+      const lockedShare = Math.min(100, Math.round(((wm + wf) / totalW) * 100));
+      const openShare = 100 - lockedShare;
+      document.getElementById('lockedBar').style.width = `${lockedShare}%`;
+      document.getElementById('lockedBar').textContent = lockedShare >= 15 ? `Locked ${lockedShare}%` : '';
+      document.getElementById('openBar').style.width = `${openShare}%`;
+      document.getElementById('openBar').textContent = openShare >= 15 ? `Still Open ${openShare}%` : '';
+
+      document.getElementById('weightWarn').style.display = (wm + wf + wt !== 100) ? 'block' : 'none';
+
+      const testTot = Math.max(1, Number(document.getElementById('testTot').value) || 200);
+      const testObt = Number(document.getElementById('testObt').value) || 0;
+      const boostedPct = (Math.min(testTot, testObt + 10) / testTot) * 100;
+      const boostedAgg = cM + cF + (boostedPct * wt) / 100;
+      document.getElementById('boostOut').textContent = `+10 test marks → ${boostedAgg.toFixed(2)}%`;
+
+      const target = Number(document.getElementById('targetAgg').value);
+      const targetOut = document.getElementById('targetOut');
+      if (Number.isFinite(target) && wt > 0) {
+        const reqPct = ((target - (cM + cF)) * 100) / wt;
+        const reqMarks = (reqPct / 100) * testTot;
+        if (reqPct <= 0) {
+          targetOut.textContent = `Target ${target}% already met by academics`;
+        } else if (reqPct > 100) {
+          targetOut.textContent = `Target ${target}% needs >100% test (${reqPct.toFixed(1)}%)`;
+        } else {
+          targetOut.textContent = `For ${target}% target: need ~${reqMarks.toFixed(1)}/${testTot} in test`;
+        }
+      } else {
+        targetOut.textContent = '';
+      }
+    }
+
+    ['matricObt', 'matricTot', 'fscObt', 'fscTot', 'testObt', 'testTot', 'targetAgg'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', calcAggregate);
+    });
+
+    [wMatric, wFsc, wTest].forEach((el) => {
+      el.addEventListener('input', () => {
+        selectedPresetId = 'custom';
+        document.getElementById('activePresetLabel').textContent = 'Custom';
+        renderUniCards();
+        calcAggregate();
+      });
+    });
+
+    document.getElementById('calcBtn').addEventListener('click', calcAggregate);
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      selectedPresetId = 'net';
+      [wMatric.value, wFsc.value, wTest.value] = [10, 15, 75];
+      document.getElementById('matricObt').value = 980;
+      document.getElementById('matricTot').value = 1100;
+      document.getElementById('fscObt').value = 950;
+      document.getElementById('fscTot').value = 1100;
+      document.getElementById('testObt').value = 145;
+      document.getElementById('testTot').value = 200;
+      document.getElementById('targetAgg').value = 78;
+      document.getElementById('activePresetLabel').textContent = 'NUST NET';
+      renderUniCards();
+      calcAggregate();
+    });
+
+    renderUniCards();
+    calcAggregate();
+
+    let pool = [...QUESTIONS];
+    let qIdx = 0;
+    let score = 0;
+    let answered = new Set();
+    let mistakes = JSON.parse(localStorage.getItem('prepscore_mistakes') || '[]');
+    let mistakesOnly = false;
+    let secLeft = 180;
+    let timer = null;
+
+    function syncMistakes() {
+      document.getElementById('mistakeNum').textContent = mistakes.length;
+    }
+
+    function filterQuestions() {
+      const subj = document.getElementById('subjSelect').value;
+      let items = [...QUESTIONS];
+      if (mistakesOnly) items = items.filter((q) => mistakes.includes(q.id));
+      if (subj !== 'All') items = items.filter((q) => q.subject === subj);
+      pool = items.length ? items : [...QUESTIONS];
+      qIdx = 0;
+      drawQuestion();
+    }
+
+    function drawQuestion() {
+      const q = pool[qIdx];
+      const done = answered.has(q.id);
+      document.getElementById('qMeta').textContent = `${q.subject} • Question ${qIdx + 1} of ${pool.length}`;
+      document.getElementById('qText').textContent = q.question;
+      document.getElementById('qExp').textContent = done ? q.explanation : '';
+
+      const optsEl = document.getElementById('qOpts');
+      optsEl.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = opt;
+        if (done && idx === q.answer) b.classList.add('correct');
+        b.addEventListener('click', () => pickOption(idx, b, optsEl, q));
+        optsEl.appendChild(b);
+      });
+    }
+
+    function pickOption(idx, btn, optsEl, q) {
+      if (answered.has(q.id)) return;
+      answered.add(q.id);
+      const btns = [...optsEl.querySelectorAll('button')];
+      const neg = document.getElementById('negToggle').checked;
+
+      if (idx === q.answer) {
         btn.classList.add('correct');
         score += 1;
         mistakes = mistakes.filter((id) => id !== q.id);
       } else {
         btn.classList.add('wrong');
-        buttons[q.answer].classList.add('correct');
+        btns[q.answer].classList.add('correct');
+        if (neg) score -= 0.25;
         if (!mistakes.includes(q.id)) mistakes.push(q.id);
       }
 
       localStorage.setItem('prepscore_mistakes', JSON.stringify(mistakes));
-      updateMistakeBadge();
-      document.getElementById('quizScore').textContent = `Score: ${score}`;
-      document.getElementById('qExplain').textContent = q.explanation;
+      syncMistakes();
+      document.getElementById('scoreOut').textContent = `Score: ${score.toFixed(2)}`;
+      document.getElementById('qExp').textContent = q.explanation;
     }
 
-    document.getElementById('nextQBtn').addEventListener('click', () => {
-      currentIdx = (currentIdx + 1) % activePool.length;
-      renderQuestion();
+    document.getElementById('subjSelect').addEventListener('change', filterQuestions);
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      qIdx = (qIdx + 1) % pool.length;
+      drawQuestion();
+    });
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      qIdx = (qIdx - 1 + pool.length) % pool.length;
+      drawQuestion();
+    });
+    document.getElementById('mistakeBtn').addEventListener('click', () => {
+      mistakesOnly = !mistakesOnly;
+      document.getElementById('mistakeBtn').classList.toggle('active', mistakesOnly);
+      filterQuestions();
     });
 
-    document.getElementById('mistakesOnlyBtn').addEventListener('click', () => {
-      const filtered = QUESTIONS.filter((q) => mistakes.includes(q.id));
-      activePool = filtered.length ? filtered : [...QUESTIONS];
-      currentIdx = 0;
-      renderQuestion();
-    });
-
-    function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    document.getElementById('startQuizBtn').addEventListener('click', () => {
-      clearInterval(timerId);
-      secondsLeft = 120;
-      document.getElementById('timerDisplay').textContent = formatTime(secondsLeft);
-      timerId = setInterval(() => {
-        secondsLeft -= 1;
-        document.getElementById('timerDisplay').textContent = formatTime(Math.max(0, secondsLeft));
-        if (secondsLeft <= 0) clearInterval(timerId);
+    document.getElementById('timerBtn').addEventListener('click', () => {
+      clearInterval(timer);
+      secLeft = 180;
+      timer = setInterval(() => {
+        secLeft -= 1;
+        const m = String(Math.floor(Math.max(0, secLeft) / 60)).padStart(2, '0');
+        const s = String(Math.max(0, secLeft) % 60).padStart(2, '0');
+        document.getElementById('timerOut').textContent = `${m}:${s}`;
+        if (secLeft <= 0) clearInterval(timer);
       }, 1000);
     });
 
-    updateMistakeBadge();
-    renderQuestion();
+    syncMistakes();
+    drawQuestion();
   </script>
 </body>
 </html>
