@@ -1112,7 +1112,6 @@
                 'Test horizontal/vertical behavior: swap x and y only when each output comes from a unique input.',
                 'Input (x) --[Unique Map]--> Output (y) --[Invert if Bijective]--> x = f⁻¹(y)'
               )
-              ),
               'Number Systems': tn(
                 'Natural, whole, integer, rational, irrational, and complex numbers (i² = -1), modulus |z|, and conjugate z̄.',
                 'i¹ = i, i² = -1, i³ = -i, i⁴ = 1 (repeats every 4 powers). For z = a + bi, |z| = √(a² + b²).',
@@ -1121,7 +1120,6 @@
                 'Divide any power of i by 4 and match only the remainder (0->1, 1->i, 2->-1, 3->-i).',
                 'i^(4k+r) Cycle: r=0 -> 1 | r=1 -> i | r=2 -> -1 | r=3 -> -i'
               )
-              ),
               'Matrices and Determinants': tn(
                 'Matrix addition/multiplication, transpose, determinant of 2×2 and 3×3 matrices, singular vs. non-singular matrices, and inverse A⁻¹.',
                 'For 2×2 matrix [[a,b],[c,d]], det(A) = ad - bc. Singular means det(A) = 0; A⁻¹ exists only when det(A) ≠ 0.',
@@ -1130,7 +1128,6 @@
                 'Check inner dimensions (m×n)(n×p) first; set det(A) = 0 immediately when a question asks for singular values.',
                 '[a b; c d] -> det = ad - bc -> (det = 0 => Singular, No Inverse)'
               )
-              ),
               'Quadratic Equations': tn(
                 'Solving ax² + bx + c = 0, discriminant Δ = b² - 4ac root nature, and Vieta sum/product of roots.',
                 'Sum = -b/a, Product = c/a. Δ > 0 real distinct roots; Δ = 0 real equal roots; Δ < 0 complex conjugate roots.',
@@ -1139,37 +1136,31 @@
                 'Never expand/solve roots when asked for sum, product, or α²+β²—use Vieta formulas directly in seconds.',
                 'Δ = b² - 4ac:  Δ > 0 (2 Real) | Δ = 0 (1 Repeated Real) | Δ < 0 (Complex)'
               )
-              ),
               'Partial Fractions': tn(
                 'Decomposing rational expressions P(x)/Q(x) into simpler fractions for distinct linear, repeated linear, or irreducible quadratic factors.',
                 'Numerator degree must be strictly less than denominator degree first (otherwise divide first).',
                 '1/[(x-1)(x+2)] = A/(x-1) + B/(x+2) → A = 1/3, B = -1/3.',
                 'Forgetting a repeated linear factor term B/(x-a)² or skipping polynomial long division when deg(P) ≥ deg(Q).'
-              ),
               'Sequences and Series': tn(
                 'Arithmetic progressions (AP), geometric progressions (GP), harmonic sequences, and finite/infinite series sums.',
                 'AP: a_n = a₁ + (n-1)d, S_n = n/2[2a₁ + (n-1)d]. GP: a_n = a₁rⁿ⁻¹, S_∞ = a₁/(1-r) for |r| < 1.',
                 'GP with a₁ = 6, r = 1/2: S_∞ = 6 / (1 - 1/2) = 12.',
                 'Applying S_∞ = a₁/(1-r) when |r| ≥ 1 (series diverges).'
-              ),
               'Permutations and Combinations': tn(
                 'Ordered arrangements P(n,r) = n!/(n-r)! vs. unordered selections C(n,r) = n!/[r!(n-r)!], circular permutations, and identical-item arrangements.',
                 'Order matters → Permutation; order does not matter → Combination. Circular arrangement of n distinct items = (n-1)!.',
                 'Choosing 2 out of 5 students: C(5,2) = (5×4)/(2×1) = 10.',
                 'Using permutation when selection order does not matter, or forgetting to divide by repeated identical letters/items.'
-              ),
               'Mathematical Induction': tn(
                 'Proving statements for all natural numbers n ≥ n₀ via base case check and inductive step (assume n = k, prove n = k + 1).',
                 'Both the base case (e.g., n = 1) and the transition from k to k + 1 must hold.',
                 'Sum of first k integers is k(k+1)/2; adding (k+1) gives (k+1)(k+2)/2.',
                 'Assuming k to k+1 proof alone works without verifying the starting base case.'
-              ),
               'Binomial Theorem': tn(
                 'Expanding (a + b)ⁿ, general term T_(r+1), middle term(s), and binomial coefficient properties.',
                 'T_(r+1) = C(n, r) a^(n-r) b^r. Sum of all binomial coefficients in (1+x)ⁿ is 2ⁿ (at x = 1).',
                 'In (1 + x)⁶, sum of coefficients is 2⁶ = 64; 3rd term (r = 2) uses C(6,2).',
                 'Writing r + 1 instead of r inside C(n, r) for the (r+1)th term.'
-              ),
               'Functions and Graphs': tn(
                 'Domain, codomain, range, even/odd symmetry, piecewise functions, and basic graph shifts/reflections.',
                 'Even: f(-x) = f(x) (y-axis symmetry). Odd: f(-x) = -f(x) (origin symmetry).',
@@ -1177,7 +1168,6 @@
                 'Forgetting domain exclusions like division by zero or even roots of negative numbers.'
               )
             }
-          ),
           'Trigonometry': ch(
             ['Trigonometric Ratios', 'Trigonometric Identities', 'Compound Angles', 'Multiple and Submultiple Angles', 'Solutions of Triangles', 'Inverse Trigonometric Functions'],
             [
@@ -1199,31 +1189,26 @@
                 'Q1: All + | Q2: Sin/Cosec + | Q3: Tan/Cot + | Q4: Cos/Sec +. tanθ = sinθ/cosθ.',
                 'In Q3, sinθ < 0 and cosθ < 0, so tanθ = (-)/(-) > 0.',
                 'Assigning positive signs to all trig ratios outside Quadrant I.'
-              ),
               'Trigonometric Identities': tn(
                 'Pythagorean identities valid for all angles θ where expressions are defined.',
                 'sin²θ + cos²θ = 1, 1 + tan²θ = sec²θ, 1 + cot²θ = csc²θ.',
                 'sec²(35°) - tan²(35°) = 1.',
                 'Writing 1 - sin²θ = -cos²θ instead of +cos²θ.'
-              ),
               'Compound Angles': tn(
                 'Addition and subtraction formulas for sin(A ± B), cos(A ± B), and tan(A ± B).',
                 'sin(A ± B) = sinA cosB ± cosA sinB; cos(A ± B) = cosA cosB ∓ sinA sinB.',
                 'cos(75°) = cos(45° + 30°) = (√2/2)(√3/2) - (√2/2)(1/2) = (√6 - √2)/4.',
                 'Flipping the sign in cos(A + B) (it uses minus, not plus).'
-              ),
               'Multiple and Submultiple Angles': tn(
                 'Double-angle (2θ) and half-angle (θ/2) identities for sine, cosine, and tangent.',
                 'sin(2θ) = 2sinθ cosθ; cos(2θ) = cos²θ - sin²θ = 1 - 2sin²θ = 2cos²θ - 1.',
                 'If sinθ = 3/5 in Q1, cosθ = 4/5 ⇒ sin(2θ) = 2(3/5)(4/5) = 24/25.',
                 'Forgetting the factor of 2 in sin(2θ) = 2sinθ cosθ.'
-              ),
               'Solutions of Triangles': tn(
                 'Finding unknown sides and angles in oblique triangles using Law of Sines and Law of Cosines.',
                 'Law of Sines: a/sinA = b/sinB = c/sinC. Law of Cosines: c² = a² + b² - 2ab cosC.',
                 'When two sides and included angle C are given, use c² = a² + b² - 2ab cosC.',
                 'Applying right-triangle hypotenuse rules to non-right triangles.'
-              ),
               'Inverse Trigonometric Functions': tn(
                 'Principal values of arcsin, arccos, and arctan and basic sum/identity relations.',
                 'arcsin range: [-π/2, π/2]; arccos range: [0, π]; arctan range: (-π/2, π/2).',
@@ -1231,7 +1216,6 @@
                 'Returning an angle outside the principal domain (such as 3π/4 for arcsin).'
               )
             }
-          ),
           'Analytical Geometry': ch(
             ['Straight Lines', 'Circles', 'Conic Sections', 'Parabola', 'Ellipse', 'Hyperbola'],
             [
@@ -1253,31 +1237,26 @@
                 'm = (y₂ - y₁)/(x₂ - x₁). Parallel: m₁ = m₂. Perpendicular: m₁m₂ = -1.',
                 'Line with slope 3 perpendicular to another line has slope -1/3 since 3 × (-1/3) = -1.',
                 'Setting m₁ = m₂ for perpendicular lines instead of m₁m₂ = -1.'
-              ),
               'Circles': tn(
                 'Standard and general equations of a circle, center, radius, and tangency conditions.',
                 '(x - h)² + (y - k)² = r² has center (h, k) and radius r. In x² + y² + 2gx + 2fy + c = 0, center is (-g, -f) and r = √(g² + f² - c).',
                 '(x - 2)² + (y + 5)² = 36 has center (2, -5) and radius 6.',
                 'Taking r = 36 instead of √36 = 6, or flipping signs of (h, k).'
-              ),
               'Conic Sections': tn(
                 'Sections of a double cone classified by eccentricity e and general second-degree equations.',
                 'Eccentricity e: circle e = 0, ellipse 0 < e < 1, parabola e = 1, hyperbola e > 1.',
                 'Conic with eccentricity e = 1 is a parabola; e > 1 is a hyperbola.',
                 'Confusing e < 1 (ellipse) with e > 1 (hyperbola).'
-              ),
               'Parabola': tn(
                 'Standard parabolic forms (y² = 4ax, x² = 4ay), vertex, focus, directrix, and latus rectum length.',
                 'For y² = 4ax (a > 0): vertex (0,0), focus (a,0), directrix x = -a, latus rectum = 4a.',
                 'In y² = 12x, 4a = 12 ⇒ a = 3, so focus is at (3, 0) and directrix is x = -3.',
                 'Setting focus at (4a, 0) instead of (a, 0).'
-              ),
               'Ellipse': tn(
                 'Standard ellipse equation x²/a² + y²/b² = 1, major/minor axes, foci, and eccentricity relation.',
                 'For a > b: major axis length = 2a, minor axis = 2b, focal distance c = √(a² - b²), eccentricity e = c/a < 1.',
                 'In x²/25 + y²/9 = 1: a = 5, b = 3 ⇒ c = √(25 - 9) = 4, e = 4/5.',
                 'Using a² + b² instead of a² - b² to find focal distance c.'
-              ),
               'Hyperbola': tn(
                 'Standard hyperbola x²/a² - y²/b² = 1, transverse/conjugate axes, foci, and eccentricity relation.',
                 'Focal distance c = √(a² + b²) and eccentricity e = c/a > 1.',
@@ -1285,7 +1264,6 @@
                 'Using a² - b² instead of a² + b² for a hyperbola.'
               )
             }
-          ),
           'Calculus': ch(
             ['Limits', 'Continuity', 'Differentiation', 'Applications of Derivatives', 'Integration', 'Applications of Integration'],
             [
@@ -1307,31 +1285,26 @@
                 'lim(θ→0) (sinθ)/θ = 1 (θ in radians). For rational functions as x → ∞, compare highest powers of x.',
                 'lim(x→2) (x² - 4)/(x - 2) = lim(x→2) (x + 2) = 4.',
                 'Plugging θ in degrees into (sinθ)/θ or substituting directly when denominator becomes 0 without simplifying.'
-              ),
               'Continuity': tn(
                 'Checking whether a function is continuous at x = a without breaks, jumps, or asymptotes.',
                 'Continuous at x = a iff lim(x→a⁻) f(x) = lim(x→a⁺) f(x) = f(a).',
                 'If left limit = 3 and right limit = 5 at x = 1, f is discontinuous (jump discontinuity) at x = 1.',
                 'Checking only f(a) existence without verifying left and right limits match.'
-              ),
               'Differentiation': tn(
                 'Power rule, product rule, quotient rule, chain rule, and derivatives of trig, exponential, and logarithmic functions.',
                 'd/dx(xⁿ) = nxⁿ⁻¹; d/dx(eˣ) = eˣ; d/dx(ln x) = 1/x; chain rule: d/dx[f(g(x))] = f′(g(x))·g′(x).',
                 'd/dx[(3x)⁴] = 4(3x)³ · 3 = 12(27x³) = 324x³.',
                 'Forgetting to multiply by g′(x) in the chain rule.'
-              ),
               'Applications of Derivatives': tn(
                 'Tangent/normal slopes, increasing/decreasing intervals (f′ > 0 / f′ < 0), local maxima/minima, and rates of change.',
                 'At critical points f′(c) = 0: f″(c) < 0 gives local max; f″(c) > 0 gives local min.',
                 'For f(x) = x² - 6x + 5, f′(x) = 2x - 6 = 0 ⇒ x = 3; f″(3) = 2 > 0 (minimum).',
                 'Calling f′(c) = 0 a local extremum without checking sign change or f″(c).'
-              ),
               'Integration': tn(
                 'Indefinite integrals (+C), power rule for integration, substitution, and basic definite integrals.',
                 '∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ -1); ∫(1/x) dx = ln|x| + C; ∫ₐᵇ f(x)dx = F(b) - F(a).',
                 '∫₀² 3x² dx = [x³]₀² = 8 - 0 = 8.',
                 'Integrating 1/x as x⁰/0 instead of ln|x| + C, or forgetting +C in indefinite integrals.'
-              ),
               'Applications of Integration': tn(
                 'Finding area under a curve or between two curves using definite integrals.',
                 'Area between curves y = f(x) and y = g(x) on [a, b] is ∫ₐᵇ |f(x) - g(x)| dx.',
@@ -1339,7 +1312,6 @@
                 'Getting negative area by integrating below the x-axis without taking absolute value/splitting regions.'
               )
             }
-          ),
           'Vectors': ch(
             ['Vector Algebra', 'Scalar and Vector Products', 'Components of Vectors', 'Applications of Vectors'],
             [
@@ -1361,19 +1333,16 @@
                 '|xi + yj + zk| = √(x² + y² + z²). Unit vector along v is v / |v| (magnitude = 1).',
                 'For v = 3i + 4j, |v| = √(9 + 16) = 5, so unit vector is (3/5)i + (4/5)j.',
                 'Dividing by v instead of its magnitude |v| when finding a unit vector.'
-              ),
               'Scalar and Vector Products': tn(
                 'Dot product (scalar) and cross product (vector perpendicular to both inputs).',
                 'a·b = |a||b|cosθ (0 if perpendicular). |a×b| = |a||b|sinθ (0 if parallel). i×j = k, j×k = i, k×i = j.',
                 '(2i + 3j)·(3i - 2j) = 6 - 6 = 0 ⇒ vectors are perpendicular.',
                 'Reversing cyclic order in cross product (j×i = -k, not +k).'
-              ),
               'Components of Vectors': tn(
                 'Resolving vectors along coordinate axes, direction cosines, and scalar/vector projections.',
                 'Scalar projection of a onto b is (a·b)/|b|; angle θ satisfies cosθ = (a·b)/(|a||b|).',
                 'Vector v of magnitude 10 at 60° to +x has x-component 10 cos60° = 5 and y-component 10 sin60° = 5√3.',
                 'Dividing by |a| instead of |b| when projecting a onto b.'
-              ),
               'Applications of Vectors': tn(
                 'Work done W = F·d, torque τ = r × F, parallelogram area |a×b|, and vector equilibrium.',
                 'Static equilibrium holds when net force vector ΣF = 0.',
@@ -1381,7 +1350,6 @@
                 'Adding magnitudes of opposing vectors instead of vector components.'
               )
             }
-          ),
           'Probability and Statistics': ch(
             ['Basic Probability', 'Conditional Probability', 'Mean, Median and Mode', 'Standard Deviation', 'Data Interpretation'],
             [
@@ -1403,25 +1371,21 @@
                 '0 ≤ P(E) ≤ 1; P(not E) = 1 - P(E). For independent A, B: P(A and B) = P(A)P(B).',
                 'If P(rain) = 0.25, P(no rain) = 1 - 0.25 = 0.75.',
                 'Giving a probability greater than 1 or negative.'
-              ),
               'Conditional Probability': tn(
                 'Probability of event A given event B has occurred.',
                 'P(A|B) = P(A ∩ B) / P(B), provided P(B) > 0.',
                 'Out of 20 students, 12 play cricket and 5 play both; given a student plays cricket, P(also plays second sport) = 5/12.',
                 'Using the full sample space instead of restricting to condition B.'
-              ),
               'Mean, Median and Mode': tn(
                 'Arithmetic mean (average), median (middle sorted value), and mode (most frequent value).',
                 'Mean = (Sum of values)/n. Always sort ascending before finding median.',
                 'Sorted set [2, 4, 7, 10, 15] has 5 values → 3rd value = 7 is the median.',
                 'Picking the middle value before sorting the list.'
-              ),
               'Standard Deviation': tn(
                 'Measures dispersion around the mean and how shifting or scaling data affects spread.',
                 'Variance σ² = (SD)² ≥ 0. Adding constant c leaves SD unchanged; multiplying by k multiplies SD by |k|.',
                 'If SD(X) = 4, then SD(3X + 10) = 3 × 4 = 12.',
                 'Changing SD when adding a constant to every observation.'
-              ),
               'Data Interpretation': tn(
                 'Reading values, percentages, trends, and ratios from tables, bar charts, pie charts, and line graphs.',
                 'Check axis scales, units, and whether figures are raw counts or percentages before comparing.',
@@ -1429,7 +1393,6 @@
                 'Reading a non-zero baseline or misreading units (e.g., thousands vs. millions).'
               )
             }
-          ),
           'Basic Mathematics and Quantitative Reasoning': ch(
             ['Percentages', 'Ratios and Proportions', 'Averages', 'Fractions', 'Speed, Distance and Time', 'Profit and Loss', 'Basic Geometry', 'Mental Mathematics', 'Number Series'],
             [
@@ -1451,49 +1414,41 @@
                 '% Change = ((New - Old)/Old) × 100. Successive +a% then -b% multiplies by (1 + a/100)(1 - b/100).',
                 '80 rising to 100 is ((100 - 80)/80) × 100 = 25% increase.',
                 'Dividing by the new value instead of the original value.'
-              ),
               'Ratios and Proportions': tn(
                 'Simplifying ratios, splitting quantities by ratio parts, and direct vs. inverse proportion.',
                 'Direct: y/x = k. Inverse: xy = k (when one rises, the other falls proportionally).',
                 'Divide $60 in ratio 2:3 → total parts = 5 → shares are $24 and $36.',
                 'Treating an inverse relationship (more workers, fewer days) as direct.'
-              ),
               'Averages': tn(
                 'Arithmetic mean, sum = mean × count, weighted/combined averages, and average speed.',
                 'Total Sum = Average × Count. Equal-distance average speed = 2v₁v₂/(v₁ + v₂).',
                 'Average of 4 numbers is 15 → sum = 60; adding 20 gives sum 80 across 5 numbers → new average = 16.',
                 'Averaging two speeds with (v₁ + v₂)/2 over equal distances.'
-              ),
               'Fractions': tn(
                 'Equivalent fractions, comparing fractions, mixed numbers, and fraction arithmetic.',
                 'a/b ÷ c/d = a/b × d/c. Compare a/b vs. c/d (b, d > 0) by comparing ad vs. bc.',
                 '(3/4) ÷ (9/8) = (3/4) × (8/9) = 24/36 = 2/3.',
                 'Adding denominators directly when adding two fractions.'
-              ),
               'Speed, Distance and Time': tn(
                 'Uniform speed relation d = st, unit conversions (km/h ↔ m/s), and relative speed.',
                 'd = s × t. Convert km/h to m/s by multiplying by 5/18 (or dividing by 3.6).',
                 '72 km/h = 72 × (5/18) = 20 m/s; in 15 s it covers 20 × 15 = 300 m.',
                 'Mixing hours with minutes or km with meters in the same formula.'
-              ),
               'Profit and Loss': tn(
                 'Cost Price (CP), Selling Price (SP), profit/loss amount, and percentage on CP.',
                 'Profit = SP - CP (when SP > CP); % Profit = (Profit / CP) × 100. Loss = CP - SP; % Loss = (Loss / CP) × 100.',
                 'Buy at $200, sell at $240 → profit = $40 → % Profit = (40/200) × 100 = 20%.',
                 'Dividing profit or loss by Selling Price (SP) instead of Cost Price (CP).'
-              ),
               'Basic Geometry': tn(
                 'Angles on lines/triangles, Pythagoras theorem, perimeters, areas, and circle circumference/area.',
                 'Right triangle: a² + b² = c². Circle: Circumference = 2πr, Area = πr².',
                 'Right legs 6 and 8 → hypotenuse = √(36 + 64) = 10.',
                 'Using diameter instead of radius in πr².'
-              ),
               'Mental Mathematics': tn(
                 'Fast estimation, squaring tricks, multiplying by 5/25/100, and simplifying clean factors.',
                 'Multiplying by 25 is multiplying by 100/4; squaring (a + b)² helps break mental products.',
                 '48 × 25 = (48 / 4) × 100 = 12 × 100 = 1200.',
                 'Rushing mental arithmetic and dropping a zero.'
-              ),
               'Number Series': tn(
                 'Spot patterns in sequences using differences, ratios, squares/cubes, or interleaved sub-series.',
                 'Check 1st differences, 2nd differences, and alternating odd/even terms.',
@@ -1528,19 +1483,16 @@
                 'Prefixes scale powers of 10: milli = 10⁻³, micro = 10⁻⁶, nano = 10⁻⁹, kilo = 10³, mega = 10⁶.',
                 '5 μm = 5 × 10⁻⁶ m.',
                 'Forgetting to convert cm, mm, or μm to meters before calculating in SI.'
-              ),
               'dimensions': tn(
                 'Dimensional analysis in terms of M, L, T to verify equation validity or find exponents.',
                 'Any valid physical formula must have matching dimensions on both sides; trig/log arguments are dimensionless.',
                 '[Force] = MLT⁻², [velocity] = LT⁻¹ → [F·v] = ML²T⁻³ (same as Power).',
                 'Assigning dimensions to constants like 2 or π.'
-              ),
               'significant figures': tn(
                 'Counting significant digits and rounding rules for multiplication/division vs. addition/subtraction.',
                 'Non-zero digits and trapped zeros are significant; leading zeros are not. In ×/÷, match fewest sig figs.',
                 '0.0450 has 3 significant figures (4, 5, and trailing zero after decimal).',
                 'Counting leading zeros (like 0.002) as significant figures.'
-              ),
               'errors': tn(
                 'Systematic vs. random errors, least count, and percentage error propagation in powers/products/quotients.',
                 'If Z = aᵐ bⁿ / cᵖ, max % error ≈ m(%Δa) + n(%Δb) + p(%Δc) (always add errors).',
@@ -1548,7 +1500,6 @@
                 'Subtracting errors when dividing quantities.'
               )
             }
-          ),
           '2. Vectors and Equilibrium': ch(
             ['Vector addition', 'resolution', 'equilibrium', 'torque'],
             [
@@ -1562,7 +1513,6 @@
             ],
             'R = √(R_x² + R_y²)  |  A·B = AB cosθ  |  |A×B| = AB sinθ  |  τ = rF sinθ',
             'Confusing dot product with cross product, or forgetting sinθ in torque when force is not perpendicular to the lever arm.'
-          ),
           '3. Motion and Force': ch(
             ['Equations of motion', "Newton's laws", 'momentum'],
             [
@@ -1576,7 +1526,6 @@
             ],
             'v_f = v_i + at  |  s = v_i t + ½at²  |  2as = v_f² - v_i²  |  J = FΔt = Δp',
             'Plugging km/h directly into m/s equations or assuming kinetic energy is conserved in inelastic collisions.'
-          ),
           '4. Work and Energy': ch(
             ['Work', 'power', 'kinetic and potential energy'],
             [
@@ -1590,7 +1539,6 @@
             ],
             'W = Fd cosθ  |  KE = ½mv²  |  PE = mgh  |  P = W/t = Fv',
             'Assuming doubling velocity doubles KE (it quadruples KE: 2² = 4), or counting work when θ = 90°.'
-          ),
           '5. Circular Motion': ch(
             ['Angular velocity', 'centripetal force'],
             [
@@ -1603,7 +1551,6 @@
             ],
             'ω = 2πN/60  |  v = rω  |  a_c = v²/r = rω²  |  F_c = mv²/r',
             'Treating centripetal force as an extra outward force, or using rpm directly as ω in rad/s.'
-          ),
           '6. Fluid Dynamics': ch(
             ['Pressure', 'viscosity', "Bernoulli's equation"],
             [
@@ -1615,7 +1562,6 @@
             ],
             'A₁v₁ = A₂v₂  |  P + ½ρv² + ρgh = constant  |  F_buoyant = ρ_fluid V_sub g',
             'Thinking higher fluid speed in a horizontal constriction creates higher pressure (it creates lower pressure).'
-          ),
           '7. Oscillations': ch(
             ['SHM', 'time period', 'frequency', 'pendulum'],
             [
@@ -1627,7 +1573,6 @@
             ],
             'T_pendulum = 2π√(L/g)  |  T_spring = 2π√(m/k)  |  v_max = ωA  |  a_max = ω²A',
             'Assuming simple pendulum period depends on bob mass (for small angles it does not).'
-          ),
           '8. Waves': ch(
             ['Wave properties', 'sound', 'interference'],
             [
@@ -1639,7 +1584,6 @@
             ],
             'v = fλ  |  f_beat = |f₁ - f₂|  |  v_sound ∝ √T (Kelvin)',
             'Using °C instead of Kelvin in temperature scaling of sound speed.'
-          ),
           '9. Physical Optics': ch(
             ['Interference', 'diffraction', 'polarization'],
             [
@@ -1651,7 +1595,6 @@
             ],
             'Δy = λL/d  |  Constructive: Δx = nλ  |  Grating: d sinθ = nλ',
             'Claiming sound waves can be polarized (longitudinal waves cannot be polarized).'
-          ),
           '10. Optical Instruments': ch(
             ['Microscope', 'telescope', 'lenses'],
             [
@@ -1663,7 +1606,6 @@
             ],
             '1/f = 1/p + 1/q  |  n₁ sinθ₁ = n₂ sinθ₂  |  sin(i_c) = n₂/n₁ (n₁ > n₂)',
             'Forgetting that total internal reflection requires light moving from denser to rarer medium.'
-          ),
           '11. Heat and Thermodynamics': ch(
             ['Temperature', 'heat', 'gas laws', 'thermodynamics'],
             [
@@ -1676,7 +1618,6 @@
             ],
             'Q = ΔU + W  |  PV = nRT  |  η_Carnot = 1 - T_C/T_H (T in K)',
             'Plugging °C directly into gas laws or Carnot efficiency formulas.'
-          ),
           '12. Electrostatics': ch(
             ["Coulomb's law", 'electric fields', 'potential'],
             [
@@ -1688,7 +1629,6 @@
             ],
             'F = k|q₁q₂|/r²  |  E = k|q|/r²  |  V = kq/r  |  U = ½CV²',
             'Applying resistor series/parallel formulas directly to capacitors.'
-          ),
           '13. Current Electricity': ch(
             ["Ohm's law", 'resistance', 'circuits', "Kirchhoff's laws"],
             [
@@ -1700,7 +1640,6 @@
             ],
             'R = ρL/A  |  V = ε - Ir  |  P = VI = I²R = V²/R  |  R₁/R₂ = R₃/R₄ (balanced bridge)',
             'Assuming terminal voltage always equals EMF even when current flows through internal resistance.'
-          ),
           '14. Electromagnetism': ch(
             ['Magnetic fields', 'force on charges', 'motors'],
             [
@@ -1712,7 +1651,6 @@
             ],
             'F = qvB sinθ  |  F = BIL sinθ  |  r = mv/(qB)',
             'Thinking magnetic force speeds up or slows down a charge in a uniform magnetic field (it changes direction, not speed).'
-          ),
           '15. Electromagnetic Induction': ch(
             ["Faraday's law", "Lenz's law", 'transformers'],
             [
@@ -1724,7 +1662,6 @@
             ],
             'ε = -N(ΔΦ/Δt)  |  V_s/V_p = N_s/N_p',
             'Expecting a standard transformer to work on steady direct current (DC).'
-          ),
           '16. Alternating Current': ch(
             ['AC circuits', 'reactance', 'impedance'],
             [
@@ -1736,7 +1673,6 @@
             ],
             'I_rms = I₀/√2  |  X_L = 2πfL  |  X_C = 1/(2πfC)  |  Z = √(R² + (X_L - X_C)²)',
             'Confusing X_L with X_C when frequency increases or decreases.'
-          ),
           '17. Physics of Solids': ch(
             ['Crystal structure', 'mechanical properties'],
             [
@@ -1747,7 +1683,6 @@
             ],
             'Stress = F/A  |  Strain = ΔL/L  |  Y = (FL)/(AΔL)',
             'Treating strain as having units or confusing stress with force.'
-          ),
           '18. Electronics': ch(
             ['Semiconductors', 'diodes', 'transistors', 'logic gates'],
             [
@@ -1759,7 +1694,6 @@
             ],
             'I_E = I_B + I_C  |  β = ΔI_C / ΔI_B',
             'Thinking doped semiconductors have net electric charge (they are electrically neutral).'
-          ),
           '19. Dawn of Modern Physics': ch(
             ['Relativity', 'photons', 'photoelectric effect'],
             [
@@ -1771,7 +1705,6 @@
             ],
             'E = hf = hc/λ  |  K_max = hf - φ = eV₀  |  λ = h/p',
             'Assuming brighter light below threshold frequency ejects photoelectrons (it does not).'
-          ),
           '20. Atomic Spectra': ch(
             ['Atomic models', 'energy levels', 'spectra'],
             [
@@ -1782,7 +1715,6 @@
             ],
             'ΔE = E_high - E_low = hf = hc/λ',
             'Forgetting that bound electron energies are negative and emission occurs when dropping to a lower level.'
-          ),
           '21. Nuclear Physics': ch(
             ['Radioactivity', 'nuclear reactions', 'binding energy'],
             [
@@ -1814,7 +1746,6 @@
             ],
             'for + duration | since + start point  |  a/an by initial sound  |  Passive: be + V3',
             'Matching verb to nearest noun instead of head subject, or keeping question word order in indirect questions.'
-          ),
           'Vocabulary': ch(
             ['Synonyms', 'Antonyms', 'One-word Substitution', 'Idioms and Phrases', 'Phrasal Verbs', 'Commonly Confused Words', 'Word Meanings', 'Contextual Vocabulary'],
             [
@@ -1828,7 +1759,6 @@
             ],
             'Contrast cues: although, however, yet  |  Support cues: moreover, therefore, similarly',
             'Picking a synonym when an antonym is requested, or confusing homophones like affect/effect and principal/principle.'
-          ),
           'Sentence Correction': ch(
             ['Error Detection', 'Sentence Completion', 'Correct Use of Tenses', 'Correct Use of Prepositions', 'Subject-Verb Agreement', 'Sentence Improvement', 'Identifying Grammatical Errors'],
             [
@@ -1841,7 +1771,6 @@
             ],
             'Checklist: Subject-Verb → Tense/Form → Pronouns → Parallelism/Modifiers → Prepositions',
             'Overlooking a subtle grammar flaw because the sentence sounds familiar, or changing intended meaning during improvement.'
-          ),
           'Reading Comprehension': ch(
             ['Reading Passages', 'Finding Main Ideas', 'Understanding Context', 'Identifying Supporting Details', 'Drawing Conclusions', 'Making Inferences'],
             [
@@ -1854,7 +1783,6 @@
             ],
             'Main Idea = whole point  |  Detail = stated fact  |  Inference = text-backed deduction',
             'Over-inferring beyond what the passage supports or picking an option contradicted by the text.'
-          ),
           'Verbal Reasoning': ch(
             ['Analogies', 'Sentence Arrangement', 'Logical Sentence Completion', 'Paragraph Completion', 'Choosing the Most Appropriate Word'],
             [
@@ -1884,7 +1812,6 @@
             ],
             'n = m/M  |  N = n·N_A  |  Molecular Formula = n × (Empirical Formula)',
             'Using unbalanced equations for mole ratios or assuming the smaller starting mass is always the limiting reactant.'
-          ),
           '2. Experimental Techniques': ch(
             ['Filtration', 'crystallization', 'distillation', 'chromatography'],
             [
@@ -1895,7 +1822,6 @@
             ],
             'R_f = (Distance moved by solute) / (Distance moved by solvent front) < 1',
             'Reporting an R_f value greater than 1.'
-          ),
           '3. Gases': ch(
             ['Gas laws', 'ideal gas equation', 'kinetic molecular theory'],
             [
@@ -1906,7 +1832,6 @@
             ],
             'PV = nRT  |  P₁V₁/T₁ = P₂V₂/T₂ (T in K)  |  r₁/r₂ = √(M₂/M₁)',
             'Using Celsius in Charles’s law or PV = nRT.'
-          ),
           '4. Liquids and Solids': ch(
             ['Intermolecular forces', 'properties of liquids and solids'],
             [
@@ -1917,7 +1842,6 @@
             ],
             'Stronger IMF → Higher Boiling Point & Viscosity, Lower Vapor Pressure',
             'Assuming higher boiling point means higher vapor pressure at a given temperature (it means lower vapor pressure).'
-          ),
           '5. Atomic Structure': ch(
             ['Atomic models', 'quantum numbers', 'electronic configuration'],
             [
@@ -1928,7 +1852,6 @@
             ],
             'l = 0..(n-1)  |  m_l = -l..+l  |  Max shell e⁻ = 2n²',
             'Forgetting Cr (3d⁵ 4s¹) and Cu (3d¹⁰ 4s¹) exceptions or removing 3d before 4s.'
-          ),
           '6. Chemical Bonding': ch(
             ['Ionic, covalent and coordinate bonds', 'VSEPR theory'],
             [
@@ -1939,7 +1862,6 @@
             ],
             'Steric # (σ + lone pairs): 2 → sp, 3 → sp², 4 → sp³',
             'Calling symmetrical molecules like CO₂ or CCl₄ polar because their individual bonds are polar.'
-          ),
           '7. Thermochemistry': ch(
             ['Enthalpy', 'heat of reaction', "Hess's law"],
             [
@@ -1950,7 +1872,6 @@
             ],
             'ΔH°_rxn = ΣνΔH°_f(products) - ΣνΔH°_f(reactants)',
             'Forgetting to flip the sign of ΔH when reversing an equation.'
-          ),
           '8. Chemical Equilibrium': ch(
             ['Equilibrium constant', "Le Chatelier's principle"],
             [
@@ -1961,7 +1882,6 @@
             ],
             'K_p = K_c(RT)^(Δn_g)',
             'Thinking a catalyst shifts equilibrium position or changes K_c.'
-          ),
           '9. Solutions': ch(
             ['Concentration', 'molarity', 'solubility'],
             [
@@ -1972,7 +1892,6 @@
             ],
             'M = mol / L_sol  |  m = mol / kg_solvent  |  ΔT_b = i K_b m',
             'Confusing mass of solvent with mass of solution in molality.'
-          ),
           '10. Electrochemistry': ch(
             ['Oxidation', 'reduction', 'electrochemical cells'],
             [
@@ -1983,7 +1902,6 @@
             ],
             'E°_cell = E°_cathode - E°_anode',
             'Swapping anode/cathode signs between galvanic and electrolytic cells.'
-          ),
           '11. Reaction Kinetics': ch(
             ['Rate of reaction', 'activation energy', 'catalysts'],
             [
@@ -1994,7 +1912,6 @@
             ],
             'Order n → k units: (mol/L)^(1-n) · s⁻¹',
             'Assuming reaction order always equals balanced equation coefficients.'
-          ),
           '12. Periodic Classification': ch(
             ['Periodic trends', 'atomic and ionic radii'],
             [
@@ -2005,7 +1922,6 @@
             ],
             'Anion radius > Neutral atom > Cation radius (same element)',
             'Thinking cations are larger than neutral atoms.'
-          ),
           '13. s-Block Elements': ch(
             ['Properties and reactions of Group 1 and 2 elements'],
             [
@@ -2016,7 +1932,6 @@
             ],
             'Group 1: +1 oxidation state  |  Group 2: +2 oxidation state',
             'Assuming lithium forms a superoxide like potassium.'
-          ),
           '14. Group IIIA and IVA': ch(
             ['Properties and compounds of important elements'],
             [
@@ -2027,7 +1942,6 @@
             ],
             'Inert pair effect: lower oxidation state (+1 for Tl, +2 for Pb) stabilizes down heavier groups',
             'Treating boric acid (H₃BO₃) as a triprotic acid rather than a Lewis acid accepting OH⁻.'
-          ),
           '15. Group VA and VIA': ch(
             ['Nitrogen, phosphorus, oxygen and sulfur'],
             [
@@ -2038,7 +1952,6 @@
             ],
             'Haber (NH₃) & Contact (H₂SO₄) core industrial reactions',
             'Confusing white phosphorus reactivity/toxicity with red phosphorus.'
-          ),
           '16. Halogens and Noble Gases': ch(
             ['Properties, reactions and compounds'],
             [
@@ -2049,7 +1962,6 @@
             ],
             'Oxidizing power: F₂ > Cl₂ > Br₂ > I₂  |  HX acidity in water: HI > HBr > HCl > HF',
             'Assuming HF is the strongest acid among hydrogen halides because fluorine is most electronegative.'
-          ),
           '17. Transition Elements': ch(
             ['Properties, oxidation states, complexes'],
             [
@@ -2060,7 +1972,6 @@
             ],
             'μ ≈ √(n(n+2)) BM (n = unpaired electrons)',
             'Assuming d¹⁰ ions like Zn²⁺ or Cu⁺ have unpaired d-electrons.'
-          ),
           '18. Fundamental Principles of Organic Chemistry': ch(
             ['Functional groups', 'nomenclature', 'isomerism'],
             [
@@ -2071,7 +1982,6 @@
             ],
             'Max stereoisomers (asymmetric) ≈ 2ⁿ for n chiral centers',
             'Predicting cis/trans isomerism when a double-bonded carbon has two identical groups.'
-          ),
           '19. Aliphatic Hydrocarbons': ch(
             ['Alkanes', 'alkenes and alkynes'],
             [
@@ -2082,7 +1992,6 @@
             ],
             'Alkane: CₙH₂ₙ₊₂  |  Alkene: CₙH₂ₙ  |  Alkyne: CₙH₂ₙ₋₂',
             'Applying peroxide anti-Markovnikov rule to HCl/HI instead of HBr.'
-          ),
           '20. Aromatic Hydrocarbons': ch(
             ['Benzene', 'aromaticity and reactions'],
             [
@@ -2093,7 +2002,6 @@
             ],
             'Hückel rule: (4n + 2) π-electrons in planar cyclic conjugation',
             'Forgetting that halogens are ortho/para directors even though they are deactivating.'
-          ),
           '21. Alkyl Halides': ch(
             ['Preparation and reactions'],
             [
@@ -2104,7 +2012,6 @@
             ],
             'Reactivity order: R-I > R-Br > R-Cl > R-F',
             'Exposing Grignard reagents (RMgX) to moisture/protic solvents, which destroys them into alkanes.'
-          ),
           '22. Alcohols, Phenols and Ethers': ch(
             ['Preparation and chemical properties'],
             [
@@ -2115,7 +2022,6 @@
             ],
             'Acidity: Carboxylic acids > Phenols > H₂O > Alcohols',
             'Assuming tertiary alcohols oxidize easily to ketones without breaking C-C bonds.'
-          ),
           '23. Aldehydes and Ketones': ch(
             ['Preparation and reactions'],
             [
@@ -2126,7 +2032,6 @@
             ],
             'Aldehyde + [O] → Carboxylic acid  |  Ketone (mild [O]) → Resistant',
             'Expecting formaldehyde or benzaldehyde to undergo normal aldol condensation without α-hydrogens.'
-          ),
           '24. Carboxylic Acids': ch(
             ['Properties and reactions'],
             [
@@ -2137,7 +2042,6 @@
             ],
             'EWG increases -COOH acidity; EDG decreases -COOH acidity',
             'Confusing acid strength trends when comparing halogen-substituted acids.'
-          ),
           '25. Amines': ch(
             ['Classification', 'preparation and properties'],
             [
@@ -2148,7 +2052,6 @@
             ],
             'Hofmann bromamide: -CONH₂ → -NH₂ (loses 1 carbon as carbonate)',
             'Assuming aniline is more basic than aliphatic amines (ring resonance makes aniline less basic).'
-          ),
           '26. Macromolecules': ch(
             ['Polymers', 'proteins', 'carbohydrates'],
             [
@@ -2159,7 +2062,6 @@
             ],
             'Peptide = amide bond  |  Carbohydrates = glycosidic bond',
             'Treating sucrose as a reducing sugar or confusing starch/glycogen with cellulose.'
-          ),
           '27. Common Chemical Industries': ch(
             ['Important industrial processes'],
             [
@@ -2170,7 +2072,6 @@
             ],
             'Match Process ↔ Raw Materials ↔ Key Product',
             'Mixing up Haber (NH₃), Contact (H₂SO₄), and Solvay (Na₂CO₃) outputs.'
-          ),
           '28. Environmental Chemistry': ch(
             ['Air and water pollution', 'environmental effects'],
             [
@@ -2197,7 +2098,6 @@
             ],
             'Hierarchy: Domain/Kingdom → Phylum → Class → Order → Family → Genus → Species',
             'Placing viruses inside Whittaker’s five cellular kingdoms.'
-          ),
           '2. Bioenergetics': ch(
             ['ATP', 'photosynthesis', 'respiration'],
             [
@@ -2208,7 +2108,6 @@
             ],
             'Glycolysis: cytoplasm  |  Krebs: matrix  |  ETC: inner membrane / thylakoid',
             'Assuming glycolysis requires molecular oxygen directly or happens inside mitochondria.'
-          ),
           '3. Biological Molecules': ch(
             ['Carbohydrates', 'proteins', 'lipids', 'nucleic acids'],
             [
@@ -2219,7 +2118,6 @@
             ],
             'DNA: A=T, G=C  |  RNA: U replaces T',
             'Using Thymine in RNA or forgetting glycosidic vs. peptide vs. phosphodiester bond names.'
-          ),
           '4. Cell Structure and Function': ch(
             ['Cell organelles', 'prokaryotic and eukaryotic cells'],
             [
@@ -2230,7 +2128,6 @@
             ],
             'Prokaryote: 70S ribosomes, no nucleus  |  Eukaryote: membrane-bound organelles',
             'Confusing rough ER (protein synthesis/folding) with smooth ER (lipids/detoxification).'
-          ),
           '5. Coordination and Control': ch(
             ['Nervous system', 'hormones', 'receptors'],
             [
@@ -2241,7 +2138,6 @@
             ],
             'Stimulus → Receptor → Integrator → Effector → Response',
             'Assuming myelin conducts continuously instead of enabling saltatory conduction at nodes of Ranvier.'
-          ),
           '6. Enzymes': ch(
             ['Enzyme action', 'factors affecting enzymes'],
             [
@@ -2252,7 +2148,6 @@
             ],
             'Enzymes lower E_a without changing ΔG or equilibrium constant',
             'Thinking enzymes change the free energy ΔG of a reaction.'
-          ),
           '7. Evolution': ch(
             ['Natural selection', 'theories of evolution'],
             [
@@ -2263,7 +2158,6 @@
             ],
             'Homologous = common ancestry  |  Analogous = similar function, separate origin',
             'Thinking individual organisms evolve within their own lifetime rather than populations across generations.'
-          ),
           '8. Kingdom Prokaryotae': ch(
             ['Bacteria', 'structure and reproduction'],
             [
@@ -2274,7 +2168,6 @@
             ],
             'Cell wall: peptidoglycan  |  Asexual division: binary fission',
             'Treating bacterial plasmids as the main chromosome rather than extra circular DNA.'
-          ),
           '9. Kingdom Protista': ch(
             ['Characteristics and classification'],
             [
@@ -2285,7 +2178,6 @@
             ],
             'Protists = Eukaryotic organisms outside Plantae, Fungi, and Animalia',
             'Classifying protists as prokaryotes.'
-          ),
           '10. Fungi': ch(
             ['Structure', 'reproduction and classification'],
             [
@@ -2296,7 +2188,6 @@
             ],
             'Fungal cell wall = chitin  |  Storage carb = glycogen',
             'Assuming fungi are photosynthetic like plants.'
-          ),
           '11. Kingdom Plantae': ch(
             ['Plant classification and characteristics'],
             [
@@ -2307,7 +2198,6 @@
             ],
             'Bryophytes: gametophyte dominant  |  Tracheophytes: sporophyte dominant',
             'Thinking gymnosperms have enclosed fruits like angiosperms.'
-          ),
           '12. Kingdom Animalia': ch(
             ['Animal classification and characteristics'],
             [
@@ -2318,7 +2208,6 @@
             ],
             'Arthropoda = largest phylum  |  Chordata = notochord + dorsal hollow nerve cord',
             'Treating sponges (Porifera) as having true tissues or calling echinoderms vertebrates.'
-          ),
           '13. Gaseous Exchange': ch(
             ['Respiration', 'lungs', 'gas exchange'],
             [
@@ -2329,7 +2218,6 @@
             ],
             'Gases diffuse down partial pressure gradients; most CO₂ travels as HCO₃⁻',
             'Thinking the diaphragm domes upward during inhalation (it contracts and flattens downward).'
-          ),
           '14. Homeostasis': ch(
             ['Kidney', 'osmoregulation', 'excretion'],
             [
@@ -2340,7 +2228,6 @@
             ],
             'Glomerulus/Bowman = filtration  |  PCT = bulk reabsorption  |  ADH = water retention',
             'Confusing glomerular filtration (pressure-driven) with selective tubular reabsorption.'
-          ),
           '15. Support and Movement': ch(
             ['Skeleton', 'muscles', 'joints'],
             [
@@ -2351,7 +2238,6 @@
             ],
             'Ca²⁺ exposes myosin sites on actin; ATP powers cross-bridge cycling & detachment',
             'Forgetting that ATP is also needed to detach myosin from actin.'
-          ),
           '16. Coordination and Control': ch(
             ['Brain', 'spinal cord', 'nervous system'],
             [
@@ -2362,7 +2248,6 @@
             ],
             'Medulla = vital involuntary centers  |  Cerebellum = balance/coordination',
             'Swapping sympathetic ("fight/flight") and parasympathetic ("rest/digest") responses.'
-          ),
           '17. Reproduction': ch(
             ['Human reproduction', 'reproductive systems'],
             [
@@ -2373,7 +2258,6 @@
             ],
             'LH surge → ovulation  |  Progesterone → maintains endometrium',
             'Saying fertilization occurs in the uterus instead of the fallopian tube (oviduct).'
-          ),
           '18. Growth and Development': ch(
             ['Cell division', 'growth', 'development'],
             [
@@ -2384,7 +2268,6 @@
             ],
             'Ectoderm → nervous/epidermis  |  Mesoderm → muscle/bone/blood  |  Endoderm → gut/respiratory lining',
             'Confusing growth-promoting gibberellins/auxins with dormancy/stress-linked abscisic acid.'
-          ),
           '19. Chromosomes and DNA': ch(
             ['DNA structure', 'genes', 'chromosomes'],
             [
@@ -2395,7 +2278,6 @@
             ],
             'DNA synthesis direction: 5′ → 3′  |  A=T (2 H-bonds), G≡C (3 H-bonds)',
             'Reading or writing strands without checking 5′ to 3′ direction.'
-          ),
           '20. Cell Cycle': ch(
             ['Mitosis and meiosis'],
             [
@@ -2406,7 +2288,6 @@
             ],
             'Crossing over: Prophase I of meiosis  |  DNA replication: S phase',
             'Saying crossing over happens in mitosis or DNA replicates during anaphase.'
-          ),
           '21. Variation and Genetics': ch(
             ['Mendelian genetics', 'inheritance'],
             [
@@ -2417,7 +2298,6 @@
             ],
             'Monohybrid Aa×Aa: 3:1 phenotype (1:2:1 genotype)  |  Dihybrid unlinked: 9:3:3:1',
             'Assuming a father passes an X-linked trait to his sons (he passes Y to sons and X to daughters).'
-          ),
           '22. Biotechnology': ch(
             ['Genetic engineering', 'applications'],
             [
@@ -2428,7 +2308,6 @@
             ],
             'Restriction enzyme = cuts DNA  |  DNA ligase = joins DNA  |  PCR = amplifies DNA',
             'Swapping restriction enzymes and DNA ligase roles.'
-          ),
           '23. Evolution': ch(
             ['Evidence and mechanisms of evolution'],
             [
@@ -2439,7 +2318,6 @@
             ],
             'Drift = chance allele shift (stronger in small populations)',
             'Treating genetic drift as adaptive selection.'
-          ),
           '24. Ecosystem': ch(
             ['Food chains', 'food webs', 'energy flow'],
             [
@@ -2450,7 +2328,6 @@
             ],
             'Energy flows one-way (heat lost)  |  Nutrients recycle',
             'Assuming energy recycles through an ecosystem the way carbon or nitrogen does.'
-          ),
           '25. Some Major Ecosystems': ch(
             ['Aquatic and terrestrial ecosystems'],
             [
@@ -2461,7 +2338,6 @@
             ],
             'Photic zone = sufficient light for photosynthesis  |  Aphotic = low/no light',
             'Assuming all deserts are hot (cold deserts also exist).'
-          ),
           '26. Man and His Environment': ch(
             ['Pollution', 'conservation', 'environmental issues'],
             [
@@ -2489,7 +2365,6 @@
             ],
             '1 Byte = 8 bits  |  1 KB = 1024 B  |  1 MB = 1024 KB  |  1 GB = 1024 MB',
             'Calling RAM non-volatile or ROM volatile.'
-          ),
           '2. Information Networks': ch(
             ['Computer Networks', 'Types of Networks (LAN, MAN, WAN)', 'Network Topologies', 'Communication Protocols', 'Internet and Intranet'],
             [
@@ -2501,7 +2376,6 @@
             ],
             'Full mesh links = n(n-1)/2  |  DNS = domain-to-IP resolution',
             'Confusing DNS (name resolution) with DHCP (dynamic IP assignment).'
-          ),
           '3. Data Communication': ch(
             ['Data Transmission', 'Transmission Modes', 'Communication Channels', 'Bandwidth', 'Network Devices'],
             [
@@ -2513,7 +2387,6 @@
             ],
             'Simplex (1-way) | Half-Duplex (2-way one at a time) | Full-Duplex (simultaneous 2-way)',
             'Confusing Switch (forwards frames within LAN using MAC addresses) with Router (routes packets across networks using IP).'
-          ),
           '4. Digital Logic and Design': ch(
             ['Number Systems (Binary, Decimal, Octal, Hexadecimal)', 'Number System Conversions', 'Binary Arithmetic', 'Logic Gates (AND, OR, NOT, NAND, NOR, XOR, XNOR)', 'Truth Tables', 'Boolean Algebra', 'Logic Circuits'],
             [
@@ -2538,7 +2411,6 @@
             ],
             'Addressable locations = 2^n (for n-bit address bus)  |  Cycle: Fetch → Decode → Execute',
             'Saying Program Counter (PC) holds the instruction itself rather than the memory address of the next instruction.'
-          ),
           '6. Operating Systems': ch(
             ['Functions of Operating Systems', 'Types of Operating Systems', 'Process Management', 'Memory Management', 'File Management'],
             [
@@ -2549,7 +2421,6 @@
             ],
             'Process states: New → Ready ↔ Running (↔ Waiting) → Terminated',
             'Confusing virtual memory expansion with physical RAM size or missing thrashing causes.'
-          ),
           '7. Programming Fundamentals': ch(
             ['Algorithms', 'Flowcharts', 'Variables and Constants', 'Data Types', 'Operators', 'Conditional Statements', 'Loops', 'Arrays', 'Functions', 'Basic Programming Concepts'],
             [
@@ -2571,7 +2442,6 @@
             ],
             'Primary Key = Unique + NOT NULL  |  Foreign Key = references parent key',
             'Assuming a table can have multiple primary keys (only one primary key per table, though multiple foreign keys are allowed).'
-          ),
           '9. Information Technology': ch(
             ['Information Systems', 'Cybersecurity Basics', 'Data Processing', 'Computer Applications', 'Ethics and Privacy'],
             [
@@ -2598,7 +2468,6 @@
             ],
             'P → Q  ≡  ¬Q → ¬P  |  All A are B does NOT imply All B are A',
             'Treating a plausible real-world statement as logically required when the premises do not force it.'
-          ),
           'Number and letter series': ch(
             ['Number and letter series'],
             [
@@ -2609,7 +2478,6 @@
             ],
             'First diff d₁ = x_(k+1) - x_k  |  Alphabet index 1..26',
             'Stopping after checking only the first step instead of verifying across the whole series.'
-          ),
           'Patterns': ch(
             ['Patterns'],
             [
@@ -2620,7 +2488,6 @@
             ],
             '90° CW = 270° CCW  |  180° reverses direction',
             'Mixing clockwise and counter-clockwise turns or overlooking a simple row/column sum or product.'
-          ),
           'Coding and decoding': ch(
             ['Coding and decoding'],
             [
@@ -2631,7 +2498,6 @@
             ],
             'Opposite letter index = 27 - position (A=1 .. Z=26)',
             'Applying a forward shift when decoding a shifted cipher backward.'
-          ),
           'Analytical puzzles': ch(
             ['Analytical puzzles'],
             [
@@ -2642,7 +2508,6 @@
             ],
             'Perpendicular displacement = √((ΔN/S)² + (ΔE/W)²)',
             'Reversing left/right when facing outward vs. inward or misreading relative position clues.'
-          ),
           'Percentages': ch(
             ['Percentages'],
             [
@@ -2653,7 +2518,6 @@
             ],
             '% Change = ((New - Old) / Old) × 100',
             'Assuming +x% followed by -x% returns to the original value (it yields a net loss of x²/100 %).'
-          ),
           'Ratios': ch(
             ['Ratios'],
             [
@@ -2664,7 +2528,6 @@
             ],
             'Direct: y/x = k  |  Inverse: xy = k',
             'Comparing quantities with mismatched units or using direct proportion for an inverse relationship.'
-          ),
           'Averages': ch(
             ['Averages'],
             [
@@ -2675,7 +2538,6 @@
             ],
             'Sum = Average × Count  |  Equal-distance v_avg = 2v₁v₂/(v₁+v₂)',
             'Using (v₁+v₂)/2 instead of 2v₁v₂/(v₁+v₂) for two speeds over equal distances.'
-          ),
           'Fractions': ch(
             ['Fractions'],
             [
@@ -2686,7 +2548,6 @@
             ],
             '(a/b) ÷ (c/d) = (a/b) × (d/c)',
             'Forgetting to flip the divisor fraction in division or adding denominators directly.'
-          ),
           'Basic arithmetic': ch(
             ['Basic arithmetic'],
             [
