@@ -477,6 +477,106 @@
     }
 
     .topic-chip {
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .topic-chip.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .chapter-topics-flow {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .topic-block {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .topic-block.active-topic {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.12);
+    }
+
+    .topic-block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .topic-block-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .topic-trick-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+    }
+
+    .topic-diagram-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.35;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      white-space: pre-wrap;
+      color: var(--ink);
+    }
+
+    .topic-note-card {
+      background: var(--surface);
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .topic-note-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem 0.9rem;
+      font-size: 0.83rem;
+      margin-top: 0.2rem;
+    }
+
+    .topic-note-item strong {
+      color: var(--brand-dark);
+    }
+
+    .topic-chip-old {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
       font-size: 0.75rem;
       font-weight: 700;
       padding: 0.24rem 0.6rem;
@@ -969,6 +1069,21 @@
       return { topics, concepts, playbook, formulas, trap, priority };
     }
 
+    function ch(topics, concepts, playbook, formulas, trap, priority = false, topicNotes = {}) {
+      return { topics, concepts, playbook, formulas, trap, priority, topicNotes };
+    }
+
+    function tn(summary, rule, example, trap, trick = '', diagram = '') {
+      return {
+        summary,
+        rule,
+        example,
+        trap,
+        trick: trick || `Eliminate distractors that violate: ${rule.split('.')[0]}.`,
+        diagram: diagram || `[Concept] -> ${rule.split(';')[0].trim()} -> [Check Trap: ${trap.split(' or ')[0].trim()}]`
+      };
+    }
+
     const STUDY_SYLLABUS = {
       'Mathematics': {
         overview: '7 domains across Algebra & Functions, Trigonometry, Analytical Geometry, Calculus, Vectors, Probability/Stats, and Basic/Quantitative Math.',
@@ -986,7 +1101,82 @@
               'Matrices & partial fractions: verify inner dimensions for AB, set det = 0 for singular matrices, and ensure proper fraction degree before partial decomposition.'
             ],
             'Sum of roots = -b/a  |  Product = c/a  |  GP S_∞ = a/(1-r) (|r|<1)  |  T_(r+1) = C(n,r) a^(n-r) b^r',
-            'Using S_∞ = a/(1-r) when |r| ≥ 1, forgetting minus signs in -b/a, or omitting non-singular conditions when inverting matrices.'
+            'Using S_∞ = a/(1-r) when |r| ≥ 1, forgetting minus signs in -b/a, or omitting non-singular conditions when inverting matrices.',
+            false,
+            {
+              'Sets, Functions and Groups': tn(
+                'Set operations (union, intersection, complement), onto/one-to-one/bijective functions, inverse functions, and algebraic group axioms.',
+                'Injective (one-to-one): f(x₁) = f(x₂) ⇒ x₁ = x₂. A group needs closure, associativity, identity e, and inverse a⁻¹ for every element.',
+                'For f(x) = 2x + 3, set y = 2x + 3 ⇒ f⁻¹(y) = (y - 3)/2.',
+                'Assuming every function has an inverse (only bijective functions do) or forgetting identity/inverse checks in groups.',
+                'Test horizontal/vertical behavior: swap x and y only when each output comes from a unique input.',
+                'Input (x) --[Unique Map]--> Output (y) --[Invert if Bijective]--> x = f⁻¹(y)'
+              )
+              ),
+              'Number Systems': tn(
+                'Natural, whole, integer, rational, irrational, and complex numbers (i² = -1), modulus |z|, and conjugate z̄.',
+                'i¹ = i, i² = -1, i³ = -i, i⁴ = 1 (repeats every 4 powers). For z = a + bi, |z| = √(a² + b²).',
+                'i²⁵: divide 25 by 4 → remainder 1 ⇒ i²⁵ = i¹ = i.',
+                'Treating i² as +1 instead of -1 or forgetting that repeating decimals are rational, not irrational.',
+                'Divide any power of i by 4 and match only the remainder (0->1, 1->i, 2->-1, 3->-i).',
+                'i^(4k+r) Cycle: r=0 -> 1 | r=1 -> i | r=2 -> -1 | r=3 -> -i'
+              )
+              ),
+              'Matrices and Determinants': tn(
+                'Matrix addition/multiplication, transpose, determinant of 2×2 and 3×3 matrices, singular vs. non-singular matrices, and inverse A⁻¹.',
+                'For 2×2 matrix [[a,b],[c,d]], det(A) = ad - bc. Singular means det(A) = 0; A⁻¹ exists only when det(A) ≠ 0.',
+                'det([[4,2],[1,3]]) = 4(3) - 2(1) = 10 ≠ 0 (non-singular).',
+                'Multiplying matrices in reverse order (AB ≠ BA in general) or trying to invert a matrix with determinant 0.',
+                'Check inner dimensions (m×n)(n×p) first; set det(A) = 0 immediately when a question asks for singular values.',
+                '[a b; c d] -> det = ad - bc -> (det = 0 => Singular, No Inverse)'
+              )
+              ),
+              'Quadratic Equations': tn(
+                'Solving ax² + bx + c = 0, discriminant Δ = b² - 4ac root nature, and Vieta sum/product of roots.',
+                'Sum = -b/a, Product = c/a. Δ > 0 real distinct roots; Δ = 0 real equal roots; Δ < 0 complex conjugate roots.',
+                'In 2x² - 8x + 6 = 0: sum = -(-8)/2 = 4, product = 6/2 = 3.',
+                'Dropping the negative sign in -b/a or using Δ < 0 for "real roots" instead of Δ ≥ 0.',
+                'Never expand/solve roots when asked for sum, product, or α²+β²—use Vieta formulas directly in seconds.',
+                'Δ = b² - 4ac:  Δ > 0 (2 Real) | Δ = 0 (1 Repeated Real) | Δ < 0 (Complex)'
+              )
+              ),
+              'Partial Fractions': tn(
+                'Decomposing rational expressions P(x)/Q(x) into simpler fractions for distinct linear, repeated linear, or irreducible quadratic factors.',
+                'Numerator degree must be strictly less than denominator degree first (otherwise divide first).',
+                '1/[(x-1)(x+2)] = A/(x-1) + B/(x+2) → A = 1/3, B = -1/3.',
+                'Forgetting a repeated linear factor term B/(x-a)² or skipping polynomial long division when deg(P) ≥ deg(Q).'
+              ),
+              'Sequences and Series': tn(
+                'Arithmetic progressions (AP), geometric progressions (GP), harmonic sequences, and finite/infinite series sums.',
+                'AP: a_n = a₁ + (n-1)d, S_n = n/2[2a₁ + (n-1)d]. GP: a_n = a₁rⁿ⁻¹, S_∞ = a₁/(1-r) for |r| < 1.',
+                'GP with a₁ = 6, r = 1/2: S_∞ = 6 / (1 - 1/2) = 12.',
+                'Applying S_∞ = a₁/(1-r) when |r| ≥ 1 (series diverges).'
+              ),
+              'Permutations and Combinations': tn(
+                'Ordered arrangements P(n,r) = n!/(n-r)! vs. unordered selections C(n,r) = n!/[r!(n-r)!], circular permutations, and identical-item arrangements.',
+                'Order matters → Permutation; order does not matter → Combination. Circular arrangement of n distinct items = (n-1)!.',
+                'Choosing 2 out of 5 students: C(5,2) = (5×4)/(2×1) = 10.',
+                'Using permutation when selection order does not matter, or forgetting to divide by repeated identical letters/items.'
+              ),
+              'Mathematical Induction': tn(
+                'Proving statements for all natural numbers n ≥ n₀ via base case check and inductive step (assume n = k, prove n = k + 1).',
+                'Both the base case (e.g., n = 1) and the transition from k to k + 1 must hold.',
+                'Sum of first k integers is k(k+1)/2; adding (k+1) gives (k+1)(k+2)/2.',
+                'Assuming k to k+1 proof alone works without verifying the starting base case.'
+              ),
+              'Binomial Theorem': tn(
+                'Expanding (a + b)ⁿ, general term T_(r+1), middle term(s), and binomial coefficient properties.',
+                'T_(r+1) = C(n, r) a^(n-r) b^r. Sum of all binomial coefficients in (1+x)ⁿ is 2ⁿ (at x = 1).',
+                'In (1 + x)⁶, sum of coefficients is 2⁶ = 64; 3rd term (r = 2) uses C(6,2).',
+                'Writing r + 1 instead of r inside C(n, r) for the (r+1)th term.'
+              ),
+              'Functions and Graphs': tn(
+                'Domain, codomain, range, even/odd symmetry, piecewise functions, and basic graph shifts/reflections.',
+                'Even: f(-x) = f(x) (y-axis symmetry). Odd: f(-x) = -f(x) (origin symmetry).',
+                'f(x) = x³ is odd because (-x)³ = -x³ = -f(x).',
+                'Forgetting domain exclusions like division by zero or even roots of negative numbers.'
+              )
+            }
           ),
           'Trigonometry': ch(
             ['Trigonometric Ratios', 'Trigonometric Identities', 'Compound Angles', 'Multiple and Submultiple Angles', 'Solutions of Triangles', 'Inverse Trigonometric Functions'],
@@ -1001,7 +1191,46 @@
               'Check principal range boundaries before simplifying arcsin(sin x) or arccos(cos x).'
             ],
             'sin²θ + cos²θ = 1  |  1 + tan²θ = sec²θ  |  sin(2θ) = 2sinθ cosθ  |  Law of Cosines: c² = a² + b² - 2ab cosC',
-            'Mixing up degrees and radians, applying right-triangle SOH-CAH-TOA to non-right triangles blindly, or ignoring quadrant signs.'
+            'Mixing up degrees and radians, applying right-triangle SOH-CAH-TOA to non-right triangles blindly, or ignoring quadrant signs.',
+            false,
+            {
+              'Trigonometric Ratios': tn(
+                'Right-triangle ratios (sin, cos, tan, cosec, sec, cot), reciprocal/quotient relations, and ASTC quadrant signs.',
+                'Q1: All + | Q2: Sin/Cosec + | Q3: Tan/Cot + | Q4: Cos/Sec +. tanθ = sinθ/cosθ.',
+                'In Q3, sinθ < 0 and cosθ < 0, so tanθ = (-)/(-) > 0.',
+                'Assigning positive signs to all trig ratios outside Quadrant I.'
+              ),
+              'Trigonometric Identities': tn(
+                'Pythagorean identities valid for all angles θ where expressions are defined.',
+                'sin²θ + cos²θ = 1, 1 + tan²θ = sec²θ, 1 + cot²θ = csc²θ.',
+                'sec²(35°) - tan²(35°) = 1.',
+                'Writing 1 - sin²θ = -cos²θ instead of +cos²θ.'
+              ),
+              'Compound Angles': tn(
+                'Addition and subtraction formulas for sin(A ± B), cos(A ± B), and tan(A ± B).',
+                'sin(A ± B) = sinA cosB ± cosA sinB; cos(A ± B) = cosA cosB ∓ sinA sinB.',
+                'cos(75°) = cos(45° + 30°) = (√2/2)(√3/2) - (√2/2)(1/2) = (√6 - √2)/4.',
+                'Flipping the sign in cos(A + B) (it uses minus, not plus).'
+              ),
+              'Multiple and Submultiple Angles': tn(
+                'Double-angle (2θ) and half-angle (θ/2) identities for sine, cosine, and tangent.',
+                'sin(2θ) = 2sinθ cosθ; cos(2θ) = cos²θ - sin²θ = 1 - 2sin²θ = 2cos²θ - 1.',
+                'If sinθ = 3/5 in Q1, cosθ = 4/5 ⇒ sin(2θ) = 2(3/5)(4/5) = 24/25.',
+                'Forgetting the factor of 2 in sin(2θ) = 2sinθ cosθ.'
+              ),
+              'Solutions of Triangles': tn(
+                'Finding unknown sides and angles in oblique triangles using Law of Sines and Law of Cosines.',
+                'Law of Sines: a/sinA = b/sinB = c/sinC. Law of Cosines: c² = a² + b² - 2ab cosC.',
+                'When two sides and included angle C are given, use c² = a² + b² - 2ab cosC.',
+                'Applying right-triangle hypotenuse rules to non-right triangles.'
+              ),
+              'Inverse Trigonometric Functions': tn(
+                'Principal values of arcsin, arccos, and arctan and basic sum/identity relations.',
+                'arcsin range: [-π/2, π/2]; arccos range: [0, π]; arctan range: (-π/2, π/2).',
+                'arctan(1) = π/4 and arccos(0) = π/2.',
+                'Returning an angle outside the principal domain (such as 3π/4 for arcsin).'
+              )
+            }
           ),
           'Analytical Geometry': ch(
             ['Straight Lines', 'Circles', 'Conic Sections', 'Parabola', 'Ellipse', 'Hyperbola'],
@@ -1016,7 +1245,46 @@
               'Check whether a² or b² is larger in ellipses, and use c² = a² + b² for hyperbolas vs. c² = a² - b² for ellipses.'
             ],
             'Slope m = (y₂-y₁)/(x₂-x₁)  |  (x-h)² + (y-k)² = r²  |  Ellipse: c² = a² - b²  |  Hyperbola: c² = a² + b²',
-            'Swapping the sign in c² = a² + b² (hyperbola) vs. c² = a² - b² (ellipse), or using m₁ = m₂ instead of m₁m₂ = -1 for perpendicular lines.'
+            'Swapping the sign in c² = a² + b² (hyperbola) vs. c² = a² - b² (ellipse), or using m₁ = m₂ instead of m₁m₂ = -1 for perpendicular lines.',
+            false,
+            {
+              'Straight Lines': tn(
+                'Slope, point-slope/slope-intercept/general equations, distance between points, angle between lines, and parallel/perpendicular conditions.',
+                'm = (y₂ - y₁)/(x₂ - x₁). Parallel: m₁ = m₂. Perpendicular: m₁m₂ = -1.',
+                'Line with slope 3 perpendicular to another line has slope -1/3 since 3 × (-1/3) = -1.',
+                'Setting m₁ = m₂ for perpendicular lines instead of m₁m₂ = -1.'
+              ),
+              'Circles': tn(
+                'Standard and general equations of a circle, center, radius, and tangency conditions.',
+                '(x - h)² + (y - k)² = r² has center (h, k) and radius r. In x² + y² + 2gx + 2fy + c = 0, center is (-g, -f) and r = √(g² + f² - c).',
+                '(x - 2)² + (y + 5)² = 36 has center (2, -5) and radius 6.',
+                'Taking r = 36 instead of √36 = 6, or flipping signs of (h, k).'
+              ),
+              'Conic Sections': tn(
+                'Sections of a double cone classified by eccentricity e and general second-degree equations.',
+                'Eccentricity e: circle e = 0, ellipse 0 < e < 1, parabola e = 1, hyperbola e > 1.',
+                'Conic with eccentricity e = 1 is a parabola; e > 1 is a hyperbola.',
+                'Confusing e < 1 (ellipse) with e > 1 (hyperbola).'
+              ),
+              'Parabola': tn(
+                'Standard parabolic forms (y² = 4ax, x² = 4ay), vertex, focus, directrix, and latus rectum length.',
+                'For y² = 4ax (a > 0): vertex (0,0), focus (a,0), directrix x = -a, latus rectum = 4a.',
+                'In y² = 12x, 4a = 12 ⇒ a = 3, so focus is at (3, 0) and directrix is x = -3.',
+                'Setting focus at (4a, 0) instead of (a, 0).'
+              ),
+              'Ellipse': tn(
+                'Standard ellipse equation x²/a² + y²/b² = 1, major/minor axes, foci, and eccentricity relation.',
+                'For a > b: major axis length = 2a, minor axis = 2b, focal distance c = √(a² - b²), eccentricity e = c/a < 1.',
+                'In x²/25 + y²/9 = 1: a = 5, b = 3 ⇒ c = √(25 - 9) = 4, e = 4/5.',
+                'Using a² + b² instead of a² - b² to find focal distance c.'
+              ),
+              'Hyperbola': tn(
+                'Standard hyperbola x²/a² - y²/b² = 1, transverse/conjugate axes, foci, and eccentricity relation.',
+                'Focal distance c = √(a² + b²) and eccentricity e = c/a > 1.',
+                'In x²/9 - y²/16 = 1: a = 3, b = 4 ⇒ c = √(9 + 16) = 5, e = 5/3.',
+                'Using a² - b² instead of a² + b² for a hyperbola.'
+              )
+            }
           ),
           'Calculus': ch(
             ['Limits', 'Continuity', 'Differentiation', 'Applications of Derivatives', 'Integration', 'Applications of Integration'],
@@ -1031,7 +1299,46 @@
               'Set f′(x) = 0 for critical points; find curve intersections before setting definite integral limits for area.'
             ],
             'lim(θ→0)(sinθ)/θ = 1  |  d/dx(xⁿ) = nxⁿ⁻¹  |  ∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ -1)  |  ∫ₐᵇ f(x)dx = F(b) - F(a)',
-            'Using degrees in lim(θ→0)(sinθ)/θ = 1, forgetting chain-rule inner derivatives, or applying xⁿ⁺¹/(n+1) to 1/x (which integrates to ln|x| + C).'
+            'Using degrees in lim(θ→0)(sinθ)/θ = 1, forgetting chain-rule inner derivatives, or applying xⁿ⁺¹/(n+1) to 1/x (which integrates to ln|x| + C).',
+            false,
+            {
+              'Limits': tn(
+                'Evaluating limits as x → a or x → ∞, indeterminate forms (0/0, ∞/∞), and standard limits.',
+                'lim(θ→0) (sinθ)/θ = 1 (θ in radians). For rational functions as x → ∞, compare highest powers of x.',
+                'lim(x→2) (x² - 4)/(x - 2) = lim(x→2) (x + 2) = 4.',
+                'Plugging θ in degrees into (sinθ)/θ or substituting directly when denominator becomes 0 without simplifying.'
+              ),
+              'Continuity': tn(
+                'Checking whether a function is continuous at x = a without breaks, jumps, or asymptotes.',
+                'Continuous at x = a iff lim(x→a⁻) f(x) = lim(x→a⁺) f(x) = f(a).',
+                'If left limit = 3 and right limit = 5 at x = 1, f is discontinuous (jump discontinuity) at x = 1.',
+                'Checking only f(a) existence without verifying left and right limits match.'
+              ),
+              'Differentiation': tn(
+                'Power rule, product rule, quotient rule, chain rule, and derivatives of trig, exponential, and logarithmic functions.',
+                'd/dx(xⁿ) = nxⁿ⁻¹; d/dx(eˣ) = eˣ; d/dx(ln x) = 1/x; chain rule: d/dx[f(g(x))] = f′(g(x))·g′(x).',
+                'd/dx[(3x)⁴] = 4(3x)³ · 3 = 12(27x³) = 324x³.',
+                'Forgetting to multiply by g′(x) in the chain rule.'
+              ),
+              'Applications of Derivatives': tn(
+                'Tangent/normal slopes, increasing/decreasing intervals (f′ > 0 / f′ < 0), local maxima/minima, and rates of change.',
+                'At critical points f′(c) = 0: f″(c) < 0 gives local max; f″(c) > 0 gives local min.',
+                'For f(x) = x² - 6x + 5, f′(x) = 2x - 6 = 0 ⇒ x = 3; f″(3) = 2 > 0 (minimum).',
+                'Calling f′(c) = 0 a local extremum without checking sign change or f″(c).'
+              ),
+              'Integration': tn(
+                'Indefinite integrals (+C), power rule for integration, substitution, and basic definite integrals.',
+                '∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ -1); ∫(1/x) dx = ln|x| + C; ∫ₐᵇ f(x)dx = F(b) - F(a).',
+                '∫₀² 3x² dx = [x³]₀² = 8 - 0 = 8.',
+                'Integrating 1/x as x⁰/0 instead of ln|x| + C, or forgetting +C in indefinite integrals.'
+              ),
+              'Applications of Integration': tn(
+                'Finding area under a curve or between two curves using definite integrals.',
+                'Area between curves y = f(x) and y = g(x) on [a, b] is ∫ₐᵇ |f(x) - g(x)| dx.',
+                'Area under y = 2x from x = 0 to x = 3 is ∫₀³ 2x dx = [x²]₀³ = 9.',
+                'Getting negative area by integrating below the x-axis without taking absolute value/splitting regions.'
+              )
+            }
           ),
           'Vectors': ch(
             ['Vector Algebra', 'Scalar and Vector Products', 'Components of Vectors', 'Applications of Vectors'],
@@ -1046,7 +1353,34 @@
               'Resolve forces into perpendicular components for equilibrium or work/torque calculations.'
             ],
             '|v| = √(x²+y²+z²)  |  a·b = |a||b|cosθ  |  |a×b| = |a||b|sinθ  |  Proj_b(a) = (a·b)/|b|',
-            'Treating dot product as a vector, confusing perpendicular (dot = 0) with parallel (cross = 0), or forgetting |b| in projection.'
+            'Treating dot product as a vector, confusing perpendicular (dot = 0) with parallel (cross = 0), or forgetting |b| in projection.',
+            false,
+            {
+              'Vector Algebra': tn(
+                'Adding/subtracting vectors, scaling by scalars, magnitude |v|, and unit vectors û = v / |v|.',
+                '|xi + yj + zk| = √(x² + y² + z²). Unit vector along v is v / |v| (magnitude = 1).',
+                'For v = 3i + 4j, |v| = √(9 + 16) = 5, so unit vector is (3/5)i + (4/5)j.',
+                'Dividing by v instead of its magnitude |v| when finding a unit vector.'
+              ),
+              'Scalar and Vector Products': tn(
+                'Dot product (scalar) and cross product (vector perpendicular to both inputs).',
+                'a·b = |a||b|cosθ (0 if perpendicular). |a×b| = |a||b|sinθ (0 if parallel). i×j = k, j×k = i, k×i = j.',
+                '(2i + 3j)·(3i - 2j) = 6 - 6 = 0 ⇒ vectors are perpendicular.',
+                'Reversing cyclic order in cross product (j×i = -k, not +k).'
+              ),
+              'Components of Vectors': tn(
+                'Resolving vectors along coordinate axes, direction cosines, and scalar/vector projections.',
+                'Scalar projection of a onto b is (a·b)/|b|; angle θ satisfies cosθ = (a·b)/(|a||b|).',
+                'Vector v of magnitude 10 at 60° to +x has x-component 10 cos60° = 5 and y-component 10 sin60° = 5√3.',
+                'Dividing by |a| instead of |b| when projecting a onto b.'
+              ),
+              'Applications of Vectors': tn(
+                'Work done W = F·d, torque τ = r × F, parallelogram area |a×b|, and vector equilibrium.',
+                'Static equilibrium holds when net force vector ΣF = 0.',
+                'Force F = 5i N moves an object by d = 4i N → Work = 5 × 4 = 20 J.',
+                'Adding magnitudes of opposing vectors instead of vector components.'
+              )
+            }
           ),
           'Probability and Statistics': ch(
             ['Basic Probability', 'Conditional Probability', 'Mean, Median and Mode', 'Standard Deviation', 'Data Interpretation'],
@@ -1061,7 +1395,40 @@
               'Remember shifting all data by +c leaves SD unchanged, while scaling by k scales SD by |k|.'
             ],
             'P(E) = n(E)/n(S)  |  P(A|B) = P(A∩B)/P(B)  |  Mean = Σx/n  |  SD(kx + c) = |k|·SD(x)',
-            'Finding the median without sorting first, or assuming events are independent when sampling is without replacement.'
+            'Finding the median without sorting first, or assuming events are independent when sampling is without replacement.',
+            false,
+            {
+              'Basic Probability': tn(
+                'Sample space, equally likely outcomes, complement rule, mutually exclusive events, and independent events.',
+                '0 ≤ P(E) ≤ 1; P(not E) = 1 - P(E). For independent A, B: P(A and B) = P(A)P(B).',
+                'If P(rain) = 0.25, P(no rain) = 1 - 0.25 = 0.75.',
+                'Giving a probability greater than 1 or negative.'
+              ),
+              'Conditional Probability': tn(
+                'Probability of event A given event B has occurred.',
+                'P(A|B) = P(A ∩ B) / P(B), provided P(B) > 0.',
+                'Out of 20 students, 12 play cricket and 5 play both; given a student plays cricket, P(also plays second sport) = 5/12.',
+                'Using the full sample space instead of restricting to condition B.'
+              ),
+              'Mean, Median and Mode': tn(
+                'Arithmetic mean (average), median (middle sorted value), and mode (most frequent value).',
+                'Mean = (Sum of values)/n. Always sort ascending before finding median.',
+                'Sorted set [2, 4, 7, 10, 15] has 5 values → 3rd value = 7 is the median.',
+                'Picking the middle value before sorting the list.'
+              ),
+              'Standard Deviation': tn(
+                'Measures dispersion around the mean and how shifting or scaling data affects spread.',
+                'Variance σ² = (SD)² ≥ 0. Adding constant c leaves SD unchanged; multiplying by k multiplies SD by |k|.',
+                'If SD(X) = 4, then SD(3X + 10) = 3 × 4 = 12.',
+                'Changing SD when adding a constant to every observation.'
+              ),
+              'Data Interpretation': tn(
+                'Reading values, percentages, trends, and ratios from tables, bar charts, pie charts, and line graphs.',
+                'Check axis scales, units, and whether figures are raw counts or percentages before comparing.',
+                'A pie slice of 72° out of 360° represents 72/360 = 20% of the total.',
+                'Reading a non-zero baseline or misreading units (e.g., thousands vs. millions).'
+              )
+            }
           ),
           'Basic Mathematics and Quantitative Reasoning': ch(
             ['Percentages', 'Ratios and Proportions', 'Averages', 'Fractions', 'Speed, Distance and Time', 'Profit and Loss', 'Basic Geometry', 'Mental Mathematics', 'Number Series'],
@@ -1076,7 +1443,64 @@
               'Check first/second differences or alternating sub-series in number series before guessing.'
             ],
             '% Change = ((New-Old)/Old)×100  |  v_avg (equal dist) = 2v₁v₂/(v₁+v₂)  |  % Profit = ((SP-CP)/CP)×100',
-            'Calculating profit/loss % on SP instead of CP, using (v₁+v₂)/2 for equal-distance average speed, or forgetting unit conversions.'
+            'Calculating profit/loss % on SP instead of CP, using (v₁+v₂)/2 for equal-distance average speed, or forgetting unit conversions.',
+            false,
+            {
+              'Percentages': tn(
+                'Part-of-whole percentages, percentage increase/decrease, and successive percentage multipliers.',
+                '% Change = ((New - Old)/Old) × 100. Successive +a% then -b% multiplies by (1 + a/100)(1 - b/100).',
+                '80 rising to 100 is ((100 - 80)/80) × 100 = 25% increase.',
+                'Dividing by the new value instead of the original value.'
+              ),
+              'Ratios and Proportions': tn(
+                'Simplifying ratios, splitting quantities by ratio parts, and direct vs. inverse proportion.',
+                'Direct: y/x = k. Inverse: xy = k (when one rises, the other falls proportionally).',
+                'Divide $60 in ratio 2:3 → total parts = 5 → shares are $24 and $36.',
+                'Treating an inverse relationship (more workers, fewer days) as direct.'
+              ),
+              'Averages': tn(
+                'Arithmetic mean, sum = mean × count, weighted/combined averages, and average speed.',
+                'Total Sum = Average × Count. Equal-distance average speed = 2v₁v₂/(v₁ + v₂).',
+                'Average of 4 numbers is 15 → sum = 60; adding 20 gives sum 80 across 5 numbers → new average = 16.',
+                'Averaging two speeds with (v₁ + v₂)/2 over equal distances.'
+              ),
+              'Fractions': tn(
+                'Equivalent fractions, comparing fractions, mixed numbers, and fraction arithmetic.',
+                'a/b ÷ c/d = a/b × d/c. Compare a/b vs. c/d (b, d > 0) by comparing ad vs. bc.',
+                '(3/4) ÷ (9/8) = (3/4) × (8/9) = 24/36 = 2/3.',
+                'Adding denominators directly when adding two fractions.'
+              ),
+              'Speed, Distance and Time': tn(
+                'Uniform speed relation d = st, unit conversions (km/h ↔ m/s), and relative speed.',
+                'd = s × t. Convert km/h to m/s by multiplying by 5/18 (or dividing by 3.6).',
+                '72 km/h = 72 × (5/18) = 20 m/s; in 15 s it covers 20 × 15 = 300 m.',
+                'Mixing hours with minutes or km with meters in the same formula.'
+              ),
+              'Profit and Loss': tn(
+                'Cost Price (CP), Selling Price (SP), profit/loss amount, and percentage on CP.',
+                'Profit = SP - CP (when SP > CP); % Profit = (Profit / CP) × 100. Loss = CP - SP; % Loss = (Loss / CP) × 100.',
+                'Buy at $200, sell at $240 → profit = $40 → % Profit = (40/200) × 100 = 20%.',
+                'Dividing profit or loss by Selling Price (SP) instead of Cost Price (CP).'
+              ),
+              'Basic Geometry': tn(
+                'Angles on lines/triangles, Pythagoras theorem, perimeters, areas, and circle circumference/area.',
+                'Right triangle: a² + b² = c². Circle: Circumference = 2πr, Area = πr².',
+                'Right legs 6 and 8 → hypotenuse = √(36 + 64) = 10.',
+                'Using diameter instead of radius in πr².'
+              ),
+              'Mental Mathematics': tn(
+                'Fast estimation, squaring tricks, multiplying by 5/25/100, and simplifying clean factors.',
+                'Multiplying by 25 is multiplying by 100/4; squaring (a + b)² helps break mental products.',
+                '48 × 25 = (48 / 4) × 100 = 12 × 100 = 1200.',
+                'Rushing mental arithmetic and dropping a zero.'
+              ),
+              'Number Series': tn(
+                'Spot patterns in sequences using differences, ratios, squares/cubes, or interleaved sub-series.',
+                'Check 1st differences, 2nd differences, and alternating odd/even terms.',
+                '3, 6, 12, 24, 48 doubles each term (×2).',
+                'Locking onto the first step without checking later terms.'
+              )
+            }
           )
         }
       },
@@ -1096,7 +1520,34 @@
               'Apply addition/subtraction decimal-place rules separately from multiplication/division sig-fig rules.'
             ],
             '[v] = LT⁻¹  |  [a] = LT⁻²  |  [F] = MLT⁻²  |  ΔZ/Z = m(Δa/a) + n(Δb/b) + p(Δc/c)',
-            'Treating dimensionless numbers (like 2, π, sinθ) as having dimensions, or subtracting relative errors instead of adding them.'
+            'Treating dimensionless numbers (like 2, π, sinθ) as having dimensions, or subtracting relative errors instead of adding them.',
+            false,
+            {
+              'SI units': tn(
+                'Seven SI base units (meter, kilogram, second, ampere, kelvin, mole, candela), derived units, and prefixes.',
+                'Prefixes scale powers of 10: milli = 10⁻³, micro = 10⁻⁶, nano = 10⁻⁹, kilo = 10³, mega = 10⁶.',
+                '5 μm = 5 × 10⁻⁶ m.',
+                'Forgetting to convert cm, mm, or μm to meters before calculating in SI.'
+              ),
+              'dimensions': tn(
+                'Dimensional analysis in terms of M, L, T to verify equation validity or find exponents.',
+                'Any valid physical formula must have matching dimensions on both sides; trig/log arguments are dimensionless.',
+                '[Force] = MLT⁻², [velocity] = LT⁻¹ → [F·v] = ML²T⁻³ (same as Power).',
+                'Assigning dimensions to constants like 2 or π.'
+              ),
+              'significant figures': tn(
+                'Counting significant digits and rounding rules for multiplication/division vs. addition/subtraction.',
+                'Non-zero digits and trapped zeros are significant; leading zeros are not. In ×/÷, match fewest sig figs.',
+                '0.0450 has 3 significant figures (4, 5, and trailing zero after decimal).',
+                'Counting leading zeros (like 0.002) as significant figures.'
+              ),
+              'errors': tn(
+                'Systematic vs. random errors, least count, and percentage error propagation in powers/products/quotients.',
+                'If Z = aᵐ bⁿ / cᵖ, max % error ≈ m(%Δa) + n(%Δb) + p(%Δc) (always add errors).',
+                'If length has 2% error and is squared for area, area % error ≈ 2 × 2% = 4%.',
+                'Subtracting errors when dividing quantities.'
+              )
+            }
           ),
           '2. Vectors and Equilibrium': ch(
             ['Vector addition', 'resolution', 'equilibrium', 'torque'],
@@ -1347,7 +1798,7 @@
         }
       },
       'English': {
-        overview: '5 domains across Grammar, Vocabulary, Sentence Correction, Reading Comprehension, and Verbal Reasoning.',
+        overview: 'Independent English topics grouped into focused sections (Grammar & Sentence Rules, Vocabulary & Usage, Reading & Verbal Reasoning)—each taught standalone from Topic 1 to Topic N.',
         chapters: {
           'Grammar': ch(
             ['Parts of Speech', 'Nouns, Pronouns, Verbs and Adjectives', 'Tenses', 'Subject-Verb Agreement', 'Articles (A, An, The)', 'Prepositions', 'Conjunctions', 'Active and Passive Voice', 'Direct and Indirect Speech', 'Conditional Sentences', 'Modals', 'Sentence Structure', 'Punctuation'],
@@ -2757,6 +3208,8 @@
       sel.value = chapters.includes(preferredChapter) ? preferredChapter : 'Overall';
     }
 
+    let activeStudyTopic = null;
+
     function renderStudyWorkspace() {
       const subjData = STUDY_SYLLABUS[activeStudySubj];
       const chapterNames = Object.keys(subjData.chapters);
@@ -2764,7 +3217,67 @@
         activeStudyChapter = chapterNames[0];
       }
       const chData = subjData.chapters[activeStudyChapter];
+      if (!activeStudyTopic || !chData.topics.includes(activeStudyTopic)) {
+        activeStudyTopic = chData.topics[0] || null;
+      }
+
+      const tNotes = chData.topicNotes || {};
+      const selectedNote = activeStudyTopic ? tNotes[activeStudyTopic] : null;
       const box = document.getElementById('studyWorkspace');
+
+      const topicsFlowHtml = `
+        <div class="chapter-topics-flow">
+          <div class="box-label" style="margin: 0;">Topic-by-Topic Breakdown (Topic 1 to Topic ${chData.topics.length})</div>
+          ${chData.topics.map((tName, idx) => {
+            const n = tNotes[tName] || tn(
+              `Detailed entry-test theory for ${tName} inside ${activeStudyChapter}.`,
+              chData.formulas.split('|')[0].trim(),
+              `Apply ${tName} rules to standard MCQ values in ${activeStudyChapter}.`,
+              chData.trap,
+              chData.playbook[idx % chData.playbook.length] || 'Eliminate choices that contradict core definitions.'
+            );
+            const isSel = tName === activeStudyTopic;
+            return `
+              <div class="topic-block ${isSel ? 'active-topic' : ''}">
+                <div class="topic-block-head">
+                  <div class="topic-block-title">Topic ${idx + 1}: ${tName}</div>
+                  <span class="topic-trick-pill">MCQ Trick: ${n.trick}</span>
+                </div>
+                <div style="font-size: 0.84rem; color: var(--ink);">${n.summary}</div>
+                <div class="topic-diagram-box">${n.diagram}</div>
+                <div class="topic-note-grid">
+                  <div class="topic-note-item"><strong>Key Rule / Formula:</strong> ${n.rule}</div>
+                  <div class="topic-note-item"><strong>Worked Example:</strong> ${n.example}</div>
+                  <div class="topic-note-item" style="grid-column: 1 / -1;"><strong>Exam Trap / Facts:</strong> ${n.trap}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const topicNoteHtml = activeStudyTopic ? `
+        <div class="topic-note-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem;">
+            <div class="box-label" style="margin: 0;">Focused Topic • ${activeStudyTopic}</div>
+            <span style="font-size: 0.72rem; color: var(--muted); font-weight: 600;">Highlighted in Topic 1 -> N flow below</span>
+          </div>
+          ${selectedNote ? `
+            <div style="font-size: 0.85rem; color: var(--ink);">${selectedNote.summary}</div>
+            <div class="topic-note-grid">
+              <div class="topic-note-item"><strong>Rule / Formula:</strong> ${selectedNote.rule}</div>
+              <div class="topic-note-item"><strong>Quick Example:</strong> ${selectedNote.example}</div>
+              <div class="topic-note-item"><strong>MCQ Trick:</strong> ${selectedNote.trick}</div>
+              <div class="topic-note-item"><strong>Watch Out:</strong> ${selectedNote.trap}</div>
+            </div>
+          ` : `
+            <div style="font-size: 0.84rem; color: var(--ink);">
+              Focus on <strong>${activeStudyTopic}</strong> within <strong>${activeStudyChapter}</strong> below, then drill its MCQs.
+            </div>
+          `}
+        </div>
+        ${topicsFlowHtml}
+      ` : topicsFlowHtml;
 
       box.innerHTML = `
         <div class="chapter-list-panel">
@@ -2795,9 +3308,11 @@
           <div>
             <div class="box-label">Topics to Prepare</div>
             <div class="topics-strip">
-              ${chData.topics.map((t) => `<span class="topic-chip">${t}</span>`).join('')}
+              ${chData.topics.map((t) => `<button type="button" class="topic-chip ${t === activeStudyTopic ? 'active' : ''}" data-topic="${t}">${t}</button>`).join('')}
             </div>
           </div>
+
+          ${topicNoteHtml}
 
           <div class="detail-two-col">
             <div class="concept-box">
@@ -2830,6 +3345,14 @@
       box.querySelectorAll('.chapter-item-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeStudyChapter = btn.dataset.ch;
+          activeStudyTopic = null;
+          renderStudyWorkspace();
+        });
+      });
+
+      box.querySelectorAll('.topic-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeStudyTopic = chip.dataset.topic;
           renderStudyWorkspace();
         });
       });
